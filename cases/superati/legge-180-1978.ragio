@@ -1,0 +1,104 @@
+# Ragio — caso storico: la legge 13 maggio 1978, n. 180
+#
+# Ricostruzione, a cura di chi scrive, del ragionamento che il legislatore
+# italiano portò in aula nel 1978 per chiudere il ricovero coatto di routine
+# nei manicomi. Il testo normativo è citato alla lettera: le citazioni sono
+# ritagli, non parafrasi. Le fonti sono dichiarate in apertura e ogni passo
+# empirico le richiama.
+#
+# NOTA DI METODO: questa è una ricostruzione, non un verbale. Il legislatore
+# del 1978 non scrisse un ragionamento in questa forma: qui si ricompone, in
+# passi, ciò che il testo di legge e la sua genesi documentano. Dove il
+# documento tace, il passo lo dichiara (assunzione) invece di inventarlo.
+
+ragionamento "Chiudere il manicomio: la legge 180 del 1978"
+
+caso "Italia, 13 maggio 1978. La legge n. 180 («Accertamenti e trattamenti sanitari volontari e obbligatori») rovescia il principio della legge manicomiale del 1904: il trattamento sanitario diventa volontario, e quello obbligatorio un'eccezione disciplinata. Il suo articolo 11 ne lega però la maggior parte degli articoli all'entrata in vigore della legge istitutiva del Servizio sanitario nazionale, che arriva il 23 dicembre 1978: da allora la materia è nel corpo della legge 833/1978. L'esito è chiuso e documentato: il ricovero coatto di routine in manicomio cessa di essere la via ordinaria, e l'Italia resta il primo paese ad aver abolito gli ospedali psichiatrici."
+
+decisore parlamento: "Il Parlamento italiano, legislatura 1976-1979"
+
+interessato persona_sottoposta: "la persona sottoposta ad accertamento o trattamento sanitario obbligatorio"
+interessato famiglia: "i familiari della persona sottoposta al trattamento"
+interessato medici: "i medici e il personale dei servizi psichiatrici"
+interessato comunita: "la comunità locale in cui il trattamento si svolge"
+interessato sindaco: "il sindaco, autorità sanitaria locale, che dispone il provvedimento"
+
+documento l180: "Legge 13 maggio 1978, n. 180, Accertamenti e trattamenti sanitari volontari e obbligatori (G.U. 16 maggio 1978, n. 133)" @ https://www.edizionieuropee.it/law/html/50/zn86_15_011.html
+documento l1904: "Legge 14 febbraio 1904, n. 36, sui manicomi e sugli alienati (impianto sostituito dalla legge 180)" @ https://it.wikipedia.org/wiki/Legge_Basaglia
+documento adir: "Silvia Sbordoni, Il trattamento sanitario obbligatorio, in «Devianza primaria e devianza secondaria», ADIR, 1998" @ https://www.adir.unifi.it/rivista/1998/sbordoni/cap3.htm
+documento storia: "Voce «Legge Basaglia», Wikipedia in italiano (genesi della legge e sorte degli articoli dopo la legge 833/1978)" @ https://it.wikipedia.org/wiki/Legge_Basaglia
+
+# --- le alternative, e perché furono scartate ---
+
+alternativa mantenere1904: "Mantenere l'impianto della legge 14 febbraio 1904, n. 36: ricovero in manicomio disposto dall'autorità, con la sola disciplina del 1904"
+  scartata "Un referendum abrogativo degli articoli essenziali della legge del 1904 era già indetto con il D.P.R. 14 aprile 1978, n. 109: il Parlamento stralciò gli articoli sul trattamento obbligatorio e sull'abrogazione della legge manicomiale per approvarli prima del voto e sottrarli al referendum."
+  poggia p_storia
+
+alternativa riforma_parziale: "Riformare la sola procedura del ricovero coatto (più garanzie, più controlli), lasciando in piedi l'istituzione manicomiale"
+  scartata "Il testo scelto non si limita alla procedura: vieta l'istituzione di nuovi ospedali psichiatrici e impone che la degenza avvenga nei servizi psichiatrici degli ospedali generali, con non più di quindici posti letto. La sola riforma procedurale era stata la strada dei decenni precedenti, senza mutare il luogo della cura."
+
+# --- i passi ---
+
+passo p_storia :: dato
+  dice "La legge del 1904 faceva del ricovero in manicomio la risposta ordinaria alla malattia mentale, con il ricovero disposto dall'autorità; nel 1978 un referendum abrogativo dei suoi articoli essenziali era stato indetto con il D.P.R. 14 aprile 1978, n. 109."
+  fonte "Voce «Legge Basaglia», Wikipedia in italiano, sezione Storia: referendum indetto con D.P.R. 14 aprile 1978, n. 109, e stralcio degli articoli per evitarlo." @ https://it.wikipedia.org/wiki/Legge_Basaglia
+  tocca persona_sottoposta
+
+passo p_volontarieta :: vincolo
+  dice "«Gli accertamenti e i trattamenti sanitari sono volontari.» L'obbligo è ammesso solo nei casi previsti dalla legge e nel rispetto della dignità della persona e dei diritti civili e politici garantiti dalla Costituzione, compreso per quanto possibile il diritto alla libera scelta del medico e del luogo di cura."
+  fonte "Legge 13 maggio 1978, n. 180, art. 1, commi 1 e 2, testo letterale." @ https://www.edizionieuropee.it/law/html/50/zn86_15_011.html
+  tocca persona_sottoposta, medici
+
+passo p_eccezione :: vincolo
+  dice "La degenza ospedaliera coatto è ammessa solo se esistono alterazioni psichiche tali da richiedere urgenti interventi terapeutici, se gli stessi non sono accettati dall'infermo e se non vi sono condizioni che consentano misure sanitarie extraospedaliere tempestive e idonee."
+  fonte "Legge 13 maggio 1978, n. 180, art. 2, comma 2, testo letterale." @ https://www.edizionieuropee.it/law/html/50/zn86_15_011.html
+  poggia p_volontarieta
+  tocca persona_sottoposta, medici
+
+passo p_luogo :: vincolo
+  dice "Gli interventi relativi alle malattie mentali sono attuati di norma dai servizi e presidi psichiatrici extraospedalieri; le regioni individuano negli ospedali generali specifici servizi psichiatrici di diagnosi e cura, che non devono avere più di quindici posti letto."
+  fonte "Legge 13 maggio 1978, n. 180, art. 6, commi 1, 3 e 4, testo letterale." @ https://www.edizionieuropee.it/law/html/50/zn86_15_011.html
+  poggia p_eccezione
+  tocca persona_sottoposta, comunita
+
+passo p_garanzie :: vincolo
+  dice "Chi è sottoposto a trattamento obbligatorio ha diritto di comunicare con chi ritenga opportuno; il provvedimento del sindaco, su proposta motivata di un medico, va notificato entro 48 ore al giudice tutelare, che entro le successive 48 ore lo convalida o non lo convalida con decreto motivato; chiunque può chiedere al sindaco revoca o modifica, e chi vi ha interesse può ricorrere contro il provvedimento convalidato."
+  fonte "Legge 13 maggio 1978, n. 180, artt. 1, 3, 4 e 5, testo letterale." @ https://www.edizionieuropee.it/law/html/50/zn86_15_011.html
+  tocca persona_sottoposta, sindaco, famiglia
+
+passo p_consenso :: previsione
+  dice "Se il trattamento obbligatorio è accompagnato da iniziative rivolte ad assicurare il consenso e la partecipazione di chi vi è obbligato, l'uso della coercizione resta un residuo limitato ai casi di urgenza, e non la via con cui si ottiene l'accesso alle cure."
+  fonte "Legge 13 maggio 1978, n. 180, art. 1, comma 5, che impone tali iniziative; la formulazione come previsione è di chi scrive." @ https://www.edizionieuropee.it/law/html/50/zn86_15_011.html
+  poggia p_volontarieta, p_eccezione
+  tocca persona_sottoposta, medici
+
+passo p_asimmetria :: dato
+  dice "Nella disciplina manicomiale precedente il ricovero era disposto dall'autorità e la persona internata perdeva l'esercizio del diritto di voto; la legge 180 abroga espressamente le disposizioni del D.P.R. 20 marzo 1967, n. 223, che sospendevano quel diritto ai ricoverati negli ospedali psichiatrici."
+  fonte "Silvia Sbordoni, Il trattamento sanitario obbligatorio, ADIR 1998, § 1, che cita l'art. 11 della legge 180 e il D.P.R. 223/1967." @ https://www.adir.unifi.it/rivista/1998/sbordoni/cap3.htm
+  tocca persona_sottoposta, comunita
+
+passo p_giudizio :: valore
+  dice "La malattia mentale non giustifica, di per sé, una diminuzione della persona: la stessa dignità e gli stessi diritti civili e politici valgono anche quando il trattamento è coatto. È questo il criterio che rende preferibile il trattamento volontario a parità di ogni altra condizione."
+  tocca persona_sottoposta
+
+passo p_assunzione_territorio :: assunzione
+  dice "Si assume che i servizi territoriali, una volta tolti i posti letto manicomiali, siano in grado di prendere in carico le persone sul territorio: la legge ne affida l'organizzazione alle regioni e non fissa standard di personale o di copertura."
+  tocca comunita, medici
+
+passo p_conseguenza_attesa :: previsione
+  dice "Con i servizi extraospedalieri come via ordinaria e il ricovero coatto ridotto a eccezione controllata dal giudice, il numero dei ricoveri coatti di routine cala e la cura si sposta sul territorio."
+  poggia p_luogo, p_consenso
+  tocca persona_sottoposta, comunita
+
+# --- l'obiezione interna, presente nel documento stesso ---
+
+passo p_procrastinazione :: obiezione
+  dice "L'articolo 11 fa cessare gli articoli 1-9 alla data di entrata in vigore della legge istitutiva del Servizio sanitario nazionale: la riforma è quindi affidata, per la sua vigenza, a un'altra legge ancora da approvare, e la sua attuazione alle regioni, che legiferano in modo eterogeneo."
+  fonte "Voce «Legge Basaglia», Wikipedia in italiano, sezione Descrizione: sorte degli articoli dopo la legge 833 del 23 dicembre 1978 e attuazione regionale eterogenea." @ https://it.wikipedia.org/wiki/Legge_Basaglia
+  obietta p_conseguenza_attesa
+  replica "Lo stralcio e la clausola temporale erano il prezzo per approvare la riforma prima del referendum: la materia sarebbe poi stata assorbita, con modifiche, nella legge istitutiva del Servizio sanitario nazionale del dicembre 1978."
+
+conclusione
+  dice "Il ricovero coatto in manicomio cessa di essere la via ordinaria di cura: la regola diventa il trattamento volontario, l'obbligo un'eccezione motivata e controllata dal giudice, e il luogo della cura il servizio psichiatrico dell'ospedale generale."
+  poggia p_volontarieta, p_eccezione, p_luogo, p_garanzie, p_giudizio, p_consenso
+  tocca persona_sottoposta, famiglia, comunita

@@ -1,0 +1,3794 @@
+/* ragio — stile.
+   Monocromo, un solo accento. Il guscio è un IDE a tre pannelli: catalogo a
+   sinistra, codice al centro, struttura a destra. Ogni pannello scorre per conto
+   proprio; la pagina nel suo insieme non scorre. */
+
+:root {
+  --accent: #ff4612;
+
+  --bg: #000000;
+  --text: #ffffff;
+  /* #6b7280 stava a 4,34:1 sul fondo nero: sotto la soglia del testo piccolo.
+     Un gradino più chiaro, senza diventare un secondo bianco. */
+  --text-secondary: #7d8595;
+  --line: #1a1a1a;
+  --panel: #0a0a0a;
+  --panel-2: #050505;
+  /* l'accento come TESTO: l'arancio pieno suo nero regge, ma su fondo nero
+     l'arancio serve più chiaro per stare sopra la soglia di contrasto */
+  --accent-testo: #ff8a63;
+
+  --font: "Power Grotesk", "Die Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+
+  --col-sinistra: 320px;
+  --col-destra: 420px;
+  --testata: 50px;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #bcc1c9;
+  --text: #000000;
+  --text-secondary: #4a4f57;
+  --line: #9ca3ae;
+  --panel: #c7ccd3;
+  --panel-2: #d2d6dc;
+  /* l'arancio come testo regge su fondo chiaro solo scurendo: #a3300c stava a
+     3,89:1 sul grigio della pagina, #8f2400 arriva a 4,80:1 sul fondo e 5,37:1
+     sui pannelli. */
+  --accent-testo: #8f2400;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+}
+
+body {
+  padding-top: var(--testata);
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  min-height: 30px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+button:hover {
+  border-color: var(--text-secondary);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  /* nero sull'arancio: 6,14:1. Il bianco sullo stesso arancio stava a 3,42:1,
+     sotto la soglia del testo piccolo — è la stessa correzione già fatta per
+     le voci della testata. */
+  color: #000000;
+}
+
+button:disabled {
+  color: var(--text-secondary);
+  border-color: var(--line);
+  cursor: default;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 200;
+  margin: 0;
+  text-transform: lowercase;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--text);
+}
+
+/* ---------- testata ---------- */
+
+header.site {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--testata);
+  z-index: 1000;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+/* Sulla barra d'accento il testo è nero, non bianco: il bianco sull'arancio
+   pieno sta a 3,4:1, sotto la soglia di 4,5:1 per il testo piccolo; il nero
+   arriva a 6,1:1. La barra resta la stessa, cambia solo l'inchiostro. */
+
+header.site .marchio {
+  font-size: 15px;
+  font-weight: 300;
+  color: #000000;
+  letter-spacing: 0.02em;
+}
+
+header.site .marchio span {
+  /* nero all'82% sull'arancio: 5,1:1 — al 70% scendeva a 4,3:1 */
+  color: rgba(0, 0, 0, 0.82);
+}
+
+.toggle {
+  font-size: 16px;
+  line-height: 1;
+  color: #000000;
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  min-height: 36px;
+  min-width: 36px;
+}
+
+/* ---------- guscio a tre pannelli ---------- */
+
+main.app {
+  height: calc(100vh - var(--testata));
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ide {
+  display: grid;
+  grid-template-columns: var(--col-sinistra) minmax(0, 1fr) var(--col-destra);
+  height: 100%;
+  overflow: hidden;
+}
+
+.pannello {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.pannello-centro {
+  overflow: hidden;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+}
+
+.pannello-destro {
+  border-right: none;
+}
+
+.pannello::-webkit-scrollbar,
+.codice-scorri::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.pannello::-webkit-scrollbar-thumb,
+.codice-scorri::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 0;
+}
+
+[data-theme="light"] .pannello::-webkit-scrollbar-thumb,
+[data-theme="light"] .codice-scorri::-webkit-scrollbar-thumb {
+  background: #9ca3ae;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --col-sinistra: 260px;
+    --col-destra: 340px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* sotto i 900px i tre pannelli si impilano e la pagina torna a scorrere */
+  body {
+    overflow: auto;
+  }
+  main.app {
+    height: auto;
+  }
+  .ide {
+    display: block;
+    height: auto;
+  }
+  .pannello {
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    max-height: none;
+  }
+  .pannello-centro {
+    overflow: visible;
+  }
+}
+
+/* ---------- pannello sinistro: catalogo e outline ---------- */
+
+.catalogo {
+  padding: 16px;
+}
+
+.catalogo-testa {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.occhiello {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.elenco-casi {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.voce-caso {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-left: 2px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.voce-caso:hover {
+  background: var(--panel);
+  border-left-color: var(--text-secondary);
+}
+
+.voce-caso.attiva {
+  background: var(--panel);
+  border-left-color: var(--accent);
+}
+
+.voce-caso.in-errore {
+  border-left-color: var(--accent);
+}
+
+.voce-titolo {
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.voce-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.voce-numeri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.voce-numeri .accento {
+  color: var(--accent);
+}
+
+.voce-errore {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--accent);
+  border-top: 1px dashed var(--accent);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+.vuoto {
+  font-size: 12px;
+  color: var(--text-secondary);
+  border: 1px dashed var(--line);
+  padding: 10px;
+}
+
+/* outline */
+
+.outline {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.outline-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  padding: 4px 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.outline-segno {
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.outline-corpo {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.outline-dim-testa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.outline-dim-nome {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.outline-dim-descr {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+/* ---------- le icone delle dimensioni ---------- */
+
+/* Il disegno prende il colore da chi lo contiene (`currentColor`), quindi segue
+   il tema chiaro e scuro senza una tavolozza sua. La dimensione è quella del
+   testo: `1em`. */
+.icona-dim {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.15em;
+}
+
+/* Il pulsante dell'icona nell'outline: il segno è a contrasto pieno (--text),
+   perché è ciò su cui si clicca; il riquadro compare solo al passaggio e al
+   fuoco, così l'outline non sembra una fila di pulsanti. */
+.outline-icona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.outline-icona .icona-dim {
+  width: 16px;
+  height: 16px;
+}
+
+.outline-icona:hover {
+  border-color: var(--line);
+  color: var(--accent-testo);
+}
+
+.outline-icona.aperta {
+  border-color: var(--accent);
+  color: var(--accent-testo);
+}
+
+/* Il selettore: dentro l'outline, sotto la testata della dimensione. Non è un
+   modale a tutto schermo — è un pannello locale, e deve stare alla larghezza
+   della sidebar. Le voci mostrano l'icona alla dimensione vera (16px), non
+   ingrandita: quello che si vede qui è quello che comparirà accanto al nome. */
+.selettore-icona {
+  border: 1px solid var(--text-secondary);
+  background: var(--panel);
+  padding: 10px;
+  margin: 4px 0 8px;
+}
+
+.selettore-testa {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+}
+
+.selettore-voci {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.selettore-voce {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  text-align: left;
+  color: var(--text);
+}
+
+.selettore-voce .icona-dim {
+  width: 16px;
+  height: 16px;
+  color: var(--text);
+}
+
+.selettore-voce:hover {
+  border-color: var(--line);
+}
+
+.selettore-voce.attiva {
+  border-color: var(--accent);
+  color: var(--accent-testo);
+}
+
+.selettore-voce.attiva .icona-dim {
+  color: var(--accent-testo);
+}
+
+.selettore-etichetta {
+  font-size: 13px;
+}
+
+.selettore-scelta {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.selettore-piede {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.selettore-piede button {
+  font-size: 11px;
+  min-height: 26px;
+  padding: 2px 6px;
+}
+
+/* L'avviso sulle icone: un valore del file scartato o una scrittura fallita.
+   Sta in basso a sinistra, sopra il pannello, così non sposta la griglia. */
+.icone-avviso {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 40;
+  max-width: min(480px, calc(100vw - 24px));
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .icone-avviso {
+    position: static;
+    margin: 12px;
+  }
+}
+
+/* l'icona accanto al nome della dimensione, dove il nome è già scritto */
+.contesto-dim,
+.doc-dim {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  vertical-align: baseline;
+}
+
+.legenda-voce .icona-dim {
+  color: var(--text-secondary);
+}
+
+/* nella vista d'insieme e nel corpus l'icona è un segno di riconoscimento:
+   sta a contrasto pieno come il nome che affianca */
+.insieme-dim-testa .icona-dim,
+.corpus-dimensione .icona-dim {
+  width: 15px;
+  height: 15px;
+  color: var(--text);
+}
+
+.corpus-dimensione {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.outline-vuoto {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0;
+  font-style: italic;
+}
+
+.outline-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.outline-voce {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  padding: 4px 6px;
+  font-size: 12px;
+  min-height: 0;
+}
+
+.outline-voce:hover {
+  background: var(--panel);
+}
+
+.outline-voce.attiva {
+  background: var(--panel);
+  border-left-color: var(--accent);
+}
+
+.outline-voce.con-reperto .outline-id {
+  color: var(--text);
+}
+
+.outline-voce.con-reperto::after {
+  content: "";
+}
+
+.outline-voce.con-reperto .outline-id::before {
+  content: "◆ ";
+  color: var(--accent);
+  font-size: 9px;
+  vertical-align: middle;
+}
+
+.outline-voce.stantia .outline-id {
+  font-style: italic;
+}
+
+.outline-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.outline-voce.attiva .outline-id,
+.outline-voce:hover .outline-id {
+  color: var(--text);
+}
+
+.outline-natura {
+  font-size: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.outline-riga {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+/* ---------- pannello centrale: il codice ---------- */
+
+.codice {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.codice-testa {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 20px 12px;
+  background: var(--panel-2);
+  flex: 0 0 auto;
+}
+
+.codice-fascia {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.file-nome {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.codice-titolo {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.codice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.codice-meta .ko {
+  color: var(--accent);
+}
+
+.codice-decisore {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.codice-caso {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  max-width: 90ch;
+}
+
+.avvisi {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.codice-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.legenda-voce {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.legenda-nome {
+  color: var(--text-secondary);
+}
+
+.carattere {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.carattere.norma,
+.carattere.prescr {
+  color: var(--text);
+  border-color: var(--text-secondary);
+}
+
+.codice-scorri {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.codice-testo {
+  margin: 0;
+  padding: 12px 0 40vh;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.65;
+  min-width: max-content;
+}
+
+.riga {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  padding: 0 16px 0 0;
+  border-left: 2px solid transparent;
+  white-space: pre;
+}
+
+.riga-elemento {
+  cursor: pointer;
+}
+
+.riga-elemento:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="light"] .riga-elemento:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.riga-attiva {
+  background: rgba(255, 70, 18, 0.09);
+  border-left-color: var(--accent);
+}
+
+.riga-stantia .riga-num::before {
+  content: "▚";
+  color: var(--accent);
+  margin-right: 4px;
+  font-size: 9px;
+}
+
+.riga-num {
+  text-align: right;
+  padding-right: 14px;
+  color: #3a3a3a;
+  user-select: none;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+[data-theme="light"] .riga-num {
+  color: #8a8f97;
+}
+
+.riga-attiva .riga-num {
+  color: var(--accent);
+}
+
+.riga-contenuto {
+  padding-left: 6px;
+  border-left: 1px solid transparent;
+}
+
+.tok-parola_chiave {
+  color: var(--accent);
+}
+
+.tok-natura {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+
+.tok-nome {
+  color: #b9bcc2;
+}
+
+[data-theme="light"] .tok-nome {
+  color: #3a3f47;
+}
+
+.tok-stringa {
+  color: #cfd2d7;
+}
+
+[data-theme="light"] .tok-stringa {
+  color: #2a2e34;
+}
+
+.tok-commento {
+  color: #4b5058;
+  font-style: italic;
+}
+
+[data-theme="light"] .tok-commento {
+  color: #6c727a;
+}
+
+.tok-url {
+  color: var(--text-secondary);
+  border-bottom: 1px dotted var(--line);
+}
+
+.tok-segno,
+.tok-numero {
+  color: var(--text-secondary);
+}
+
+.tok-grado {
+  color: var(--text);
+}
+
+.centro-vuoto {
+  padding: 48px 40px;
+  max-width: 640px;
+}
+
+.centro-vuoto h1 {
+  font-size: 40px;
+  margin: 8px 0 16px;
+}
+
+.centro-vuoto p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 16px;
+}
+
+/* ---------- pannello destro: la struttura ---------- */
+
+.struttura {
+  padding: 16px 18px 48px;
+}
+
+.struttura-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.schede {
+  display: flex;
+  gap: 4px;
+}
+
+.schede button {
+  font-size: 11px;
+  padding: 5px 10px;
+  min-height: 26px;
+}
+
+.struttura-vuota {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.contesto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contesto-intestazione {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.contesto-id {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--text);
+  margin: 0 0 3px;
+  word-break: break-word;
+}
+
+.contesto-natura {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.contesto-testo {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  margin: 0;
+}
+
+.contesto-fonte {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.contesto-fonte a {
+  border-bottom: 1px solid var(--line);
+}
+
+.grado {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.grado.stimata {
+  color: var(--text);
+}
+
+.grado.speculativa,
+.grado.assente {
+  color: var(--accent);
+}
+
+.adottata {
+  font-size: 12px;
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+  padding-left: 8px;
+  margin: 0;
+}
+
+.scarto,
+.cambiato,
+.allineato {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.cambiato {
+  color: var(--text);
+}
+
+.blocco {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.blocco h4 {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+}
+
+.blocco-stantio {
+  border: 1px solid var(--accent);
+  border-left-width: 3px;
+  padding: 8px 10px;
+  background: rgba(255, 70, 18, 0.05);
+}
+
+.blocco-stantio h4 {
+  color: var(--accent);
+}
+
+.momento {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.rifi,
+.rifi-interessati,
+.obiezioni-pannello,
+.reperti-pannello {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rif {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  min-height: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--panel);
+}
+
+.rif:hover {
+  border-color: var(--text-secondary);
+}
+
+.rif.con-reperto {
+  border-left: 2px solid var(--accent);
+}
+
+.rif.rotto {
+  color: var(--accent);
+  border-style: dashed;
+  text-decoration: line-through;
+}
+
+.rif-natura {
+  font-family: var(--font);
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+.rif-interessato {
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  padding: 5px 8px;
+  min-height: 0;
+}
+
+.reperto-pannello {
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 10px;
+  margin-bottom: 8px;
+}
+
+.reperto-pannello .tipo {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.reperto-pannello .titolo {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.reperto-pannello .dettaglio {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0 0 3px;
+}
+
+.reperto-sospetto {
+  border-left-style: dashed;
+}
+
+.reperto-stantio {
+  border-left-color: var(--text-secondary);
+}
+
+.reperto-pannello details summary,
+.blocco details summary {
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.reperto-pannello details summary::-webkit-details-marker,
+.blocco details summary::-webkit-details-marker {
+  display: none;
+}
+
+.reperto-pannello details summary::before,
+.blocco details summary::before {
+  content: "+ ";
+  color: var(--accent);
+}
+
+.reperto-pannello details[open] summary::before,
+.blocco details[open] summary::before {
+  content: "− ";
+}
+
+.reperto-pannello details p,
+.blocco details p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+.obiezione .autore {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.obiezione .quando {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.obiezione .prosa {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px 0 8px;
+  color: var(--text);
+}
+
+.insieme {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.insieme-dim {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.insieme-dim-testa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insieme-dim-nome {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.insieme-dim-numero {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: auto;
+  font-family: var(--mono);
+}
+
+.insieme-dim-descr {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 4px 0 8px;
+  line-height: 1.3;
+}
+
+.insieme-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.insieme-voce {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 7px;
+  min-height: 0;
+  border: 1px solid var(--line);
+}
+
+.insieme-voce:hover {
+  border-color: var(--text-secondary);
+}
+
+.insieme-voce.attiva {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.insieme-voce.con-reperto {
+  border-left: 2px solid var(--accent);
+}
+
+.insieme-voce.stantia {
+  font-style: italic;
+}
+
+.insieme-vuoto {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.sintesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.sintesi .gruppo {
+  border: 1px solid var(--line);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sintesi .numero {
+  font-size: 22px;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.sintesi .nome {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* ---------- modulo obiezione ---------- */
+
+.modulo-obiezione {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 12px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modulo-obiezione label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.modulo-obiezione input,
+.modulo-obiezione textarea {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.modulo-obiezione textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.errore-modulo {
+  font-size: 12px;
+  color: var(--accent);
+  margin: 0;
+}
+
+/* ---------- editor in modifica ----------
+   Due livelli sovrapposti: il <pre> colorato sotto (inertizzato con
+   `pointer-events: none`), il <textarea> trasparente sopra, che riceve click,
+   cursore, selezione e battute. La metrica tipografica è condivisa dalle due
+   classi qui sotto, così il cursore cade sempre sul glifo che si vede.
+
+   Un solo strato scorre: il textarea. Il <pre> non ha scorrimento proprio, viene
+   traslato di `--editor-sx`/`--editor-sy` a ogni scroll — quindi i due livelli
+   non possono divergere, né in orizzontale né in verticale. */
+
+.editor-guscio {
+  --editor-fs: 13px;
+  --editor-lh: 1.65;
+  --editor-pad-x: 20px;
+  --editor-pad-y: 12px;
+  --editor-pad-b: 40vh;
+  --editor-gutter: 56px;
+  --editor-sx: 0px;
+  --editor-sy: 0px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color 0.15s ease;
+}
+
+.editor-guscio:focus-within {
+  outline-color: var(--line);
+}
+
+/* la colonna dei numeri resta ferma in orizzontale e scorre solo in verticale */
+.editor-numeri {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--editor-gutter);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--mono);
+  font-size: var(--editor-fs);
+  line-height: var(--editor-lh);
+  text-align: right;
+  color: #3a3a3a;
+  background: var(--bg);
+  /* sopra il testo: scorrendo in orizzontale, i caratteri che escono a sinistra
+     finiscono sotto questa colonna invece di sovrapporsi ai numeri */
+  z-index: 2;
+}
+
+[data-theme="light"] .editor-numeri {
+  color: #8a8f97;
+}
+
+.editor-numeri > div {
+  padding: var(--editor-pad-y) 14px 0 0;
+  margin-top: calc(-1 * var(--editor-sy));
+}
+
+.editor-numeri span {
+  display: block;
+  /* l'altezza di riga deve essere quella del testo, non quella di 11px:
+     altrimenti il numero di riga 50 non sta accanto alla riga 50 */
+  font-size: 11px;
+  line-height: calc(var(--editor-fs) * var(--editor-lh));
+}
+
+.editor-numeri .numero-riga-ko {
+  color: var(--accent);
+}
+
+.editor-guscio > pre,
+.editor-guscio > textarea {
+  margin: 0;
+  padding: var(--editor-pad-y) var(--editor-pad-x) var(--editor-pad-b);
+  font-family: var(--mono);
+  font-size: var(--editor-fs);
+  /* 300 come la lettura: lo stesso peso nel livello colorato e nel textarea evita
+     che i due misurino diversamente e che il testo cambi aspetto tra i due modi */
+  font-weight: 300;
+  font-style: normal;
+  line-height: var(--editor-lh);
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-indent: 0;
+  text-transform: none;
+  text-align: left;
+  tab-size: 2;
+  -moz-tab-size: 2;
+  white-space: pre;
+  border: 0;
+  box-sizing: border-box;
+}
+
+.editor-guscio > pre {
+  position: absolute;
+  top: 0;
+  left: var(--editor-gutter);
+  width: max-content;
+  min-width: calc(100% - var(--editor-gutter));
+  /* lo strato colorato non deve mai intercettare il puntatore né la selezione */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: transparent;
+  color: var(--text);
+  /* lo spostamento è di posizione, non di trasformazione: non crea un livello
+     composto di 6000 × 4500 px che il browser smette di disegnare da lontano */
+  margin-left: calc(-1 * var(--editor-sx));
+  margin-top: calc(-1 * var(--editor-sy));
+}
+
+.editor-guscio > textarea {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--editor-gutter);
+  display: block;
+  width: auto;
+  height: auto;
+  resize: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  /* il testo vero è quello colorato sotto: qui resta solo il cursore */
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--text);
+  outline: none;
+  z-index: 1;
+}
+
+/* la selezione si vede attraverso il livello trasparente */
+.editor-guscio > textarea::selection {
+  background: rgba(255, 70, 18, 0.28);
+  color: transparent;
+}
+
+[data-theme="light"] .editor-guscio > textarea::selection {
+  background: rgba(255, 70, 18, 0.22);
+}
+
+/* ---------- barra dell'editor ---------- */
+
+.editor-scorri {
+  overflow: hidden;
+}
+
+.editor-barra {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.editor-barra .meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+/* avviso discreto quando l'elemento cliccato non è più nella bozza */
+.editor-avviso-salto {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  border-left: 2px solid var(--accent);
+  padding-left: 8px;
+}
+
+.barra-esito {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 20px 14px;
+  background: var(--panel-2);
+  border-top: 1px solid var(--line);
+  max-width: none;
+}
+
+/* ---------- esiti ---------- */
+
+.editor-esito {
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.editor-esito.ok {
+  color: var(--text-secondary);
+}
+
+.editor-esito.ko {
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+/* ---------- piè di pagina (non usato nel guscio IDE) ---------- */
+
+footer {
+  display: none;
+}
+
+/* ---------- salvataggio: conferma e stato ---------- */
+
+.editor-barra-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+  background: var(--line);
+  margin: 0 2px;
+}
+
+.stato-salvataggio {
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.stato-salvataggio.sporco {
+  color: var(--text);
+  border-color: var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+.stato-salvataggio.salvato {
+  color: var(--text-secondary);
+  border-left: 2px solid var(--text-secondary);
+}
+
+.stato-salvataggio.rifiutato,
+.stato-salvataggio.errore {
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+}
+
+.conferma {
+  flex: 0 0 auto;
+  padding: 12px 20px 14px;
+  background: var(--panel);
+  border-top: 1px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.conferma p {
+  margin: 0 0 6px;
+  max-width: 76ch;
+}
+
+.conferma .meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.conferma-azioni {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---------- revisions: elenco, testo, confronto ---------- */
+
+.storico {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+.storico-testa {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+  flex: 0 0 auto;
+}
+
+.storico-testa .meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.storico-chiudi {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 5px 10px;
+  min-height: 26px;
+}
+
+.storico-esito {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.storico-esito.ok {
+  color: var(--text-secondary);
+  border-left: 2px solid var(--text-secondary);
+}
+
+.storico-esito.ko {
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+}
+
+.storico-corpo {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.storico-elenco {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.storico-elenco .vuoto {
+  padding: 10px 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.storico-voce {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-left: 2px solid transparent;
+  padding: 8px 16px 8px 18px;
+  background: transparent;
+  justify-items: start;
+}
+
+.storico-voce:hover {
+  background: var(--panel);
+}
+
+.storico-voce.attiva {
+  border-left-color: var(--accent);
+  background: var(--panel);
+}
+
+.storico-quando {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  grid-column: 1 / -1;
+}
+
+.storico-id {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.storico-dim {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.storico-rotto {
+  font-size: 11px;
+  color: var(--accent);
+  grid-column: 1 / -1;
+}
+
+.storico-dettaglio {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.storico-vuoto {
+  margin: 0;
+  padding: 20px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.storico-azioni {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.storico-azioni .meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.storico-contro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.storico-contro select {
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  max-width: 320px;
+}
+
+.storico-ripristina {
+  margin-left: auto;
+  font-size: 12px;
+  border-color: var(--text-secondary);
+}
+
+.storico-testo {
+  margin: 0;
+  padding: 14px 20px 40vh;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre;
+  color: var(--text);
+  overflow-x: auto;
+}
+
+.diff {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding-bottom: 40vh;
+  min-width: max-content;
+}
+
+.diff-legenda {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.diff-legenda .meta {
+  color: var(--text-secondary);
+}
+
+.diff-campione.aggiunta {
+  color: var(--text);
+  border-left: 2px solid var(--text);
+  padding-left: 6px;
+}
+
+.diff-campione.rimozione {
+  color: var(--text-secondary);
+  border-left: 2px solid var(--accent);
+  padding-left: 6px;
+}
+
+.diff-riga {
+  display: grid;
+  grid-template-columns: 46px 46px 16px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0 20px 0 12px;
+}
+
+.diff-riga.diff-intestazione {
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.diff-num {
+  font-size: 10px;
+  color: #3a3a3a;
+  text-align: right;
+  padding-right: 8px;
+}
+
+[data-theme="light"] .diff-num {
+  color: #8a8f97;
+}
+
+.diff-segno {
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.diff-testo {
+  white-space: pre;
+}
+
+.diff-aggiunta {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .diff-aggiunta {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+.diff-aggiunta .diff-segno {
+  color: var(--text);
+}
+
+.diff-rimozione {
+  background: rgba(255, 70, 18, 0.09);
+}
+
+.diff-rimozione .diff-testo {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.diff-rimozione .diff-segno {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .storico-corpo {
+    grid-template-columns: 1fr;
+  }
+  .storico-elenco {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    max-height: 40vh;
+  }
+}
+
+
+/* ---------- testata: la voce di navigazione ---------- */
+
+.testata-azioni {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.testata-voce {
+  font-size: 13px;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  padding: 6px 10px;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.testata-voce:hover {
+  border-color: #000000;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+header.site .marchio {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+@media (max-width: 640px) {
+  header.site .marchio span {
+    display: none;
+  }
+}
+
+/* ---------- pagina di documentazione ----------
+   Due colonne: l'indice laterale, ancorato e fermo, e il testo che scorre.
+   La pagina scorre nel suo insieme — qui, al contrario del guscio IDE, il
+   contenuto è un documento da leggere, non un pannello da esplorare — e la
+   testata resta fissa in cima. */
+
+body:has(.doc) {
+  overflow: auto;
+}
+
+main.doc {
+  display: grid;
+  grid-template-columns: var(--col-sinistra) minmax(0, 1fr);
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: auto;
+  min-height: calc(100vh - var(--testata));
+  padding: 0;
+}
+
+.doc-indice {
+  position: sticky;
+  top: var(--testata);
+  max-height: calc(100vh - var(--testata));
+  overflow-y: auto;
+  padding: 32px 24px 32px 20px;
+  border-right: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.doc-introduzione {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 10px 0 20px;
+}
+
+.doc-indice-elenco {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc-indice-elenco li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-left: 2px solid var(--line);
+  padding: 8px 0 8px 12px;
+  transition: border-color 0.15s ease;
+}
+
+.doc-indice-elenco li:hover {
+  border-left-color: var(--accent);
+}
+
+.doc-indice-elenco a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.doc-indice-elenco a:hover {
+  color: var(--accent);
+}
+
+.doc-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.doc-indice-nota {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  padding-left: 22px;
+}
+
+.doc-indice-piede {
+  margin: 28px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.doc-indice-piede a {
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-indice-piede a:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.doc-corpo {
+  padding: 32px 48px 30vh;
+  max-width: 900px;
+  min-width: 0;
+}
+
+.doc-testa {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.doc-testa h1 {
+  font-size: 34px;
+  margin: 8px 0 12px;
+  line-height: 1.1;
+}
+
+.doc-sommario {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+  max-width: 68ch;
+}
+
+/* le sezioni: lo scroll arriva sotto la testata fissa */
+
+.doc-sezione {
+  padding-top: 8px;
+  margin-bottom: 56px;
+  scroll-margin-top: calc(var(--testata) + 16px);
+}
+
+.doc-sezione + .doc-sezione {
+  border-top: 1px solid var(--line);
+  padding-top: 36px;
+}
+
+.doc-lettore {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+
+.doc-sezione h2 {
+  font-size: 27px;
+  margin: 0 0 20px;
+}
+
+.doc-sezione h3 {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+  margin: 32px 0 10px;
+  padding-top: 4px;
+}
+
+.doc-sezione p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.doc-sezione p code,
+.doc-sezione li code,
+.doc-tabella code {
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-sezione a {
+  border-bottom: 1px solid var(--accent);
+}
+
+.doc-sezione a:hover {
+  color: var(--accent);
+}
+
+.doc-enfasi {
+  font-size: 15px !important;
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+  margin: 16px 0 !important;
+}
+
+.doc-nota {
+  font-size: 12px !important;
+  /* dentro un documento vale il secondario del documento, più contrastato:
+     `--text-secondary` sulla pagina del corpus stava a 4,3:1, sotto soglia.
+     Il fallback tiene la regola valida anche fuori da `.doc`. */
+  color: var(--doc-secondario, var(--text-secondary)) !important;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+
+/* le etichette piccole in maiuscolo hanno lo stesso problema delle note */
+.doc .occhiello {
+  color: var(--doc-secondario);
+}
+
+/* tabelle */
+
+.doc-tabella {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+  font-size: 13px;
+}
+
+.doc-tabella th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--text-secondary);
+  padding: 6px 12px 6px 0;
+}
+
+.doc-tabella td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px 8px 0;
+  vertical-align: top;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.doc-tabella td:first-child {
+  white-space: nowrap;
+  padding-right: 20px;
+}
+
+.doc-sigillo {
+  display: inline-block;
+  font-size: 11px;
+  border: 1px solid var(--line) !important;
+  padding: 1px 5px;
+  margin: 0 4px 4px 0;
+  color: var(--text-secondary);
+}
+
+/* esempi di codice */
+
+.doc-esempio {
+  margin: 12px 0 20px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--panel-2);
+}
+
+.doc-codice {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.doc-fonte {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font);
+}
+
+.doc-codice + .doc-fonte {
+  border-top: 1px solid var(--line);
+}
+
+/* citazione in prosa */
+
+.doc-citazione {
+  margin: 12px 0 20px;
+  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 16px;
+}
+
+.doc-citazione p {
+  font-size: 15px !important;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 0 8px !important;
+}
+
+.doc-citazione footer {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* elenchi */
+
+.doc-elenco {
+  margin: 12px 0 20px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doc-elenco li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 70ch;
+}
+
+/* i campi */
+
+.doc-campi {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 8px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.doc-campo {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.doc-campo-forma {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0 0 6px !important;
+}
+
+.doc-campo-forma code {
+  border-bottom: none !important;
+  color: var(--accent);
+}
+
+.doc-campo-spiega {
+  font-size: 13px !important;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 0 8px !important;
+}
+
+.doc-campo-esempio {
+  font-size: 12px !important;
+  line-height: 1.5;
+  margin: 0 !important;
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  color: var(--text-secondary);
+}
+
+.doc-campo-esempio code {
+  font-size: 11.5px;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* i reperti */
+
+.doc-famiglia {
+  margin-top: 32px;
+}
+
+.doc-famiglia h3 {
+  margin-top: 0;
+}
+
+.doc-conteggio {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.doc-famiglia-spiega {
+  font-size: 13px !important;
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.doc-reperto {
+  border-left: 2px solid var(--line);
+  padding: 12px 0 12px 16px;
+  margin: 0 0 4px;
+}
+
+.doc-reperto-lacuna {
+  border-left-color: var(--text-secondary);
+}
+
+.doc-reperto-fallacia {
+  border-left-color: var(--accent);
+}
+
+.doc-reperto-difetto {
+  border-left-color: var(--accent);
+}
+
+/* sospetto e stantio sono osservazioni, non errori: linea tratteggiata */
+.doc-reperto-sospetto {
+  border-left: 2px dashed var(--accent);
+}
+
+.doc-reperto-stantio {
+  border-left: 2px dashed var(--text-secondary);
+}
+
+.doc-reperto-esempio {
+  border: 1px solid var(--accent);
+  border-left-width: 2px;
+  padding: 14px 16px;
+  background: var(--panel);
+}
+
+.doc-reperto p {
+  font-size: 13px !important;
+  line-height: 1.55;
+  margin: 0 0 8px !important;
+}
+
+.doc-reperto p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.doc-reperto-codice {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px !important;
+}
+
+.doc-reperto-codice code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--accent);
+  border-bottom: none !important;
+}
+
+.doc-reperto-titolo {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.doc-etichetta {
+  display: inline-block;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  padding: 0 5px;
+  margin-right: 6px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.doc-occorrenza {
+  border-top: 1px dashed var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.doc-occorrenza p {
+  color: var(--text-secondary) !important;
+}
+
+.doc-occorrenza .doc-fonte {
+  padding: 0;
+  border-top: none;
+}
+
+.doc-assente {
+  color: var(--text-secondary) !important;
+  font-style: italic;
+}
+
+/* i limiti */
+
+.doc-limiti {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: limite;
+}
+
+.doc-limiti li {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: 14px 40px 14px 0;
+  counter-increment: limite;
+}
+
+.doc-limiti li strong {
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.doc-limite-num {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.doc-piede {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.doc-piede a {
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-piede a:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  main.doc {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .doc-corpo {
+    padding: 28px 28px 30vh;
+  }
+}
+
+@media (max-width: 760px) {
+  main.doc {
+    display: block;
+  }
+  .doc-indice {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 20px;
+  }
+  .doc-indice-elenco {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .doc-indice-elenco li {
+    border-left: none;
+    border-bottom: 1px solid var(--line);
+    padding: 6px 12px 6px 0;
+  }
+  .doc-indice-nota {
+    display: none;
+  }
+  .doc-corpo {
+    padding: 20px 20px 30vh;
+  }
+  .doc-testa h1 {
+    font-size: 26px;
+  }
+}
+
+/* ---------- leggibilità della documentazione ----------
+   Sul grigio del tema chiaro l'accento pieno (#ff4612) arriva a 1,9:1: troppo
+   poco per un codice di reperto lungo dodici caratteri. Nella sola pagina di
+   documentazione l'accento del testo si scurisce quanto basta a superare 4,5:1
+   (misurato: 4,8:1), e il testo secondario si allontana un poco dallo sfondo,
+   perché qui si leggono paragrafi lunghi e non etichette di un pannello. Il
+   resto dell'applicazione resta com'è. */
+
+.doc {
+  --doc-accent-testo: var(--accent);
+  --doc-secondario: #808792;
+}
+
+[data-theme="light"] .doc {
+  --doc-accent-testo: #8f2400;
+  --doc-secondario: #3f444b;
+}
+
+.doc .doc-lettore,
+.doc .doc-num,
+.doc .doc-reperto-codice code,
+.doc .doc-campo-forma,
+.doc .doc-campo-forma code,
+.doc .doc-limiti li strong,
+.doc .doc-sezione a:hover,
+.doc .doc-indice-elenco a:hover {
+  color: var(--doc-accent-testo);
+}
+
+.doc .doc-introduzione,
+.doc .doc-indice-nota,
+.doc .doc-indice-piede,
+.doc .doc-fonte,
+.doc .doc-famiglia-spiega,
+.doc .doc-campo-esempio,
+.doc .doc-occorrenza p,
+.doc .doc-assente,
+.doc .doc-nota,
+.doc .doc-conteggio,
+.doc .doc-limite-num,
+.doc .doc-piede,
+.doc .doc-citazione footer,
+.doc .doc-reperto-titolo + span {
+  color: var(--doc-secondario);
+}
+
+.doc .doc-sezione p,
+.doc .doc-elenco li,
+.doc .doc-campo-spiega,
+.doc .doc-reperto p,
+.doc .doc-tabella td,
+.doc .doc-citazione p {
+  color: var(--text);
+}
+
+.doc .doc-occorrenza {
+  border-top-color: var(--line);
+}
+
+/* le voci d'accento che sono anche <p> vanno dichiarate più in specifico,
+   perché `.doc .doc-sezione p` le riporta al colore del corpo */
+.doc .doc-sezione p.doc-lettore,
+.doc .doc-sezione p.doc-nota {
+  color: var(--doc-accent-testo);
+}
+
+.doc .doc-sezione p.doc-nota {
+  color: var(--doc-secondario);
+}
+
+.doc .doc-campi p.doc-campo-esempio {
+  color: var(--doc-secondario);
+}
+
+.doc .doc-campi p.doc-campo-esempio.doc-assente {
+  color: var(--doc-secondario);
+  font-style: italic;
+}
+
+/* ---------- pagina del corpus ----------
+   Riusa l'impianto della documentazione (indice laterale + documento) perché è
+   lo stesso gesto: una pagina da leggere, non un pannello da esplorare. In più
+   porta tabelle larghe e un elenco di reperti filtrabile, che hanno bisogno di
+   regole proprie. */
+
+.corpus-provenienza {
+  margin: 0 0 32px;
+}
+
+/* la tabella dei casi: molte colonne, e a schermo stretto non deve scorrere di
+   lato — diventa una scheda per caso, con il nome della colonna davanti */
+
+.corpus-tabella-scorri {
+  margin: 20px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.corpus .doc-tabella.corpus-tabella-casi {
+  margin: 0;
+  font-size: 13px;
+  min-width: 100%;
+}
+
+.corpus .corpus-tabella-casi th {
+  /* l'intestazione è secondaria ma resta da leggere: usa il secondario della
+     pagina, non quello dei pannelli, che sul nero si ferma a 4,3:1 */
+  color: var(--doc-secondario);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  /* senza «nowrap»: a 1440px le due colonne compatte sono più strette del
+     loro titolo, e un titolo che non va a capo si sovrappone al vicino.
+     Va a capo solo la testata che non ci sta. */
+  white-space: normal;
+  line-height: 1.25;
+  padding: 8px 8px;
+}
+
+.corpus .corpus-tabella-casi th.corpus-num {
+  white-space: nowrap;
+}
+
+.corpus .corpus-tabella-casi td {
+  padding: 10px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.corpus .corpus-tabella-casi td:first-child {
+  min-width: 200px;
+  max-width: 380px;
+}
+
+.corpus .corpus-tabella-casi td.corpus-caso-cella {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: normal;
+}
+
+/* i figli di un contenitore flex non si restringono sotto il loro contenuto
+   minimo se non si dice «min-width: 0»: senza, un id lungo allarga la tabella */
+.corpus .corpus-tabella-casi td.corpus-caso-cella > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.corpus .corpus-caso-id {
+  white-space: normal;
+  font-size: 11px;
+  color: var(--doc-secondario);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.corpus-micro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.corpus-micro > span {
+  display: inline-flex;
+  gap: 3px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.corpus-micro-sigla {
+  color: var(--doc-secondario);
+  font-size: 10px;
+}
+
+.corpus .corpus-tabella-casi td:first-child a {
+  border-bottom: 1px solid var(--line);
+}
+
+.corpus .corpus-tabella-casi td:first-child a:hover {
+  color: var(--doc-accent-testo);
+  border-bottom-color: var(--doc-accent-testo);
+}
+
+.corpus-num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.corpus-testo-lungo {
+  max-width: 260px;
+  color: var(--doc-secondario);
+}
+
+/* una tabella che entra nello spazio, senza valore minimo che la faccia
+   sbordare oltre il contenitore: le colonne compatte contengono sigle */
+.corpus .doc-tabella.corpus-tabella-casi {
+  table-layout: fixed;
+  min-width: 0;
+  width: 100%;
+}
+
+.corpus .doc-tabella.corpus-tabella-casi th:first-child {
+  width: 34%;
+}
+
+.corpus-periodo {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+/* i file che non parsano */
+
+.corpus-illeggibili {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.corpus-illeggibili li {
+  border-left: 2px solid var(--doc-accent-testo);
+  padding: 4px 0 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.corpus-illeggibili li span {
+  font-size: 13px;
+  color: var(--doc-secondario);
+}
+
+/* ---------- l'esploratore dei reperti ---------- */
+
+.corpus-reperti {
+  margin-top: 28px;
+}
+
+.corpus-filtri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.corpus-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.corpus-filtro > span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--doc-secondario);
+}
+
+.corpus-filtro select {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 7px 8px;
+  min-height: 34px;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.corpus-filtro select:hover {
+  border-color: var(--doc-secondario);
+}
+
+.corpus-filtri-esito {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--doc-secondario);
+  margin: 12px 0 20px;
+}
+
+.corpus-azzera {
+  font-size: 12px;
+  padding: 4px 10px;
+  min-height: 28px;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.corpus-azzera:hover {
+  border-color: var(--doc-accent-testo);
+  color: var(--doc-accent-testo);
+}
+
+.corpus-gruppo {
+  margin-bottom: 28px;
+}
+
+.corpus-gruppo-testa {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 300;
+  text-transform: none;
+  padding-bottom: 8px;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.corpus-gruppo-nota {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--doc-secondario);
+  white-space: nowrap;
+}
+
+.corpus-reperti-elenco {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.corpus .corpus-reperto {
+  border-left: 2px solid var(--line);
+  padding: 10px 0 10px 14px;
+  min-width: 0;
+}
+
+.corpus .corpus-reperto:hover {
+  border-left-color: var(--doc-secondario);
+}
+
+.corpus-reperto-lacuna {
+  border-left-color: var(--line);
+}
+
+.corpus-reperto-testa {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.corpus .corpus-reperto-codice {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--doc-accent-testo);
+  word-break: break-word;
+}
+
+.corpus-reperto-famiglia {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--doc-secondario);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+}
+
+.corpus .corpus-reperto-dettaglio {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.corpus .corpus-reperto-dove {
+  font-size: 12px;
+  margin: 0;
+  color: var(--doc-secondario);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.corpus .corpus-reperto-dove a {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+
+.corpus .corpus-reperto-dove a:hover {
+  color: var(--doc-accent-testo);
+  border-bottom-color: var(--doc-accent-testo);
+}
+
+.corpus-reperto-caso {
+  color: var(--doc-secondario);
+}
+
+.corpus-vuoto,
+.corpus-avviso {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--doc-secondario);
+  border: 1px dashed var(--line);
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+
+.corpus-avviso {
+  border-style: solid;
+  border-left: 2px solid var(--doc-accent-testo);
+}
+
+/* ---------- i conteggi ---------- */
+
+.corpus-conteggi,
+.corpus-classifica {
+  list-style: none;
+  margin: 12px 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.corpus .corpus-conteggi li,
+.corpus .corpus-classifica li {
+  display: grid;
+  grid-template-columns: minmax(0, auto) 3.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  min-width: 0;
+}
+
+.corpus .corpus-conteggi li .corpus-dimensione {
+  color: var(--text);
+}
+
+.corpus .corpus-classifica li {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+}
+
+.corpus .corpus-classifica li .corpus-conteggio-nota {
+  grid-column: 2;
+}
+
+.corpus-conteggio-num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--text);
+  text-align: right;
+}
+
+.corpus .corpus-codice {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--doc-accent-testo);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.corpus .corpus-conteggio-nota {
+  font-size: 12px;
+  color: var(--doc-secondario);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.corpus .corpus-classifica a {
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+
+.corpus .corpus-classifica a:hover {
+  color: var(--doc-accent-testo);
+  border-bottom-color: var(--doc-accent-testo);
+}
+
+.corpus-codici-assenti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px 0 28px;
+  padding: 0;
+}
+
+.corpus .corpus-codici-assenti .corpus-codice {
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+}
+
+/* ---------- le obiezioni ---------- */
+
+.corpus-obiezioni {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.corpus .corpus-obiezione {
+  border-left: 2px solid var(--doc-accent-testo);
+  padding: 2px 0 2px 14px;
+  min-width: 0;
+}
+
+.corpus-obiezione-testa {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--doc-secondario);
+  margin-bottom: 4px;
+}
+
+.corpus-obiezione-autore {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.corpus-obiezione-testa time {
+  font-family: var(--mono);
+}
+
+.corpus .corpus-obiezione-testo {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 6px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- l'accesso ai dati ---------- */
+
+.corpus .corpus-dati {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.corpus .corpus-dati-link {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--doc-accent-testo);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.corpus .corpus-dati-link:hover {
+  border-color: var(--doc-accent-testo);
+  background: var(--panel-2);
+}
+
+/* ---------- i colori dei paragrafi del corpus, più in specifico ----------
+   `.doc .doc-sezione p` riporta ogni paragrafo al colore del corpo; qui si
+   ridichiarano, con la stessa specificità del selettore che li vince, i
+   paragrafi che devono restare secondari. */
+
+.doc .doc-sezione p.corpus-reperto-dove,
+.doc .doc-sezione p.corpus-vuoto,
+.doc .doc-sezione p.corpus-avviso,
+.doc .doc-sezione p.corpus-filtri-esito,
+.doc .doc-sezione p.corpus-provenienza,
+.doc .doc-sezione p.corpus-conteggio-nota {
+  color: var(--doc-secondario);
+}
+
+/* ---------- a schermo stretto: la tabella diventa una scheda per caso ---------- */
+
+@media (max-width: 900px) {
+  .corpus-tabella-scorri {
+    overflow-x: visible;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi,
+  .corpus .doc-tabella.corpus-tabella-casi tbody,
+  .corpus .doc-tabella.corpus-tabella-casi tr,
+  .corpus .doc-tabella.corpus-tabella-casi td {
+    display: block;
+    width: 100%;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi tr {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    background: var(--panel-2);
+  }
+  .corpus .doc-tabella.corpus-tabella-casi td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: none;
+    padding: 3px 0;
+    text-align: left;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi td::before {
+    content: attr(data-etichetta);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--doc-secondario);
+    flex: 0 0 auto;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi td:first-child {
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+    font-size: 15px;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .corpus .doc-tabella.corpus-tabella-casi td:first-child::before {
+    display: none;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi td.corpus-testo-lungo {
+    display: block;
+    max-width: none;
+    text-align: left;
+  }
+  .corpus .doc-tabella.corpus-tabella-casi td.corpus-num {
+    text-align: right;
+    justify-content: flex-end;
+  }
+  .corpus .corpus-conteggi li {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+  }
+  .corpus .corpus-conteggi li .corpus-conteggio-nota {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .testata-azioni {
+    gap: 2px;
+  }
+  .testata-voce {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .corpus-filtri {
+    grid-template-columns: 1fr;
+  }
+  .corpus .corpus-classifica li,
+  .corpus .corpus-conteggi li {
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
+  }
+}
+
+
+/* ---------- il pulsante del catalogo in cima alla sidebar ----------
+   Il catalogo non vive più qui: la sidebar serve a navigare dentro il caso
+   aperto. Resta un pulsante che dice qual è il caso aperto e apre il modale. */
+
+.apri-catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--panel-2);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  min-height: 0;
+}
+
+.apri-catalogo:hover {
+  background: var(--panel);
+  border-color: var(--text-secondary);
+  border-left-color: var(--accent);
+}
+
+.apri-catalogo-occhiello {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.apri-catalogo-nome {
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.apri-catalogo-azione {
+  font-size: 11px;
+  color: var(--accent-testo);
+}
+
+/* ---------- il modale del catalogo ----------
+   Un velo sopra il guscio a tre pannelli: il guscio sotto resta com'è, quindi
+   il caso aperto e la bozza dell'editor non si toccano. Il modale è largo
+   quanto il lavoro che deve contenere — albero a sinistra, dettaglio a destra —
+   e scorre per conto suo. */
+
+.modale-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+[data-theme="light"] .modale-velo {
+  background: rgba(20, 24, 30, 0.48);
+}
+
+.modale {
+  display: flex;
+  flex-direction: column;
+  width: min(1180px, 100%);
+  height: min(760px, 100%);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modale-testa {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+.modale-testa h2 {
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.modale-azioni-testa {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.modale-avviso {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 13px;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+
+.modale-avviso.ok {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+}
+
+.modale-avviso.ko {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+}
+
+.modale-avviso-chiudi {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  min-height: 0;
+  color: var(--text-secondary);
+}
+
+.modale-corpo {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.15fr);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.modale-albero {
+  overflow: auto;
+  padding: 12px 12px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.modale-dettaglio {
+  overflow: auto;
+  padding: 16px 20px 24px;
+}
+
+.modale-piede {
+  margin: 16px 4px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+/* l'albero */
+
+.albero-livello {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.albero-cartella {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+}
+
+.albero-cartella-nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-height: 24px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.albero-cartella-nome:hover {
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.albero-segno {
+  display: inline-block;
+  width: 12px;
+  font-family: var(--mono);
+  color: var(--text-secondary);
+}
+
+.albero-cartella .meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  word-break: break-all;
+}
+
+.albero-caso-riga {
+  list-style: none;
+}
+
+.albero-caso {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-left: 2px solid var(--line);
+  background: transparent;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-right: 10px;
+  margin-bottom: 2px;
+  min-height: 0;
+}
+
+.albero-caso:hover {
+  background: var(--panel);
+  border-left-color: var(--text-secondary);
+}
+
+.albero-caso.scelto {
+  background: var(--panel);
+  border-left-color: var(--accent);
+  border-color: var(--line);
+}
+
+.albero-caso.aperto .albero-caso-nome::after {
+  content: " · aperto";
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-testo);
+}
+
+.albero-caso.in-errore {
+  border-left-color: var(--accent);
+}
+
+.albero-caso-nome {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.albero-caso-file {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.albero-caso-stato {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.albero-caso-stato .accento {
+  color: var(--accent-testo);
+}
+
+.albero-caso-stato.ko {
+  color: var(--accent);
+}
+
+/* i pannelli del modale: form e dettaglio */
+
+.modale-form,
+.dettaglio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modale-form h3,
+.dettaglio h3 {
+  font-size: 17px;
+}
+
+.dettaglio h4 {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.modale-form label,
+.modale-campo label,
+.conferma-parola {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.modale-form input,
+.modale-form select,
+.modale-form textarea,
+.dettaglio input,
+.dettaglio select,
+.conferma-parola input {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 8px;
+  min-height: 32px;
+}
+
+.modale-form textarea,
+.conferma-parola input {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.modale-campo {
+  border: 1px solid var(--line);
+  padding: 10px 12px 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modale-campo legend {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.modale-campo input[type="file"] {
+  font-size: 12px;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+}
+
+.modale-form-azioni {
+  display: flex;
+  gap: 8px;
+}
+
+.modale-anteprima {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0;
+  word-break: break-all;
+}
+
+.modale-elenco {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modale-vuoto p {
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+/* il dettaglio di un caso */
+
+.dettaglio-testa h3 {
+  font-size: 18px;
+  margin: 2px 0 4px;
+}
+
+.dettaglio-file {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0;
+  word-break: break-all;
+}
+
+.dettaglio-aperto {
+  color: var(--accent-testo);
+}
+
+.dettaglio-numeri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.dettaglio-numeri div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  min-width: 74px;
+}
+
+.dettaglio-numeri dt {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dettaglio-numeri dd {
+  margin: 0;
+  font-size: 16px;
+  font-family: var(--mono);
+}
+
+.dettaglio-azioni {
+  display: flex;
+  gap: 8px;
+}
+
+.dettaglio-sezione {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dettaglio-riga {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dettaglio-riga input,
+.dettaglio-riga select {
+  flex: 1 1 160px;
+  width: auto;
+  max-width: 320px;
+}
+
+.dettaglio-rimozione {
+  border-top: 1px solid var(--accent);
+}
+
+button.pericolo {
+  border-color: var(--accent);
+  color: var(--accent-testo);
+}
+
+button.pericolo:hover:not(:disabled) {
+  background: var(--accent);
+  color: #000000;
+}
+
+button.pericolo.attivo {
+  background: var(--accent);
+  color: #000000;
+}
+
+.conferma.pericolo {
+  border: 1px solid var(--accent);
+  border-left: 3px solid var(--accent);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conferma-numeri {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.conferma-numeri li {
+  margin-bottom: 3px;
+}
+
+.conferma-ricerca {
+  font-size: 13px;
+  line-height: 1.5;
+  border-left: 3px solid var(--accent);
+  padding: 6px 0 6px 10px;
+  margin: 0;
+  background: var(--panel);
+}
+
+.conferma-parola {
+  max-width: 320px;
+}
+
+/* il campo della parola di conferma segue la sua etichetta, invece di
+   allinearsi come una colonna di form: qui l'etichetta è una frase */
+.conferma-parola span {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .modale-velo {
+    padding: 0;
+  }
+  .modale {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .modale-corpo {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 45%) minmax(0, 1fr);
+  }
+  .modale-albero {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* A schermo stretto il modale parte sotto la testata del sito, invece che
+   dietro: la testata è fissa e alta 50 px, e un velo a tutto schermo le
+   passava sotto, tagliando il titolo del catalogo. */
+@media (max-width: 640px) {
+  .modale-velo {
+    top: var(--testata);
+    align-items: flex-start;
+  }
+  .modale {
+    height: 100%;
+    max-height: 100%;
+  }
+}
+
+/* A schermo stretto la testata va a capo: le quattro azioni non ci stanno in
+   riga con il titolo, e una testata tagliata nasconde metà del catalogo prima
+   ancora di entrare nell'albero. Le righe della griglia diventano «auto»
+   perché una testata più alta non deve spingere il corpo fuori dalla vista. */
+@media (max-width: 640px) {
+  .modale-testa {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .modale-testa h2 {
+    font-size: 16px;
+  }
+  .modale-azioni-testa {
+    width: 100%;
+  }
+  .modale-azioni-testa button {
+    flex: 1 1 auto;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .modale-avviso {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+  .modale-corpo {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .modale-albero {
+    max-height: 40vh;
+  }
+  .modale-dettaglio {
+    padding: 14px;
+  }
+  .dettaglio-numeri div {
+    min-width: 64px;
+    padding: 5px 10px;
+  }
+}

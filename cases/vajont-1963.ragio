@@ -1,0 +1,220 @@
+# Ragio — caso storico: la diga del Vajont e il terzo invaso del 1963
+#
+# CASO SCELTO: l'innalzamento dell'invaso del Vajont oltre la quota di
+# sicurezza di 700 m s.l.m. nell'estate 1963, fino ai 710 m raggiunti ai primi
+# di settembre, e la frana del monte Toc che il 9 ottobre 1963 alle 22:39
+# travolse la valle.
+#
+# PERCHÉ QUESTO CASO. Il brief chiedeva una decisione politica chiusa, il cui
+# esito è noto, in cui l'incertezza sullo scenario pesi davvero: cioè una
+# decisione che poggiava su una previsione poi rivelatasi sbagliata. Il Vajont
+# è il caso esemplare. La decisione di alzare il lago non si reggeva su un
+# giudizio politico, ma su un calcolo: la relazione del professor Augusto
+# Ghetti del 3 luglio 1962, costruita su un modello idraulico in scala 1:200,
+# concludeva che a quota 700 m l'evento più catastrofico prevedibile produceva
+# un sovralzo di 27,5 m e che «la quota di 700 m slm può considerarsi di
+# assoluta certezza». La frana reale fu di volume circa otto volte il massimo
+# previsto, scese a una velocità tripla, e l'onda superò di oltre 200 m il
+# coronamento della diga, che pure restò in piedi. Il 9 ottobre 1963 morirono
+# 1.910-1.917 persone.
+#
+# L'esito giudiziario è la parte decisiva per questo strumento: la Cassazione,
+# il 25 marzo 1971, riconobbe la prevedibilità dell'evento e condannò Alberico
+# Biadene e Francesco Sensidoni per inondazione aggravata dalla previsione
+# dell'evento. Non è un caso di sfortuna: è un caso in cui una previsione
+# sbagliata è stata usata come se fosse una certezza, ed è esattamente il
+# difetto strutturale che un modello a cinque dimensioni deve saper mostrare.
+#
+# NOTA DI METODO. Questa è una ricostruzione, non un verbale. Nessuno, nel
+# 1963, scrisse un ragionamento in questa forma: qui si ricompone, nelle cinque
+# dimensioni, ciò che il testo delle fonti documenta. Dove la fonte tace o
+# lascia aperto, l'elemento è dichiarato «assunzione» o «speculativo» invece di
+# essere inventato; dove la ricostruzione interpreta, l'interpretazione è
+# dichiarata nel testo dell'elemento stesso.
+#
+# LE FONTI sono dichiarate con «documento» qui sotto. Le citazioni della
+# relazione Ghetti sono riprese dal testo che ne riporta ampi stralci; il
+# testo del rapporto non è stato consultato nell'originale, e questo è un
+# limite dichiarato.
+#
+# NOTA SULLO STATO STANTIO. L'elemento s_previsione_modello è marcato
+# «cambiato»: il linguaggio usa quella marca per dire «questo elemento non vale
+# più come quando è stato scritto». È la verità storica del caso — la
+# previsione su cui poggiava la decisione fu smentita dai fatti — e serve a
+# mostrare la propagazione: tutto ciò che dipendeva da quella previsione
+# risulta stantio e va riletto.
+#
+# NOTA SULL'OBIEZIONE NON AFFRONTATA (v2). La voce documenta un'obiezione
+# esplicita e anteriore al disastro: il 21 febbraio 1961, su «L'Unità», Tina
+# Merlin denunciò la possibilità che una frana cadesse nel lago e provocasse
+# danni enormi, dopo aver raccolto le preoccupazioni degli abitanti della
+# valle. Non fu una profezia generica: era la stessa obiezione che la frana del
+# 9 ottobre 1963 avrebbe reso vera. La fonte dice che fu «inascoltata dalle
+# istituzioni», che la giornalista fu denunciata per diffusione di notizie
+# false, processata e assolta. Nessuna replica è documentata: non c'è un atto
+# con cui SADE, Enel o il Ministero risposero nel merito all'obiezione. Per
+# questo l'obiezione resta nel caso come elemento che «obietta» e non ha una
+# «replica»: è il reperto obiezione_non_affrontata, ed è la verità del caso,
+# non un difetto della ricostruzione. Non si è inventata una risposta che le
+# fonti non danno.
+
+ragionamento "Alzare il lago del Vajont: la previsione del 1962 e la frana del 1963"
+
+tipo tecnica
+
+caso "Italia, valle del Vajont, 1963. La diga del Vajont, alta 261,60 m e con quota di massimo invaso a 722,50 m, è pronta dal 1961 ma non ancora collaudata. Portarla al collaudo significa riempire il serbatoio; ma sul versante sinistro del monte Toc è stata individuata una grande frana, che nel novembre 1960 si è già mossa con il lago a 650 m. La relazione del modello idraulico del 3 luglio 1962 indica nella quota 700 m la soglia di sicurezza. Nell'estate 1963 il lago viene portato a 710 m: la frana accelera, e il 9 ottobre 1963, mentre l'invaso viene riabbassato verso i 700 m, circa 260 milioni di metri cubi di roccia scivolano nel bacino. L'onda supera il coronamento della diga di oltre 200 m e distrugge Longarone e la valle: 1.910-1.917 vittime."
+
+decisore sade_enel: "la SADE, concessionaria e costruttrice dell'impianto, e dal 1963 l'Enel, subentrato nella gestione; le autorizzazioni all'invaso sono del Ministero dei lavori pubblici"
+
+interessato abitanti_valle: "gli abitanti dei comuni a valle della diga: Longarone, Codissago, Castellavazzo, Erto e Casso"
+interessato operai_impianto: "gli operai e i tecnici presenti sull'impianto la notte del 9 ottobre 1963"
+interessato ente_gestore: "la SADE prima e l'Enel poi, come esercenti dell'impianto idroelettrico"
+interessato stato: "lo Stato, che aveva finanziato l'opera e attendeva il collaudo"
+
+documento diga: "Voce «Diga del Vajont», Wikipedia in italiano (dati tecnici: altezza 261,60 m, quota di massimo invaso 722,50 m, committente SADE, approvazione ministeriale del progetto il 17 luglio 1957)" @ https://it.wikipedia.org/wiki/Diga_del_Vajont
+documento disastro: "Voce «Disastro del Vajont», Wikipedia in italiano (sezioni sulle prove del modello idraulico, con ampi stralci della relazione Ghetti del 3 luglio 1962; sugli invasi sperimentali; sulle vicende giudiziarie)" @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+
+# ============================================================
+# REALITY — il mondo, le entità e le loro relazioni
+# ============================================================
+
+elemento r_diga :: entita
+  dice "La diga del Vajont è un'opera ad arco a doppia curvatura, alta 261,60 m dal piano delle fondazioni, con quota del piano stradale a 725 m e quota di massimo invaso a 722,50 m s.l.m. Il progetto ottenne l'approvazione ministeriale il 17 luglio 1957."
+  fonte "Voce «Diga del Vajont», Wikipedia in italiano, sezione Dati tecnici." @ https://it.wikipedia.org/wiki/Diga_del_Vajont
+  tocca ente_gestore, stato
+
+elemento r_toc :: entita
+  dice "Sul versante sinistro del bacino, il monte Toc, è presente un'antica frana la cui fronte si estende per circa 1,8 km, dalla quota 600 alla quota 1200 m s.l.m.; la massa in movimento è stimata in alcune centinaia di milioni di metri cubi."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Le prove del modello idraulico: stralcio della relazione Ghetti che descrive la formazione franosa." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  tocca abitanti_valle
+
+elemento r_frana_1960 :: entita
+  dice "Il 4 novembre 1960, con il lago a quota 650 m, una parte della frana del Toc scivolò nel bacino provocando un'ondata di circa 10 metri, e si aprì una fessura perimetrale lunga oltre 2500 m tra le quote 930 e 1360 m."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione La prima prova d'invaso." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  tocca abitanti_valle, ente_gestore
+
+elemento r_relazione_concessione :: relazione
+  dice "La diga è concessione idroelettrica della SADE, che la progetta, la costruisce e la gestisce; con il decreto presidenziale del 14 marzo 1963 l'impianto passa all'Enel, e il verbale di consegna è del 27 luglio 1963."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione La nazionalizzazione delle industrie elettriche e il passaggio all'Enel." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  tocca ente_gestore, stato
+
+elemento r_assunzione_modello :: assunzione
+  dice "Si assume che il modello in scala 1:200 riproduca il comportamento della frana reale: la simulazione fu condotta con superfici di scorrimento inclinate di 30° e 42° e con tempi di caduta fino a un minuto. Che un modello idraulico in scala riproduca fedelmente un fenomeno geologico è l'assunzione su cui poggia l'intera previsione, e non è mai stata verificata prima del disastro."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Le prove del modello idraulico: prima e seconda serie di esperimenti." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+
+# ============================================================
+# CONTEXT — le condizioni attuali e il perimetro di osservazione
+# ============================================================
+
+elemento c_nazionalizzazione :: condizione
+  dice "La legge 6 dicembre 1962, n. 1643 istituisce l'Enel e trasferisce a esso le imprese elettriche: l'indennizzo alla SADE è calcolato sul valore delle azioni nel triennio 1959-1961, senza riferimento al valore o alla funzionalità degli impianti."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione La nazionalizzazione delle industrie elettriche." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+
+elemento c_fondi_congelati :: condizione
+  dice "La parte dei fondi erogati dallo Stato come finanziamento all'opera restava congelata per legge fino a dopo il collaudo: senza collaudo l'impianto non entrava in esercizio e quei fondi non si sbloccavano."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Le vicende giudiziarie: sulla quota di collaudo di 722,50 m e sui fondi statali congelati fino a dopo il collaudo." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+
+elemento c_movimenti_1962 :: condizione
+  dice "Nella seconda prova d'invaso i movimenti della frana ripresero nell'aprile 1962 e nel novembre 1962, con la quota a 700 m, raggiunsero la velocità di 1,5 cm al giorno; uno svaso terminato nel marzo 1963, con il lago a 650 m, li arrestò."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Gli invasi sperimentali per il collaudo della diga." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  tocca abitanti_valle
+
+elemento c_perimetro_modello :: perimetro
+  dice "Il modello idraulico fu indirizzato a verificare gli effetti sulla diga e sulle sponde del serbatoio, non a riprodurre il fenomeno naturale della frana né a seguire la propagazione dell'onda lungo il Vajont e il Piave. Il perimetro dell'osservazione era quindi la stabilità dell'opera e delle sponde, non la sicurezza degli abitati a valle."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Le prove del modello idraulico del serbatoio: lo studio «fu dunque indirizzato in questo senso piuttosto che a riprodurre il fenomeno naturale della frana»." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  tocca abitanti_valle
+
+# ============================================================
+# SCENARIO — gli eventi, le evoluzioni possibili e le incertezze
+# ============================================================
+
+elemento s_previsione_modello :: scenario
+  dice "Secondo la relazione del modello, una frana che scenda nel bacino in 1-1,30 minuti produce un sovralzo ondoso di 27,5 m e uno sfioro dell'ordine di 30.000 m³/s; a quota 700 m l'evento più sfavorevole provoca un sovralzo di 27 m e uno sfioro poco superiore a 2000 m³/s, con danni trascurabili a valle. La relazione conclude che «la quota di 700 m slm può considerarsi di assoluta certezza nei riguardi anche del più catastrofico prevedibile evento di frana»."
+  fonte "Relazione «Esame su modello idraulico degli effetti di una eventuale frana nel lago serbatoio del Vajont», Istituto di Idraulica dell'Università di Padova, Centro Modelli, Padova 3 luglio 1962, firmata Augusto Ghetti; stralci riportati nella voce «Disastro del Vajont», Wikipedia in italiano." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  sostegno stimata
+  dipende da r_assunzione_modello, c_perimetro_modello
+  cambiato "la frana reale fu di volume circa otto volte il massimo previsto, scese a velocità tripla, e l'onda scavalco il coronamento di oltre 200 m: la previsione è smentita dai fatti del 9 ottobre 1963."
+  tocca abitanti_valle, ente_gestore
+
+elemento s_frana_reale :: scenario
+  dice "Lo scenario che si verificò: circa 263 milioni di metri cubi di roccia scivolano nel bacino alla velocità di 30 m/s, l'onda supera di oltre 200 m il coronamento della diga, e l'acqua tracima nella valle."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Descrizione e sezione Studi successivi: frana di quasi 300 milioni di m³ (circa otto volte il massimo previsto), velocità tripla, energia cinetica circa cento volte il massimo previsto, onda oltre 200 m sul coronamento." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  sostegno stimata
+  tocca abitanti_valle
+
+elemento s_svaso_controllato :: scenario
+  dice "Dal 1960 la strategia seguita era di abbassare il lago di 4-5 m per volta, con pause di alcuni giorni, per fermare la frana senza farla precipitare: si ipotizzava che uno svaso graduale bastasse. La stessa fonte segnala questa ricostruzione come priva di fonte puntuale, e la lascia come ipotesi."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Le verifiche sulle sponde del lago: strategia di svaso graduale; il passo sul ritorno oltre quota 700 m è segnato nella voce come «senza fonte»." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  sostegno speculativa
+  dipende da c_movimenti_1962
+  tocca ente_gestore
+
+# ============================================================
+# PROBLEM — la criticità, gli obiettivi e i vincoli
+# ============================================================
+
+elemento p_impianto_fermo :: criticita
+  dice "L'impianto era costruito e non collaudato: senza il collaudo non produceva, i fondi statali restavano congelati, e i costi di costruzione erano lievitati per le varianti in corso d'opera (tra cui la galleria di sorpasso). Prolungare l'attesa significava continuare ad ammortizzare un'opera inerte."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Le vicende giudiziarie: costi di costruzione, fondi congelati fino al collaudo, quota di collaudo di 722,50 m." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  dipende da r_relazione_concessione, c_fondi_congelati
+  tocca ente_gestore, stato
+
+elemento o_esercizio :: obiettivo
+  dice "Mettere in esercizio l'impianto idroelettrico del Vajont: portarlo al collaudo, sbloccare i fondi e produrre energia."
+  dipende da p_impianto_fermo
+  tocca ente_gestore, stato
+
+elemento o_sicurezza_valle :: obiettivo
+  dice "Non esporre gli abitati a valle a un'onda generata da una frana nel bacino: che nessuna conseguenza della gestione del lago raggiunga le persone che vivono sotto la diga."
+  tocca abitanti_valle
+
+elemento v_quota700 :: vincolo
+  dice "Il modello indica la quota di 700 m s.l.m. come soglia di sicurezza: al di sopra, secondo la relazione, le conseguenze per i paesi a fondovalle sarebbero state drammatiche in caso di frana."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Il dibattito sulla prevedibilità dell'evento, che richiama la relazione del modello: conseguenze drammatiche per i paesi a fondovalle se la frana fosse caduta con l'invaso sopra i 700 m." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  dipende da s_previsione_modello
+  tocca abitanti_valle, ente_gestore
+
+# L'obiezione documentata e anteriore al disastro: Tina Merlin, «L'Unità»,
+# 21 febbraio 1961. Obietta alla soglia di sicurezza e alla fiducia nel lago;
+# non dipende dalla previsione del modello, perché il suo argomento è la
+# frana stessa, non il calcolo. Non ha replica: nessuna fonte documenta una
+# risposta nel merito. È l'obiezione_non_affrontata del caso.
+elemento p_obiezione_merlin :: criticita
+  dice "Il 21 febbraio 1961, due anni e mezzo prima del disastro, Tina Merlin scrive su «L'Unità» che una frana può cadere nel lago e provocare danni enormi, raccogliendo le preoccupazioni degli abitanti della valle sotto il monte Toc: «si denunciava l'esistenza di un sicuro pericolo costituito dalla formazione del lago». L'articolo è un'obiezione al presupposto che il lago, a quelle quote, fosse sicuro."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione sulle denunce: articolo di Tina Merlin su «L'Unità» del 21 febbraio 1961, la citazione, la denuncia per diffusione di notizie false, il processo e l'assoluzione." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  tocca abitanti_valle, ente_gestore
+  obietta v_quota700, s_previsione_modello
+
+# ============================================================
+# DECISION — le alternative, i criteri e le conseguenze
+# ============================================================
+
+elemento d_alzare_715 :: alternativa
+  dice "Portare l'invaso oltre la soglia del modello, fino alla quota di 715 m autorizzata: il terzo invaso sperimentale comincia nell'aprile 1963, il lago tocca i 710 m ai primi di settembre."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Gli invasi sperimentali per il collaudo della diga: autorizzazione fino a 715 m, quota fermata a 710." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  adottata
+  valuta o_esercizio, o_sicurezza_valle
+  dipende da s_previsione_modello, p_impianto_fermo, v_quota700
+  tocca ente_gestore, abitanti_valle
+
+elemento d_fermarsi_700 :: alternativa
+  dice "Fermarsi alla quota di sicurezza indicata dal modello, i 700 m, e rinviare il collaudo a quando la frana fosse stata stabilizzata o l'invaso messo in sicurezza."
+  scartata "Fermarsi significava rinviare il collaudo, e con esso l'esercizio dell'impianto e lo sblocco dei fondi: il costo del rinvio era certo, mentre il rischio della frana, secondo il modello, era calcolato e contenuto. La fonte non documenta una delibera in cui lo scarto sia stato motivato in questi termini: la motivazione è ricostruita dalla condizione economica e dalla previsione, non da un verbale."
+  valuta o_esercizio, o_sicurezza_valle
+  dipende da p_impianto_fermo, v_quota700
+  tocca ente_gestore
+
+elemento c_conseguenza_prevista :: conseguenza
+  dice "Conseguenza attesa sulla base della previsione: uno sfioro poco superiore a 2000 m³/s e un sovralzo di 27 m, cioè acqua oltre il ciglio della diga ma con danni trascurabili a valle."
+  fonte "Relazione Ghetti del 3 luglio 1962, stralci riportati nella voce «Disastro del Vajont», Wikipedia in italiano." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  di d_alzare_715
+  dipende da d_alzare_715, s_previsione_modello
+  tocca abitanti_valle
+
+elemento c_conseguenza_reale :: conseguenza
+  dice "Conseguenza che si verificò: la frana di circa 263 milioni di metri cubi generò un'onda che superò di oltre 200 m il coronamento; l'acqua tracimò nella valle e distrusse Longarone e gli altri abitati. Le vittime furono 1.910-1.917."
+  fonte "Voce «Disastro del Vajont», Wikipedia in italiano, sezione Descrizione e sezione Vittime." @ https://it.wikipedia.org/wiki/Disastro_del_Vajont
+  di d_alzare_715
+  dipende da d_alzare_715
+  allineato
+  tocca abitanti_valle, operai_impianto

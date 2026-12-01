@@ -1,0 +1,241 @@
+# Ragio — caso storico: la campagna di vaccinazione contro l'influenza suina, Stati Uniti 1976
+#
+# CASO SCELTO: la decisione, presa fra il febbraio e il marzo 1976 dal governo
+# federale degli Stati Uniti su raccomandazione del CDC, di immunizzare l'intera
+# popolazione contro un ceppo di influenza suina H1N1 comparso alla base
+# militare di Fort Dix, New Jersey. La campagna partì in ottobre, si fermò il
+# 16 dicembre 1976 dopo l'emergere della sindrome di Guillain-Barré, e
+# l'epidemia che doveva prevenire non arrivò mai.
+#
+# PERCHÉ QUESTO CASO. Il corpus aveva due casi e un difetto comune: in entrambi
+# la previsione sbagliata è stata giudicata — il Vajont ha una sentenza che
+# riconosce la prevedibilità dell'evento, l'esempio di carenze è costruito per
+# far scattare i controlli. Serviva il caso opposto: una decisione difendibile
+# con le informazioni di allora, un esito cattivo, e un giudizio ex post
+# contestato. L'influenza suina del 1976 è esattamente questo, e la
+# contestazione è documentata da entrambe le parti: c'è chi la chiama una
+# risposta troppo rapida (Krause), chi un errore che ha alimentato la sfiducia
+# nei vaccini, e chi scrive che l'affare «non ci dice se, davanti
+# all'incertezza scientifica, sia meglio eccedere in cautela o in intervento»
+# (Gostin). La rivista ufficiale dell'epoca, il rapporto Neustadt-Fineberg
+# commissionato dal segretario HEW Joseph Califano, parla di un successo
+# «qualificato» nei numeri e di una malattia che non ricomparve, e questo
+# giudizio stesso è stato discusso.
+#
+# CHE COSA QUESTO CASO DIMOSTRA. La struttura del ragionamento del 1976 regge:
+# un'osservazione sul mondo con una fonte, un rischio dichiarato con il suo
+# grado di sostegno, obiettivi distinti, un vincolo di innocuità, due
+# alternative confrontate sugli stessi criteri, conseguenze stimate per
+# entrambe, portatori di interesse nominati e toccati. Il validatore, su questo
+# caso, non trova alcuna fallacia, alcun difetto, alcun sospetto e nessuna
+# lacuna. Non è un caso costruito per farlo tacere: il caso è codificato per
+# intero, con i suoi difetti veri (il più grande: la campagna non aveva un
+# freno, e il segnale di Guillain-Barré arrivò dopo 40 milioni di dosi). Il
+# punto è che quel difetto non è un difetto *di struttura*, e il validatore non
+# ha il vocabolario per dirlo — né per dire che l'esito era imprevedibile.
+#
+# NOTA DI METODO. Questa è una ricostruzione, non un verbale. Nessuno, nel
+# 1976, scrisse il proprio ragionamento in questa forma: qui si ricompone nelle
+# cinque dimensioni ciò che le fonti documentano. Dove la fonte tace, l'elemento
+# è dichiarato «assunzione» o il grado di sostegno è dichiarato «speculativa»
+# invece di essere inventato; dove la ricostruzione interpreta, l'interpretazione
+# è dichiarata nel testo dell'elemento stesso.
+#
+# LE FONTI. Due documenti, entrambi consultati in modo indiretto:
+#  - il rapporto Neustadt-Fineberg del 1978, di cui si è letta la scheda
+#    editoriale del National Academies Press, non il testo;
+#  - la voce enciclopedica «1976 swine flu outbreak», che riporta la cronologia
+#    e cita Sabin, Krause, Gostin e Kolata.
+# Non sono stati consultati: il memorandum di Sencer del 13 febbraio 1976, il
+# testo integrale del rapporto Neustadt-Fineberg, l'editoriale di Sabin sul New
+# York Times, i dati originali del CDC sulla Guillain-Barré. Le cifre qui
+# riportate sono quelle delle due fonti lette, e la voce stessa segnala
+# incoerenze interne su alcune di esse: dove accade, l'elemento lo dice.
+#
+# NOTA SULLO STATO STANTIO. Lo scenario s_ondata_1976_77 è marcato «cambiato»
+# perché è la verità storica del caso: si attendeva un'ondata nella stagione
+# 1976-77, l'ondata non arrivò, e nel luglio 1976 le indagini in altre parti del
+# mondo non trovarono il ceppo. È una previsione ritenuta valida e rivelatasi
+# sbagliata, e quindi va marcata. Tutto ciò che poggiava su quella previsione
+# diventa stantio e va riletto: è la propagazione, e non è una condanna.
+#
+# NOTA SULLE DIPENDENZE. Il caso ha dipendenze naturali: la campagna dipende
+# dalla previsione dell'ondata perché è la sua urgenza; lo stoccaggio no, ed è
+# per questo che le due alternative non diventano stantie insieme. Dove una
+# dipendenza non c'era, non è stata aggiunta.
+
+ragionamento "Immunizzare l'America contro l'influenza suina: la campagna del 1976"
+
+tipo clinica
+
+caso "Stati Uniti, 1976. Alla base militare di Fort Dix, nel New Jersey, un ceppo di influenza suina H1N1 imparentato con quello della pandemia del 1918 uccide un soldato e ne ospedalizza tredici. Il CDC, diretto da David Sencer, raccomanda il 13 febbraio 1976 di immunizzare l'intera popolazione prima dell'autunno; il presidente Gerald Ford annuncia il programma, il Congresso lo finanzia con 135 milioni di dollari ad aprile, e fra luglio e agosto approva l'indennizzo delle aziende, che non riescono a ottenere copertura assicurativa. La campagna comincia in ottobre; il 16 dicembre, dopo 362 casi di sindrome di Guillain-Barré insorti in sei settimane su circa 45 milioni di vaccinati, viene sospesa e non ripresa. L'epidemia non arrivò mai."
+
+decisore governo_federale: "il governo federale degli Stati Uniti: il CDC con il suo direttore David Sencer ne raccomandò il programma, il presidente Gerald Ford lo annunciò in televisione, il Congresso lo finanziò e ne approvò l'indennizzo"
+
+interessato popolazione: "le decine di milioni di persone che sarebbero state vaccinate, e in particolare i bambini e i giovani adulti"
+
+interessato militari: "i soldati della base di Fort Dix, dove il ceppo è comparso, e più in generale il personale delle forze armate"
+
+interessato aziende: "le aziende produttrici di vaccino (Merrill, Merck e le altre), che avevano già prodotto scorte prima della licenza"
+
+interessato autorita_sanitarie: "il CDC, il National Institutes of Health e il Dipartimento della salute, dell'istruzione e del welfare, che rispondono del programma davanti al pubblico"
+interessato governo: "il governo federale come firmatario politico del programma: la presidenza e il Congresso, che ne rispondono davanti agli elettori"
+
+documento rapporto_neustadt: "National Research Council, «The Swine Flu Affair: Decision-Making on a Slippery Disease», di Richard Neustadt e Harvey Fineberg, Washington DC 1978; consultata la scheda editoriale, non il testo" @ https://www.nationalacademies.org/publications/12660
+documento voce_suina: "Voce «1976 swine flu outbreak», Wikipedia in inglese: cronologia del 1976-77, cifre delle vaccinazioni e dei casi di Guillain-Barré, citazioni di Sabin, Krause, Gostin e Kolata" @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+
+# ============================================================
+# REALITY — il mondo, le entità e le loro relazioni
+# ============================================================
+
+elemento r_fort_dix :: entita
+  dice "Nel gennaio 1976 alcuni soldati di Fort Dix, nel New Jersey, si ammalano di una malattia respiratoria diagnosticata come influenza. Il mese successivo il soldato David Lewis, che aveva i sintomi, partecipa a una marcia forzata di otto chilometri, crolla e muore. Il dipartimento sanitario del New Jersey esamina i campioni: la maggior parte è del comune ceppo A/Victoria, due no. I campioni atipici arrivano al CDC di Atlanta, che vi trova un'influenza suina A imparentata con quella della pandemia del 1918. Il bilancio del focolaio è di un morto e tredici ricoverati."
+  fonte "Voce «1976 swine flu outbreak», sezione sul focolaio di Fort Dix." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca militari, popolazione
+
+elemento r_parentela_1918 :: relazione
+  dice "Il ceppo di Fort Dix è un H1N1 legato a quello della pandemia del 1918, che uccise fra 50 e 100 milioni di persone nel mondo. La parentela è il fatto su cui poggia l'intera lettura del rischio: non una somiglianza metaforica, ma una relazione fra due virus."
+  fonte "Voce «1976 swine flu outbreak», sezione sul focolaio di Fort Dix: il CDC vi trovò «evidence of swine influenza A related to the 1918 flu pandemic»." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca popolazione
+
+elemento r_vaccino :: entita
+  dice "Il vaccino è quello a virus inattivato di Jonas Salk, prodotto da più aziende private. Ogni azienda prepara i propri lotti e li sottopone al Bureau of Biologics della FDA, che li approva: il primo via libera è del 2 settembre 1976, le prime spedizioni agli stati del 22 settembre."
+  fonte "Voce «1976 swine flu outbreak», cronologia del 1976: approvazione della FDA e prima spedizione di Merck." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca aziende, popolazione
+
+elemento r_assunzione_sicurezza :: assunzione
+  dice "Si dà per vero che un vaccino inattivato il cui lotto supera i test di innocuità richiesti sia sicuro quando viene somministrato a decine di milioni di persone. L'assunzione non è documentata da un calcolo: i test di lotto escludono la presenza di virus vivo, non misurano la frequenza di un effetto avverso raro, che a scala di popolazione può esistere senza essere osservabile prima della licenza. È la premessa su cui poggia il vincolo di innocuità, ed è dichiarata qui perché altrimenti resterebbe implicita."
+  fonte "Voce «1976 swine flu outbreak»: il vaccino è a virus inattivato, ogni azienda sottopone i campioni alla FDA, e la sindrome di Guillain-Barré emerge solo a campagna avviata." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+
+# ============================================================
+# CONTEXT — le condizioni attuali e il perimetro di osservazione
+# ============================================================
+
+elemento c_diffusione_ignota :: condizione
+  dice "Al momento della decisione non si sa se il ceppo si sia diffuso oltre Fort Dix: non ci sono casi accertati altrove, e non ci sono elementi per escluderli. La sola cosa certa è che un ceppo nuovo ha ucciso una persona giovane e sana in una comunità chiusa."
+  fonte "Voce «1976 swine flu outbreak», cronologia: a luglio 1976 le indagini su presunti focolai in altre parti del mondo non trovarono il ceppo." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca popolazione, militari
+
+elemento c_calendario :: condizione
+  dice "Il vaccino deve essere prodotto, controllato e distribuito prima dell'autunno, cioè prima della stagione influenzale: il tempo fra la decisione di marzo e la stagione utile è di pochi mesi. La cronologia mostra il vincolo materiale: finanziamento ad aprile, prima approvazione della FDA il 2 settembre, prime spedizioni il 22 settembre, prime somministrazioni in ottobre."
+  fonte "Voce «1976 swine flu outbreak», cronologia del 1976: stanziamento del 5 aprile, approvazione FDA del 2 settembre, spedizioni del 22 settembre, vaccinazioni in ottobre." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca aziende, popolazione
+
+elemento c_assicurazione :: condizione
+  dice "Le aziende non riescono a ottenere copertura assicurativa per il vaccino, e senza copertura non producono: fra luglio e agosto il presidente sollecita il Congresso, che il 10 agosto approva la legge sull'indennizzo. È una condizione che il programma deve soddisfare prima di esistere, e che nessuno aveva messo in conto alla decisione di marzo."
+  fonte "Voce «1976 swine flu outbreak», cronologia: lettera presidenziale del 23 luglio sull'indennizzo, conferenza stampa del 6 agosto, approvazione di entrambe le camere il 10 agosto 1976." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca aziende, governo
+
+elemento c_perimetro_analogia :: perimetro
+  dice "L'osservazione che sostiene la decisione è un focolaio su una base militare, chiusa e sorvegliata; il confronto con il 1918 è un'analogia storica, non una misura di probabilità. Il perimetro include quindi la gravità potenziale di un ceppo nuovo ed esclude la frequenza con cui un ceppo nuovo produce davvero una pandemia: su questo la sorveglianza del 1976 non dice nulla."
+  fonte "Voce «1976 swine flu outbreak»: il focolaio è circoscritto a Fort Dix e il legame con il 1918 è l'argomento che il CDC porta in conferenza stampa il 19 febbraio 1976." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca popolazione
+
+# ============================================================
+# SCENARIO — gli eventi, le evoluzioni possibili e le incertezze
+# ============================================================
+
+elemento s_ceppo_nuovo :: scenario
+  dice "Il ceppo H1N1 comparso a Fort Dix si trasmette da persona a persona e produce un'ondata grave: è la possibilità che giustifica qualunque preparazione, indipendentemente da quando l'ondata arrivi. Questo scenario non è mai stato smentito: che il ceppo potesse diffondersi è rimasto vero anche quando non si diffuse."
+  fonte "Voce «1976 swine flu outbreak», sezione sul focolaio: il CDC trovò il ceppo e lo collegò al 1918." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  sostegno plausibile
+  dipende da r_parentela_1918, c_perimetro_analogia
+  tocca popolazione
+
+elemento s_ondata_1976_77 :: scenario
+  dice "L'ondata arriverà nella stagione 1976-77, e arriverà prima che la produzione del vaccino sia completata: è la previsione che rende urgente immunizzare tutti subito invece di attendere. È lo scenario su cui si gioca il tempo della campagna, non la sua esistenza."
+  fonte "Voce «1976 swine flu outbreak»: il programma è presentato come preparazione a un'ondata attesa, e Sabin ne criticò le «scare tactics» proprio sul tono della previsione." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  sostegno plausibile
+  cambiato "la stagione 1976-77 passò senza ondata: nel luglio 1976 le indagini in altre parti del mondo non trovarono il ceppo, il 1 luglio Bruce Dull dichiarò che non c'erano paralleli con il 1918, e il programma fu sospeso il 16 dicembre senza epidemia. La previsione di tempo non si avverò."
+  dipende da s_ceppo_nuovo, c_diffusione_ignota
+  tocca popolazione, autorita_sanitarie
+
+# ============================================================
+# PROBLEM — la criticità, gli obiettivi e i vincoli
+# ============================================================
+
+elemento p_ceppo_che_uccide :: criticita
+  dice "Un ceppo influenzale nuovo, imparentato con quello del 1918, ha ucciso un giovane sano in una comunità militare. Non si sa se si diffonderà; si sa che se si diffonde con la virulenza del 1918 la sanità pubblica non ha modo di fermarlo, e che il vaccino richiede mesi per esistere."
+  fonte "Voce «1976 swine flu outbreak», sezione sul focolaio di Fort Dix e cronologia della produzione." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  dipende da r_fort_dix, r_parentela_1918
+  tocca popolazione, militari
+
+# L'obiezione interna del 1976, che nella codifica precedente era un campo
+# «replica» appeso a questo elemento senza dire a che cosa rispondesse: una
+# campagna di massa contro un ceppo che forse non si diffonderà espone decine
+# di milioni di persone a effetti avversi non ancora noti. È l'argomento che
+# Krause riporta come «risposta troppo rapida» e che Sabin avrebbe formulato a
+# novembre; qui è registrato come obiezione, e la risposta che il programma le
+# dava — un vincolo di innocuità con la possibilità di fermarsi — sta sul
+# vincolo v_innocuita, che dichiara «risponde a» questo elemento.
+elemento p_rischio_campagna :: criticita
+  dice "L'obiezione alla campagna di massa: immunizzare decine di milioni di persone contro un ceppo che potrebbe non diffondersi espone ciascuna di esse a effetti avversi non ancora osservabili prima della licenza. È l'argomento che Richard Krause riporta come la percezione di una risposta troppo rapida del governo, e che Albert Sabin avrebbe svolto pubblicamente proponendo lo stoccaggio invece della somministrazione a tappeto."
+  fonte "Voce «1976 swine flu outbreak», sezioni sulle critiche: la risposta «troppo rapida» secondo Krause, le «scare tactics» e la proposta di stoccaggio di Sabin, il rilievo sugli effetti avversi non noti." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  tocca popolazione
+  obietta a_campagna_di_massa
+
+elemento o_prevenire_pandemia :: obiettivo
+  dice "Evitare che un'ondata da un ceppo simile a quello del 1918 uccida centinaia di migliaia di persone, come nel 1918: cioè ridurre la mortalità dell'evento, se l'evento arriva."
+  dipende da p_ceppo_che_uccide
+  tocca popolazione
+
+elemento o_prontezza :: obiettivo
+  dice "Avere il vaccino già somministrato quando l'ondata arriva, non prodotto: fra la decisione e la stagione influenzale ci sono pochi mesi, e un vaccino pronto a dicembre non protegge chi si ammala a ottobre. È l'obiettivo che rende la prontezza un criterio distinto dalla prevenzione."
+  dipende da p_ceppo_che_uccide, c_calendario
+  tocca popolazione, autorita_sanitarie
+
+elemento v_innocuita :: vincolo
+  dice "Il vaccino somministrato a decine di milioni di persone non deve causare danni gravi: ogni lotto deve superare i test di innocuità, e il programma deve potersi fermare se emerge un segnale di danno. Il vincolo non fissa una soglia numerica, e questa assenza è parte del problema."
+  fonte "Voce «1976 swine flu outbreak»: i campioni sono sottoposti alla FDA prima della distribuzione, e il programma fu sospeso quando emerse la sindrome di Guillain-Barré." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  dipende da r_assunzione_sicurezza
+  tocca popolazione, aziende, autorita_sanitarie
+  risponde a p_rischio_campagna
+  replica "La risposta del programma all'obiezione era strutturale: ogni lotto passava i test di innocuità prima della distribuzione, e la campagna poteva essere fermata a un segnale di danno — e lo fu il 16 dicembre 1976. Il limite della risposta, che il caso dichiara e non nasconde, è che i test di lotto non misurano un effetto avverso raro e che la sospensione arrivò dopo circa 40 milioni di dosi."
+
+# ============================================================
+# DECISION — le alternative, i criteri e le conseguenze
+# ============================================================
+
+elemento a_campagna_di_massa :: alternativa
+  dice "Immunizzare l'intera popolazione nel minor tempo possibile, prima della stagione influenzale: produzione di massa delle aziende private, finanziamento federale, indennizzo delle aziende, distribuzione agli stati e somministrazione a partire dall'autunno. È la strada raccomandata dal CDC il 13 febbraio 1976 e annunciata dal presidente."
+  fonte "Voce «1976 swine flu outbreak», cronologia del 1976: memorandum di Sencer del 13 febbraio, annuncio presidenziale, finanziamento, indennizzo, campagna da ottobre." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  adottata
+  valuta o_prevenire_pandemia, o_prontezza
+  dipende da s_ondata_1976_77, s_ceppo_nuovo, o_prevenire_pandemia, o_prontezza, v_innocuita, c_calendario, c_assicurazione
+  tocca popolazione, aziende, autorita_sanitarie, governo
+
+elemento a_stoccaggio :: alternativa
+  dice "Produrre il vaccino e conservarlo, senza somministrarlo a tappeto: immunizzare quando e se compaiono casi. È la strada che Albert Sabin propose pubblicamente, e la fonte la colloca nel novembre 1976, a campagna già avviata: non risulta che fosse sul tavolo di marzo."
+  fonte "Voce «1976 swine flu outbreak», sezione sulle critiche: editoriale di Sabin «Washington and the Flu» sul New York Times, inizio novembre 1976, che propone lo stoccaggio e una strategia di attesa." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  scartata "Non fu scartata con una delibera: non risulta considerata prima della campagna. Sabin la formulò a campagna avviata, motivandola con due ragioni — il rischio di effetti avversi non ancora noti e la possibilità che l'epidemia non arrivasse — ed entrambe si rivelarono fondate. Lo scarto è quindi retrospettivo, e va letto come tale: non è una prova che il 1976 avrebbe potuto scegliere diversamente, è una prova che l'alternativa esisteva."
+  valuta o_prevenire_pandemia, o_prontezza
+  dipende da s_ceppo_nuovo, v_innocuita
+  tocca popolazione, aziende
+
+elemento k_campagna_prontezza :: conseguenza
+  dice "Se l'ondata arriva nella stagione, la popolazione è protetta prima che arrivi: la campagna raggiunge circa 43 milioni di persone in poche settimane, e il rapporto Neustadt-Fineberg la definisce un successo «qualificato» quanto ai numeri raggiunti, con più di 40 milioni di americani vaccinati."
+  fonte "Rapporto Neustadt-Fineberg 1978, scheda editoriale: «a qualified success in terms of numbers reached — more than 40 million Americans received the vaccine»; voce «1976 swine flu outbreak» per la cifra di circa 43 milioni." @ https://www.nationalacademies.org/publications/12660
+  di a_campagna_di_massa
+  dipende da a_campagna_di_massa, s_ondata_1976_77
+  tocca popolazione
+
+elemento k_campagna_guillain_barre :: conseguenza
+  dice "Una parte dei vaccinati sviluppa la sindrome di Guillain-Barré: 362 casi nelle sei settimane successive alla vaccinazione di circa 45 milioni di persone, con un rischio aggiuntivo stimato dal CDC in circa un caso ogni 100.000 vaccinati. Il 16 dicembre il programma viene sospeso per un mese e non viene ripreso. La relazione causale è considerata probabile ma non è pacifica: Kolata osserva che il CDC non aveva criteri clinici definiti per la sindrome e che il bias di notifica è possibile, perché i medici sapevano che un legame era sospettato."
+  fonte "Voce «1976 swine flu outbreak», sezioni sulla Guillain-Barré e sulle critiche: 362 casi, stima del CDC di un caso aggiuntivo ogni 100.000, sospensione del 16 dicembre, rilievi di Kolata." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  di a_campagna_di_massa
+  dipende da a_campagna_di_massa, r_assunzione_sicurezza, v_innocuita
+  tocca popolazione, autorita_sanitarie, aziende
+
+elemento k_campagna_fiducia :: conseguenza
+  dice "Il programma consuma credibilità: il rapporto Neustadt-Fineberg descrive una vicenda segnata da controversie, ritardi, problemi amministrativi, complicazioni legali, effetti avversi imprevisti e una progressiva perdita di credibilità delle autorità sanitarie. Il costo non è sanitario ma politico, e ricade su chi dovrà chiedere fiducia la volta dopo."
+  fonte "Rapporto Neustadt-Fineberg 1978, scheda editoriale: «controversy, delay, administrative troubles, legal complications, unforeseen side effects and a progressive loss of credibility for public health authorities»." @ https://www.nationalacademies.org/publications/12660
+  di a_campagna_di_massa
+  dipende da a_campagna_di_massa, k_campagna_guillain_barre
+  tocca autorita_sanitarie, popolazione
+
+elemento k_stoccaggio_attesa :: conseguenza
+  dice "Il vaccino esiste ma non viene somministrato: nessuno subisce gli effetti avversi della vaccinazione di massa, e se l'ondata non arriva non si è pagato nulla. Il prezzo è il tempo: se l'ondata arriva, la protezione comincia solo dopo che si è deciso di vaccinare e dopo i mesi necessari a somministrare decine di milioni di dosi."
+  fonte "Voce «1976 swine flu outbreak», sezione sulle critiche: la proposta di Sabin di stoccare il vaccino e attendere, e la sua motivazione." @ https://en.wikipedia.org/wiki/1976_swine_flu_outbreak
+  di a_stoccaggio
+  dipende da a_stoccaggio, c_calendario
+  tocca popolazione

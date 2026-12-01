@@ -1,0 +1,22 @@
+{
+  "name": "ragio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A DSL and workbench for making decision reasoning explicit across five dimensions, without scoring the decision.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:grammar": "node scripts/build-grammar.mjs",
+    "build:core": "npm run build --workspace @ragio/core",
+    "build": "npm run build:grammar && npm run build:core && npm run build --workspace @ragio/web",
+    "test": "npm run build:grammar && npm run build:core && node --test \"packages/core/dist/test/*.test.js\" \"apps/web/lib/test/*.test.ts\"",
+    "dev": "npm run dev --workspace @ragio/web",
+    "start": "npm run start --workspace @ragio/web"
+  },
+  "devDependencies": {
+    "peggy": "^5.1.1",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,98 @@
+# Ragio — caso inventato, volutamente carente
+#
+# ATTENZIONE: questo NON è un caso storico. È costruito apposta per essere
+# incompleto, e serve a vedere il validatore al lavoro su ciò che manca. Ogni
+# lacuna qui dentro è deliberata; non usarne gli elementi come esempio di
+# buona scrittura.
+#
+# Che cosa mostra, e con quale reperto:
+#   - uno scenario senza grado di sostegno            → manca_sostegno_scenario
+#   - un obiettivo che nessuna alternativa valuta     → manca_obiettivo_valutato
+#   - un'alternativa senza campo valuta               → manca_valuta
+#   - un'alternativa senza conseguenze stimate        → manca_conseguenza
+#   - un'alternativa scartata senza motivo            → manca_alternativa
+#   - un'entità senza fonte dichiarata                → manca_dato_empirico
+#   - un'interessata nominata e mai toccata           → manca_interesse
+#   - una decisione che dipende solo da realtà e
+#     contesto, senza passare da un obiettivo         → prescrittivo_da_descrittivo
+#   - lessico valutativo dentro un fatto              → valore_travestito
+#   - «si presume» dentro un obiettivo                 → assunzione_non_dichiarata
+#   - una dipendenza verso un nome inesistente        → riferimento_ignoto
+#   - uno scenario che dipende da una decisione       → dipendenza_retrograda (sospetto)
+#   - una conseguenza senza campo «di»                → conseguenza_senza_alternativa
+
+ragionamento "Chiudere la biblioteca comunale di Roccabruna"
+
+tipo esempio
+
+caso "Roccabruna, un paese inventato di 4.000 abitanti. L'amministrazione decide di chiudere la biblioteca comunale per risparmiare e di spostare i libri in un deposito. Il caso è finto e la ricostruzione è incompleta di proposito."
+
+decisore giunta: "la giunta comunale di Roccabruna"
+
+interessato studenti: "gli studenti delle scuole del paese"
+interessato anziani: "gli anziani che usavano la biblioteca come luogo di incontro"
+
+documento bilancio: "Bilancio preventivo del Comune di Roccabruna, 2024 (documento inventato)" @ https://example.org/roccabruna/bilancio
+
+# --- REALITY ---
+
+elemento r_paese :: entita
+  dice "Roccabruna ha 4.000 abitanti, una scuola media e un centro anziani; la biblioteca comunale è aperta sei pomeriggi la settimana."
+  tocca studenti, anziani
+
+elemento r_uso :: relazione
+  dice "La biblioteca era usata soprattutto da studenti delle medie e da anziani che vi passavano il pomeriggio: il prestito librario era in calo, la frequentazione no."
+  fonte "Registro presenze della biblioteca, 2023 (documento inventato)." @ https://example.org/roccabruna/bilancio
+  tocca studenti, anziani
+
+# --- CONTEXT ---
+
+elemento c_bilancio :: condizione
+  dice "Il Comune deve ridurre la spesa corrente di 80.000 euro nell'anno: è evidente che un ente in queste condizioni debba tagliare i servizi meno utili."
+  fonte "Bilancio preventivo del Comune di Roccabruna, 2024." @ https://example.org/roccabruna/bilancio
+
+# --- SCENARIO ---
+# Deliberatamente senza «sostegno»: non si sa quanto sia stimato o speculativo.
+
+elemento s_risparmio :: scenario
+  dice "Chiudendo la biblioteca e spostando il personale altrove, il Comune risparmia circa 60.000 euro l'anno."
+  dipende da c_bilancio
+
+# Uno scenario che dipende da una decisione: dipendenza retrograda, sospetta.
+elemento s_effetto_sociale :: scenario
+  dice "Gli anziani perderanno un punto di riferimento e gli studenti non avranno più un posto dove studiare."
+  sostegno speculativa
+  dipende da d_chiudere
+  tocca anziani, studenti
+
+# --- PROBLEM ---
+
+elemento o_risparmio :: obiettivo
+  dice "Ridurre la spesa corrente del Comune: si presume che i cittadini preferiscano pagare meno tasse."
+
+elemento o_servizio :: obiettivo
+  dice "Mantenere un servizio culturale accessibile agli abitanti."
+  dipende da suggerimento_inesistente
+
+elemento p_critica :: criticita
+  dice "Il bilancio non torna, e la biblioteca è la voce di spesa più facile da tagliare."
+  dipende da c_bilancio
+
+# --- DECISION ---
+# La decisione dipende solo da condizioni descrittive: nessun legame con gli obiettivi.
+
+elemento d_chiudere :: alternativa
+  dice "Chiudere la biblioteca e spostare i libri in un deposito."
+  adottata
+  dipende da c_bilancio, s_risparmio
+  tocca studenti, anziani
+
+elemento d_ridurre_orari :: alternativa
+  dice "Ridurre gli orari di apertura a due pomeriggi e mantenere un presidio."
+  valuta o_risparmio
+  tocca studenti
+
+# Una conseguenza senza «di»: non si sa a quale alternativa appartenga.
+elemento k_taglio :: conseguenza
+  dice "Il risparmio sarebbe di circa 40.000 euro e il servizio resterebbe aperto."
+  fonte "Stima dell'ufficio ragioneria (documento inventato)." @ https://example.org/roccabruna/bilancio
