@@ -107,7 +107,16 @@ export type Natura =
   | "obiettivo"
   | "vincolo"
   | "alternativa"
-  | "conseguenza";
+  | "conseguenza"
+  | "contesto"
+  | "fatto"
+  | "concetto"
+  | "tesi"
+  | "premessa"
+  | "argomento"
+  | "obiezione"
+  | "risposta"
+  | "caso";
 
 export const NATURE: Natura[] = [
   "entita",
@@ -121,6 +130,15 @@ export const NATURE: Natura[] = [
   "vincolo",
   "alternativa",
   "conseguenza",
+  "contesto",
+  "fatto",
+  "concetto",
+  "tesi",
+  "premessa",
+  "argomento",
+  "obiezione",
+  "risposta",
+  "caso",
 ];
 
 export const NATURA_DIMENSIONE: Record<Natura, Dimensione> = {
@@ -135,6 +153,15 @@ export const NATURA_DIMENSIONE: Record<Natura, Dimensione> = {
   vincolo: "problem",
   alternativa: "decision",
   conseguenza: "decision",
+  contesto: "context",
+  fatto: "reality",
+  concetto: "reality",
+  tesi: "problem",
+  premessa: "problem",
+  argomento: "problem",
+  obiezione: "problem",
+  risposta: "problem",
+  caso: "scenario",
 };
 
 export const NATURA_LABEL: Record<Natura, string> = {
@@ -149,6 +176,15 @@ export const NATURA_LABEL: Record<Natura, string> = {
   vincolo: "vincolo",
   alternativa: "alternativa",
   conseguenza: "conseguenza",
+  contesto: "contesto",
+  fatto: "fatto",
+  concetto: "concetto",
+  tesi: "tesi",
+  premessa: "premessa",
+  argomento: "argomento",
+  obiezione: "obiezione",
+  risposta: "risposta",
+  caso: "caso",
 };
 
 /** Le nature descrittive: affermano come stanno le cose, e vanno documentate. */
@@ -159,6 +195,39 @@ export const NATURE_MODALI: Natura[] = ["scenario"];
 
 /** Grado di sostegno dichiarato per uno Scenario. Assente = incertezza non dichiarata. */
 export type GradoSostegno = "stimata" | "plausibile" | "speculativa";
+
+export type NaturaEnunciato =
+  | "descrittiva"
+  | "normativa"
+  | "definitoria"
+  | "metafisica"
+  | "epistemica"
+  | "valutativa";
+
+export type TipoRelazioneFilosofica =
+  | "definisce"
+  | "presuppone"
+  | "premessa_di"
+  | "sostiene"
+  | "contesta"
+  | "risponde_a"
+  | "illustra"
+  | "mette_alla_prova"
+  | "collocata_in"
+  | "produce"
+  | "variante_di";
+
+export interface RelazioneFilosofica {
+  tipo: TipoRelazioneFilosofica;
+  da: string;
+  a: string;
+  line: number;
+}
+
+export interface FonteElemento {
+  titolo: string;
+  url: string | null;
+}
 
 export const GRADI_SOSTEGNO: GradoSostegno[] = ["stimata", "plausibile", "speculativa"];
 
@@ -181,6 +250,15 @@ export const CAMPI_PER_NATURA: Record<Natura, string[]> = {
   vincolo: ["fonte", "dipendeDa", "cambiato", "allineato", "tocca", "obietta", "rispondeA", "replica"],
   alternativa: ["fonte", "scartata", "adottata", "valuta", "dipendeDa", "cambiato", "allineato", "tocca", "obietta", "rispondeA", "replica"],
   conseguenza: ["fonte", "di", "dipendeDa", "cambiato", "allineato", "tocca", "obietta", "rispondeA", "replica"],
+  contesto: ["fonte"],
+  fatto: ["fonte"],
+  concetto: ["fonte"],
+  tesi: ["fonte"],
+  premessa: ["fonte"],
+  argomento: ["fonte"],
+  obiezione: ["fonte"],
+  risposta: ["fonte"],
+  caso: ["fonte"],
 };
 
 export const NOME_CAMPO: Record<string, string> = {
@@ -253,12 +331,19 @@ export interface Elemento {
    */
   rispondeA: string | null;
   replica: string | null;
+  naturaEnunciato?: NaturaEnunciato | null;
+  stato?: string | null;
+  fonti?: FonteElemento[];
   line: number;
   /** campi scritti nel testo e non ammessi per questa natura */
   campiAnomali: string[];
 }
 
 export interface Ragionamento {
+  /** assente nei casi storici: decisione è il profilo predefinito */
+  profilo?: "filosofia";
+  ambito?: string | null;
+  relazioniFilosofiche?: RelazioneFilosofica[];
   titolo: string | null;
   /** il tipo della decisione: obbligatorio in v2, null quando manca */
   tipo: TipoCaso | null;

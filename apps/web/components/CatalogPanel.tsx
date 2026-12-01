@@ -12,7 +12,7 @@
 // cliccabili per saltare all'elemento nell'editor e nel pannello destro.
 
 import { useMemo, useState } from "react";
-import type { Ragionamento, Report, Elemento, Dimensione } from "@ragio/core";
+import type { Ragionamento, Report, Elemento, Dimensione, Natura } from "@ragio/core";
 import {
   DIMENSIONI,
   DIMENSIONE_LABEL,
@@ -53,6 +53,74 @@ const CARATTERE_CLASSE: Record<string, string> = {
   prescrittiva: "prescr",
 };
 
+type GruppoFilosoficoId =
+  | "contesto-fatti"
+  | "concetti-premesse"
+  | "tesi-argomenti"
+  | "obiezioni-risposte"
+  | "scenari-casi";
+
+const GRUPPI_FILOSOFICI: {
+  id: GruppoFilosoficoId;
+  nome: string;
+  dimensioneIcona: Dimensione;
+  descrizione: string;
+}[] = [
+  {
+    id: "contesto-fatti",
+    nome: "contesto e fatti",
+    dimensioneIcona: "context",
+    descrizione: "collocazione, fatti e condizioni di sfondo",
+  },
+  {
+    id: "concetti-premesse",
+    nome: "concetti e premesse",
+    dimensioneIcona: "reality",
+    descrizione: "significati, assunzioni e premesse",
+  },
+  {
+    id: "tesi-argomenti",
+    nome: "tesi e argomenti",
+    dimensioneIcona: "problem",
+    descrizione: "affermazioni centrali e ragioni a loro sostegno",
+  },
+  {
+    id: "obiezioni-risposte",
+    nome: "obiezioni e risposte",
+    dimensioneIcona: "decision",
+    descrizione: "critiche, repliche e controversie",
+  },
+  {
+    id: "scenari-casi",
+    nome: "scenari, casi e conseguenze",
+    dimensioneIcona: "scenario",
+    descrizione: "esempi, esperimenti mentali e implicazioni",
+  },
+];
+
+const GRUPPO_FILOSOFICO_PER_NATURA: Record<Natura, GruppoFilosoficoId> = {
+  entita: "contesto-fatti",
+  relazione: "contesto-fatti",
+  assunzione: "concetti-premesse",
+  condizione: "contesto-fatti",
+  perimetro: "contesto-fatti",
+  scenario: "scenari-casi",
+  criticita: "tesi-argomenti",
+  obiettivo: "tesi-argomenti",
+  vincolo: "tesi-argomenti",
+  alternativa: "tesi-argomenti",
+  conseguenza: "scenari-casi",
+  contesto: "contesto-fatti",
+  fatto: "contesto-fatti",
+  concetto: "concetti-premesse",
+  tesi: "tesi-argomenti",
+  premessa: "concetti-premesse",
+  argomento: "tesi-argomenti",
+  obiezione: "obiezioni-risposte",
+  risposta: "obiezioni-risposte",
+  caso: "scenari-casi",
+};
+
 export default function CatalogPanel({
   catalog,
   casoId,
@@ -86,11 +154,33 @@ export default function CatalogPanel({
     }
     return m;
   }, [report]);
+  const filosofia = ragionamento?.profilo === "filosofia";
+  const gruppiOutline = ragionamento
+    ? filosofia
+      ? GRUPPI_FILOSOFICI.map((gruppo) => ({
+          id: gruppo.id,
+          nome: gruppo.nome,
+          dimensione: gruppo.dimensioneIcona,
+          descrizione: gruppo.descrizione,
+          carattere: undefined,
+          elementi: ragionamento.elementi.filter(
+            (elemento) => GRUPPO_FILOSOFICO_PER_NATURA[elemento.natura] === gruppo.id
+          ),
+        }))
+      : DIMENSIONI.map((dimensione) => ({
+          id: dimensione,
+          nome: DIMENSIONE_LABEL[dimensione],
+          dimensione,
+          carattere: DIMENSIONE_CARATTERE[dimensione],
+          descrizione: DIMENSIONE_DESCRIZIONE[dimensione],
+          elementi: perDimensione[dimensione],
+        }))
+    : [];
 
   return (
     <div className="catalogo">
       <button className="apri-catalogo" onClick={onApriCatalogo} aria-haspopup="dialog">
-        <span className="apri-catalogo-occhiello">catalogo · {catalog.length} decisioni</span>
+        <span className="apri-catalogo-occhiello">catalogo · {catalog.length} documenti</span>
         <span className="apri-catalogo-nome">{casoCorrente?.titolo ?? casoCorrente?.file ?? "nessun caso"}</span>
         <span className="apri-catalogo-azione">apri il catalogo →</span>
       </button>
@@ -102,47 +192,50 @@ export default function CatalogPanel({
             aria-expanded={outlineAperto}
             onClick={() => setOutlineAperto((v) => !v)}
           >
-            <span>outline del caso aperto</span>
+            <span>{ragionamento.profilo === "filosofia" ? "mappa della teoria" : "outline della decisione"}</span>
             <span className="outline-segno">{outlineAperto ? "−" : "+"}</span>
           </button>
 
           {outlineAperto && (
             <div className="outline-corpo">
-              {DIMENSIONI.map((dim) => {
-                const elementi = perDimensione[dim];
-                const selettoreQui = selettoreAperto === dim;
+              {gruppiOutline.map((gruppo) => {
+                const { dimensione, elementi } = gruppo;
+                const selettoreQui = selettoreAperto === dimensione;
+                const nomeIcona = filosofia ? gruppo.nome : DIMENSIONE_LABEL[dimensione];
                 return (
-                  <div className={`outline-dim outline-${dim}`} key={dim}>
+                  <div className={`outline-dim outline-${gruppo.id}`} key={gruppo.id}>
                     <div className="outline-dim-testa">
                       <button
-                        id={`icona-${dim}`}
+                        id={`icona-${dimensione}`}
                         className={`outline-icona ${selettoreQui ? "aperta" : ""}`}
                         aria-haspopup="dialog"
                         aria-expanded={selettoreQui}
-                        aria-label={`cambia l'icona di ${DIMENSIONE_LABEL[dim]}`}
-                        title={`cambia l'icona di ${DIMENSIONE_LABEL[dim]}`}
+                        aria-label={`cambia l'icona di ${nomeIcona}`}
+                        title={`cambia l'icona di ${nomeIcona}`}
                         onClick={() => {
-                          setSelettoreAperto((v) => (v === dim ? null : dim));
-                          setFuocoDaRipristinare(dim);
+                          setSelettoreAperto((v) => (v === dimensione ? null : dimensione));
+                          setFuocoDaRipristinare(dimensione);
                         }}
                       >
-                        <IconaDimensione dimensione={dim} icona={icone[dim]} decorativa />
+                        <IconaDimensione dimensione={dimensione} icona={icone[dimensione]} decorativa />
                       </button>
-                      <span className="outline-dim-nome">{DIMENSIONE_LABEL[dim]}</span>
-                      <span className={`carattere ${CARATTERE_CLASSE[DIMENSIONE_CARATTERE[dim]] ?? ""}`}>
-                        {DIMENSIONE_CARATTERE[dim]}
-                      </span>
+                      <span className="outline-dim-nome">{gruppo.nome}</span>
+                      {gruppo.carattere && (
+                        <span className={`carattere ${CARATTERE_CLASSE[gruppo.carattere] ?? ""}`}>
+                          {gruppo.carattere}
+                        </span>
+                      )}
                     </div>
                     {selettoreQui && (
                       <SelettoreIcona
-                        dimensione={dim}
-                        corrente={icone[dim]}
-                        predefinita={ICONA_PREDEFINITA[dim]}
+                        dimensione={dimensione}
+                        corrente={icone[dimensione]}
+                        predefinita={ICONA_PREDEFINITA[dimensione]}
                         occupato={scrivendoIcona !== null}
                         onScegli={(icona) => {
-                          onCambiaIcona(dim, icona);
+                          onCambiaIcona(dimensione, icona);
                           setSelettoreAperto(null);
-                          window.setTimeout(() => document.getElementById(`icona-${dim}`)?.focus(), 0);
+                          window.setTimeout(() => document.getElementById(`icona-${dimensione}`)?.focus(), 0);
                         }}
                         onChiudi={() => {
                           setSelettoreAperto(null);
@@ -155,7 +248,7 @@ export default function CatalogPanel({
                         }}
                       />
                     )}
-                    <p className="outline-dim-descr">{DIMENSIONE_DESCRIZIONE[dim]}</p>
+                    <p className="outline-dim-descr">{gruppo.descrizione}</p>
                     {elementi.length === 0 && <p className="outline-vuoto">nessun elemento</p>}
                     <ul className="outline-lista">
                       {elementi.map((e) => {

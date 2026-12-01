@@ -51,6 +51,25 @@ export function printElemento(e: Elemento): string[] {
 }
 
 export function print(rag: Ragionamento): string {
+  if (rag.profilo === "filosofia") {
+    const blocks: string[][] = [[`filosofia ${q(rag.titolo ?? "senza titolo")}`]];
+    if (rag.ambito) blocks.push([`ambito ${q(rag.ambito)}`]);
+    for (const e of [...rag.elementi].sort((a, b) => a.line - b.line)) {
+      const element = [`elemento ${e.id} :: ${e.natura}`];
+      if (e.testo !== null) element.push(`  dice ${q(e.testo)}`);
+      if (e.naturaEnunciato) element.push(`  natura ${e.naturaEnunciato}`);
+      if (e.stato) element.push(`  stato ${q(e.stato)}`);
+      for (const source of e.fonti ?? []) {
+        element.push(`  fonte ${q(source.titolo)}${source.url ? ` @ ${source.url}` : ""}`);
+      }
+      blocks.push(element);
+    }
+    for (const relation of rag.relazioniFilosofiche ?? []) {
+      blocks.push([`relazione ${relation.tipo} ${relation.da} -> ${relation.a}`]);
+    }
+    return blocks.map((block) => block.join("\n")).join("\n\n") + "\n";
+  }
+
   const blocks: string[][] = [];
 
   if (rag.titolo !== null) blocks.push([`ragionamento ${q(rag.titolo)}`]);

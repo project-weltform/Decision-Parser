@@ -297,6 +297,10 @@ function isPremessaDiMondo(e: Elemento): boolean {
 }
 
 export function validate(rag: Ragionamento, opts: ValidateOptions = {}): Report {
+  if (rag.profilo === "filosofia") {
+    return { lacune: [], fallacie: [], difetti: [], sospetti: [], stantii: [], conteggi: {} };
+  }
+
   const lacune: Finding[] = [];
   const fallacie: Finding[] = [];
   const difetti: Finding[] = [];

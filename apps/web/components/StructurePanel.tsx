@@ -99,6 +99,7 @@ export default function StructurePanel({
       for (const v of e.valuta) aggiungi(v, e.id);
       if (e.di) aggiungi(e.di, e.id);
     }
+    for (const relation of ragionamento?.relazioniFilosofiche ?? []) aggiungi(relation.da, relation.a);
     return m;
   }, [ragionamento]);
 
@@ -196,6 +197,8 @@ export default function StructurePanel({
           casoId={casoId}
           nomeInteressato={nomeInteressato}
           icona={iconeUsa[elemento.dimensione]}
+          relazioniFilosofiche={ragionamento.relazioniFilosofiche ?? []}
+          profiloFilosofia={ragionamento.profilo === "filosofia"}
         />
       ) : interessato ? (
         <ContestoInteressato
@@ -204,9 +207,45 @@ export default function StructurePanel({
           ragionamento={ragionamento}
           onSeleziona={onSeleziona}
         />
+      ) : ragionamento.profilo === "filosofia" ? (
+        <SintesiFilosofica ragionamento={ragionamento} onSeleziona={onSeleziona} />
       ) : (
         <SenzaSelezione report={report} globali={globali} titoli={titoli} onSeleziona={onSeleziona} />
       )}
+    </div>
+  );
+}
+
+function SintesiFilosofica({
+  ragionamento,
+  onSeleziona,
+}: {
+  ragionamento: Ragionamento;
+  onSeleziona: (s: Selezione) => void;
+}) {
+  return (
+    <div className="contesto">
+      <div className="contesto-intestazione">
+        <p className="contesto-id">{ragionamento.titolo ?? "filosofia senza titolo"}</p>
+        <p className="contesto-natura">profilo filosofico · {ragionamento.elementi.length} elementi · {ragionamento.relazioniFilosofiche?.length ?? 0} relazioni</p>
+      </div>
+      {ragionamento.ambito && <p className="contesto-testo">{ragionamento.ambito}</p>}
+      <p className="momento">
+        Seleziona un elemento nell&apos;outline o nel codice per vedere fonti, natura dell&apos;enunciato e relazioni esplicite.
+        Le connessioni sono interpretazioni dichiarate nel documento; non sono valutate automaticamente.
+      </p>
+      <div className="blocco">
+        <h4>elementi della teoria</h4>
+        <ul className="rifi">
+          {ragionamento.elementi.map((element) => (
+            <li key={element.id}>
+              <button className="rif" onClick={() => onSeleziona({ tipo: "elemento", id: element.id })}>
+                {element.id}<span className="rif-natura">{NATURA_LABEL[element.natura]}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -227,6 +266,8 @@ function Contesto({
   casoId,
   nomeInteressato,
   icona,
+  relazioniFilosofiche,
+  profiloFilosofia,
 }: {
   e: Elemento;
   byId: Map<string, Elemento>;
@@ -241,6 +282,8 @@ function Contesto({
   casoId: string | null;
   nomeInteressato: Map<string, string>;
   icona: string;
+  relazioniFilosofiche: NonNullable<Ragionamento["relazioniFilosofiche"]>;
+  profiloFilosofia: boolean;
 }) {
   const aValle = inverse.get(e.id) ?? [];
   const stantioFinding = reperti.find((f) => f.code === "elemento_stantio");
@@ -262,7 +305,10 @@ function Contesto({
 
       <p className="contesto-testo">{e.testo ?? <em>elemento dichiarato e vuoto</em>}</p>
 
-      {e.natura === "scenario" && (
+      {e.naturaEnunciato && <p className="contesto-natura">natura dell'enunciato: {e.naturaEnunciato}</p>}
+      {e.stato && <p className="contesto-fonte">stato della ricostruzione: {e.stato}</p>}
+
+      {!profiloFilosofia && e.natura === "scenario" && (
         <p className={`grado ${e.sostegno ?? "assente"}`}>
           {e.sostegno ? GRADO_LABEL[e.sostegno] : "grado di sostegno non dichiarato"}
         </p>
@@ -271,7 +317,7 @@ function Contesto({
       {e.scartata && <p className="scarto">scartata: {e.scartata}</p>}
       {e.cambiato && <p className="cambiato">cambiato: {e.cambiato}</p>}
       {e.allineato && <p className="allineato">riallineato dopo il cambiamento</p>}
-      {e.fonte && (
+      {e.fonte && (!e.fonti || e.fonti.length <= 1) && (
         <p className="contesto-fonte">
           fonte: {e.fonte}
           {e.fonteUrl && (
@@ -284,8 +330,45 @@ function Contesto({
           )}
         </p>
       )}
+      {e.fonti && e.fonti.length > 0 && (
+        <div className="blocco">
+          <h4>fonti collegate</h4>
+          <ul className="rifi">
+            {e.fonti.map((source, index) => (
+              <li key={`${source.titolo}-${index}`}>
+                {source.url ? (
+                  <a href={source.url} target="_blank" rel="noreferrer">{source.titolo}</a>
+                ) : source.titolo}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {e.replica && <p className="contesto-fonte">replica: {e.replica}</p>}
 
+      {profiloFilosofia ? (
+        <div className="blocco">
+          <h4>relazioni dichiarate</h4>
+          {relazioniFilosofiche.filter((r) => r.da === e.id || r.a === e.id).length === 0 && (
+            <p className="momento">nessun legame dichiarato</p>
+          )}
+          <ul className="rifi">
+            {relazioniFilosofiche
+              .filter((r) => r.da === e.id || r.a === e.id)
+              .map((relation, index) => {
+                const altro = relation.da === e.id ? relation.a : relation.da;
+                const verso = relation.da === e.id ? "→" : "←";
+                return (
+                  <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
+                    <span>{verso} {relation.tipo} </span>
+                    <Rif id={altro} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
+                  </li>
+                );
+              })}
+          </ul>
+        </div>
+      ) : (
+        <>
       {stantioFinding && (
         <div className="blocco blocco-stantio">
           <h4>stantio</h4>
@@ -426,6 +509,8 @@ function Contesto({
           </div>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }

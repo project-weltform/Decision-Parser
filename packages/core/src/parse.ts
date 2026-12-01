@@ -1,6 +1,7 @@
 // Ingresso del testo: preprocessore dei commenti, parser generato, normalizzazione.
 
 import { parse as pegParse } from "./grammar.js";
+import { parsePhilosophy } from "./parse-philosophy.js";
 import type { AstCampo, AstDocumento_Radice, AstElemento, AstItem } from "./ast.js";
 import {
   CAMPI_PER_NATURA,
@@ -12,6 +13,8 @@ import {
   type Interessato,
   type Natura,
   type Ragionamento,
+  type NaturaEnunciato,
+  type RelazioneFilosofica,
   type TipoCaso,
 } from "./model.js";
 import { translateParseError, type ParseFailure, type RawPegError } from "./errors.js";
@@ -24,7 +27,7 @@ export interface Diagnostic {
 }
 
 export type ParseResult =
-  | { ok: true; ragionamento: Ragionamento; ast: AstDocumento_Radice; avvisi: Diagnostic[] }
+  | { ok: true; ragionamento: Ragionamento; ast: AstDocumento_Radice | null; avvisi: Diagnostic[] }
   | { ok: false; errore: ParseFailure; ast: null };
 
 /**
@@ -65,6 +68,52 @@ export function stripComments(source: string): string {
 
 export function parse(source: string): ParseResult {
   const clean = stripComments(source.replace(/\r\n/g, "\n"));
+  if (/^filosofia(?:\s|$)/m.test(clean)) {
+    const parsed = parsePhilosophy(source);
+    if (!parsed.ok) return { ok: false, errore: parsed.errore, ast: null };
+    const ragionamento: Ragionamento = {
+      profilo: "filosofia",
+      ambito: parsed.filosofia.scope,
+      relazioniFilosofiche: parsed.filosofia.relations.map((r): RelazioneFilosofica => ({
+        tipo: r.kind,
+        da: r.from,
+        a: r.to,
+        line: r.line,
+      })),
+      titolo: parsed.filosofia.title,
+      tipo: null,
+      caso: parsed.filosofia.scope,
+      decisore: null,
+      interessati: [],
+      documenti: [],
+      elementi: parsed.filosofia.elements.map((e): Elemento => ({
+        id: e.id,
+        natura: e.kind,
+        dimensione: NATURA_DIMENSIONE[e.kind],
+        testo: e.text,
+        fonte: e.sources[0]?.title ?? null,
+        fonteUrl: e.sources[0]?.url ?? null,
+        fonti: e.sources.map((s) => ({ titolo: s.title, url: s.url })),
+        naturaEnunciato: e.assertionKind as NaturaEnunciato | null,
+        stato: e.status,
+        sostegno: null,
+        scartata: null,
+        valuta: [],
+        di: null,
+        adottata: false,
+        cambiato: null,
+        allineato: false,
+        dipendeDa: [],
+        tocca: [],
+        obietta: [],
+        rispondeA: null,
+        replica: null,
+        line: e.line,
+        campiAnomali: [],
+      })),
+    };
+    return { ok: true, ragionamento, ast: null, avvisi: parsed.avvisi };
+  }
   let ast: AstDocumento_Radice;
   try {
     ast = pegParse(clean) as AstDocumento_Radice;
@@ -73,6 +122,33 @@ export function parse(source: string): ParseResult {
     return { ok: false, errore: translateParseError(raw, source), ast: null };
   }
   const { ragionamento, avvisi } = normalize(ast);
+  const soloFilosofia: Natura[] = [
+    "contesto",
+    "fatto",
+    "concetto",
+    "tesi",
+    "premessa",
+    "argomento",
+    "obiezione",
+    "risposta",
+    "caso",
+  ];
+  const fuoriProfilo = ragionamento.elementi.find((element) => soloFilosofia.includes(element.natura));
+  if (fuoriProfilo) {
+    const lineText = source.split(/\r\n|\n/)[fuoriProfilo.line - 1] ?? "";
+    return {
+      ok: false,
+      ast: null,
+      errore: {
+        line: fuoriProfilo.line,
+        column: 1,
+        offset: source.split(/\r\n|\n/).slice(0, fuoriProfilo.line - 1).join("\n").length,
+        lineText,
+        message: `Alla riga ${fuoriProfilo.line} «${fuoriProfilo.natura}» richiede il profilo filosofico, che inizia con «filosofia "titolo"».`,
+        hint: "Aggiungi l'intestazione filosofia oppure usa una natura del profilo decisionale.",
+      },
+    };
+  }
   return { ok: true, ragionamento, ast, avvisi };
 }
 
@@ -109,6 +185,9 @@ export function mergeCampi(el: AstElemento): Elemento {
     obietta: [],
     rispondeA: null,
     replica: null,
+    naturaEnunciato: null,
+    stato: null,
+    fonti: [],
     line: el.line,
     campiAnomali: [],
   };

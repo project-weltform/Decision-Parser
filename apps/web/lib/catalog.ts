@@ -42,8 +42,10 @@ export interface CatalogEntry {
   /** il nome del file senza estensione: può ripetersi in cartelle diverse */
   nome: string;
   titolo: string | null;
+  profilo?: "filosofia";
   caso: string | null;
   elementi: number;
+  relazioni?: number;
   /** elementi stantii secondo la propagazione */
   stantii: number;
   /** reperti del validatore, di ogni tipo */
@@ -141,6 +143,7 @@ export function riassumi(t: Trovato, parsed: ParseResult): CatalogEntry {
       titolo: null,
       caso: null,
       elementi: 0,
+      relazioni: 0,
       stantii: 0,
       reperti: 0,
       obiettivi: 0,
@@ -149,18 +152,21 @@ export function riassumi(t: Trovato, parsed: ParseResult): CatalogEntry {
     };
   }
   const rag = parsed.ragionamento;
-  const report = validate(rag);
-  const reperti =
-    report.lacune.length + report.fallacie.length + report.difetti.length + report.sospetti.length + report.stantii.length;
+  const report = rag.profilo === "filosofia" ? null : validate(rag);
+  const reperti = report
+    ? report.lacune.length + report.fallacie.length + report.difetti.length + report.sospetti.length + report.stantii.length
+    : 0;
   return {
     ...base,
     titolo: rag.titolo,
+    profilo: rag.profilo,
     caso: rag.caso,
     elementi: rag.elementi.length,
-    stantii: report.stantii.length,
+    relazioni: rag.relazioniFilosofiche?.length ?? 0,
+    stantii: report?.stantii.length ?? 0,
     reperti,
-    obiettivi: rag.elementi.filter((e) => e.natura === "obiettivo").length,
-    alternative: rag.elementi.filter((e) => e.natura === "alternativa").length,
+    obiettivi: rag.profilo === "filosofia" ? 0 : rag.elementi.filter((e) => e.natura === "obiettivo").length,
+    alternative: rag.profilo === "filosofia" ? 0 : rag.elementi.filter((e) => e.natura === "alternativa").length,
     errore: null,
   };
 }

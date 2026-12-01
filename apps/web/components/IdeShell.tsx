@@ -285,7 +285,7 @@ export default function IdeShell({
             <p className="occhiello">nessun caso</p>
             <h1>il catalogo è vuoto</h1>
             <p>
-              Non c&apos;è nessun file <code>.ragio</code> nella cartella dei casi. Aggiungerne uno la
+              Non c&apos;è nessun documento <code>.ragio</code> nella cartella dei casi. Aggiungerne uno la
               fa comparire qui: il catalogo si legge dal disco, non dalla build.
             </p>
           </div>

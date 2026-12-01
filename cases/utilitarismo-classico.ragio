@@ -1,0 +1,84 @@
+# Ricostruzione introduttiva, non esaustiva, dell'utilitarismo classico degli atti.
+# I commenti spiegano la funzione delle parti; non fanno parte del contenuto
+# formale e possono essere usati per annotare dubbi e scelte di ricostruzione.
+
+filosofia "Utilitarismo classico degli atti"
+ambito "Etica normativa: criteri per valutare la correttezza morale delle azioni."
+
+# Contesto e fatti: descrivono la collocazione storica e alcune affermazioni sul
+# mondo. Le fonti documentano le attribuzioni, ma non dimostrano da sole la teoria.
+elemento contesto_storico :: contesto
+  dice "L'utilitarismo classico si sviluppa nel contesto della filosofia morale britannica tra XVIII e XIX secolo. Questa collocazione storica non costituisce di per sé una prova della teoria."
+  fonte "Jeremy Bentham, An Introduction to the Principles of Morals and Legislation (1789)"
+  fonte "John Stuart Mill, Utilitarianism (1861)"
+
+elemento fatto_conseguenze :: fatto
+  dice "Le azioni possono produrre conseguenze differenti per il benessere delle persone coinvolte."
+  natura descrittiva
+
+# Concetti, assunzioni e premesse: distinguere una definizione da un impegno
+# normativo aiuta a vedere quali passaggi l'argomento deve giustificare.
+elemento concetto_benessere :: concetto
+  dice "Il benessere è ciò che la teoria considera moralmente rilevante; la sua definizione precisa varia tra formulazioni utilitariste."
+  natura definitoria
+  fonte "John Stuart Mill, Utilitarianism, capitolo II"
+
+elemento assunzione_imparzialita :: assunzione
+  dice "Gli interessi comparabili di ciascuna persona devono ricevere pari considerazione."
+  natura normativa
+
+elemento premessa_conseguenze :: premessa
+  dice "La valutazione morale di un'azione deve tenere conto delle conseguenze che produce."
+  natura normativa
+
+elemento premessa_benessere :: premessa
+  dice "Il benessere delle persone coinvolte è un criterio centrale della valutazione morale."
+  natura normativa
+
+# Tesi e argomento: l'argomento collega le premesse alla tesi. La tesi qui è una
+# formulazione sintetica, non l'unica versione storica dell'utilitarismo.
+elemento argomento_massimizzazione :: argomento
+  dice "L'argomento utilitarista collega la rilevanza morale delle conseguenze e del benessere a un criterio di massimizzazione. Il passaggio normativo richiede ulteriore giustificazione."
+  stato "ricostruzione introduttiva; passaggio controverso"
+
+elemento tesi_massimizzazione :: tesi
+  dice "In una formulazione dell'utilitarismo degli atti, tra le azioni disponibili è giusta quella che produce il maggior benessere complessivo atteso."
+  natura normativa
+  fonte "John Stuart Mill, Utilitarianism, capitolo II"
+  stato "formulazione sintetica; il significato di felicità e di massimizzazione è discusso"
+
+# Obiezione e risposta: la replica è una possibile risposta, non una confutazione
+# conclusiva. Mantenere distinti i due elementi rende visibile il dissenso.
+elemento obiezione_distribuzione :: obiezione
+  dice "La massimizzazione aggregata potrebbe consentire un grave sacrificio imposto a una persona, se il vantaggio complessivo per gli altri fosse abbastanza grande."
+  natura normativa
+
+elemento risposta_effetti_indiretti :: risposta
+  dice "Una risposta utilitarista può considerare gli effetti indiretti e di lungo periodo di pratiche che tollerano simili sacrifici, come la perdita di fiducia e sicurezza."
+  stato "risposta possibile; non risolve ogni versione dell'obiezione"
+
+# Scenari e casi: sono strumenti per mettere alla prova la tesi, non dati empirici.
+elemento scenario_salvataggio :: scenario
+  dice "In un caso limite, danneggiare gravemente una persona potrebbe sembrare necessario per produrre un beneficio aggregato maggiore per molte altre."
+  natura valutativa
+
+elemento caso_sacrificio :: caso
+  dice "Si supponga che il caso escluda conseguenze indirette peggiori: il criterio della massimizzazione sembra allora entrare in tensione con l'intuizione che il sacrificio sia ingiusto."
+  stato "esperimento mentale schematico, non caso storico"
+
+elemento conseguenza_aggregazione :: conseguenza
+  dice "La teoria richiede di confrontare gli effetti delle azioni sul benessere complessivo, e non soltanto l'intenzione dell'agente."
+
+# Le relazioni sono direzionali: il tipo e la freccia dichiarano come l'autore
+# collega due elementi. Il parser verifica i riferimenti, non la validità del nesso.
+relazione collocata_in tesi_massimizzazione -> contesto_storico
+relazione presuppone tesi_massimizzazione -> concetto_benessere
+relazione presuppone tesi_massimizzazione -> assunzione_imparzialita
+relazione premessa_di premessa_conseguenze -> argomento_massimizzazione
+relazione premessa_di premessa_benessere -> argomento_massimizzazione
+relazione sostiene argomento_massimizzazione -> tesi_massimizzazione
+relazione contesta obiezione_distribuzione -> tesi_massimizzazione
+relazione risponde_a risposta_effetti_indiretti -> obiezione_distribuzione
+relazione mette_alla_prova caso_sacrificio -> tesi_massimizzazione
+relazione illustra scenario_salvataggio -> obiezione_distribuzione
+relazione produce tesi_massimizzazione -> conseguenza_aggregazione

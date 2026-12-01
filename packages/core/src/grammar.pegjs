@@ -106,7 +106,8 @@ ElemField
 
 Natura "natura dell'elemento"
   = n:("entita" / "relazione" / "assunzione" / "condizione" / "perimetro" / "scenario"
-      / "criticita" / "obiettivo" / "vincolo" / "alternativa" / "conseguenza") !IdChar {
+      / "criticita" / "obiettivo" / "vincolo" / "alternativa" / "conseguenza"
+      / "contesto" / "fatto" / "concetto" / "tesi" / "premessa" / "argomento" / "obiezione" / "risposta" / "caso") !IdChar {
       return n;
     }
 

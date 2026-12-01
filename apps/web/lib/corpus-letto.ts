@@ -20,8 +20,8 @@ export interface CorpusLetto {
 }
 
 /**
- * Legge il catalogo e il registro delle obiezioni. Un caso che non parsa resta
- * un caso in errore, come nel catalogo, e non contribuisce a nessun conteggio.
+ * Legge il catalogo decisionale e il registro delle obiezioni. Un caso che non
+ * parsa resta un caso in errore, come nel catalogo, e non contribuisce a nessun conteggio.
  * Un registro illeggibile non fa cadere la pagina: il corpus si costruisce con
  * le obiezioni note e l'errore viaggia a parte.
  */
@@ -29,6 +29,7 @@ export async function leggiCorpus(): Promise<CorpusLetto> {
   const voci = await readCatalog();
   const grezzi: CasoGrezzo[] = [];
   for (const voce of voci) {
+    if (voce.profilo === "filosofia") continue;
     if (voce.errore) {
       grezzi.push({ id: voce.id, file: voce.file, errore: voce.errore });
       continue;

@@ -4,9 +4,9 @@ import "./globals.css";
 import ThemeToggle from "../components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "Decision Parser — struttura di un ragionamento politico",
+  title: "Decision Parser — idee e ragionamenti strutturati",
   description:
-    "Un linguaggio per esporre in forma strutturata le ragioni di una decisione politica, e per obiettarvi.",
+    "Un IDE locale per strutturare ragionamenti decisionali e teorie filosofiche, collegando elementi, fonti e obiezioni.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -30,9 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer>
           <div className="dentro">
-            Decision Parser è uno strumento di ricerca: non giudica la conclusione politica, guarda
-            che cosa la sostiene e che cosa lascia fuori. Le obiezioni scritte qui restano nel registro
-            del caso.
+            Decision Parser è uno strumento di ricerca: rende visibili strutture, presupposti e obiezioni.
+            Non verifica automaticamente la verità delle fonti né la validità degli argomenti.
           </div>
         </footer>
       </body>

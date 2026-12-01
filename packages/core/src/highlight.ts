@@ -47,6 +47,23 @@ const KEYWORDS = new Set([
   "a",
   "replica",
   "tipo",
+  "filosofia",
+  "ambito",
+  "natura",
+  "stato",
+  "relazione",
+  "definisce",
+  "presuppone",
+  "premessa_di",
+  "sostiene",
+  "contesta",
+  "risponde_a",
+  "illustra",
+  "mette_alla_prova",
+  "collocata_in",
+  "produce",
+  "variante_di",
+  "->",
 ]);
 
 const NATURES = new Set<string>(NATURE);

@@ -180,6 +180,15 @@ export const NATURA_SPIEGA: Record<Natura, string> = {
   vincolo: "ciò che la decisione non può violare",
   alternativa: "una strada possibile, con il criterio su cui la si giudica",
   conseguenza: "che cosa un'alternativa produrrà, e da quale alternativa discende",
+  contesto: "il contesto storico o intellettuale in cui una teoria nasce o viene discussa",
+  fatto: "un'affermazione descrittiva sul mondo collegata alla teoria",
+  concetto: "un concetto usato o definito dalla teoria",
+  tesi: "un'affermazione centrale della teoria",
+  premessa: "un'affermazione che un argomento usa come punto di partenza",
+  argomento: "un insieme di ragioni che sostiene una tesi o una conclusione",
+  obiezione: "una contestazione esplicita di una tesi o di un argomento",
+  risposta: "una risposta dichiarata a un'obiezione",
+  caso: "un esempio o esperimento mentale usato per illustrare o mettere alla prova una tesi",
 };
 
 export const NATURE_ORDINATE: Natura[] = NATURE;

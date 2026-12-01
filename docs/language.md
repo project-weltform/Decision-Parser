@@ -2,7 +2,9 @@
 
 This document is the technical reference for the language, its model, parser, and validator. The in-app guide at `/documentazione` explains how to use the workbench and is generated from the validator and the case catalog.
 
-`ragio` is a language for recording the reasons behind a decision so that other people can read, question, and object to them. It does not produce a conclusion. It makes the **structure** of a decision visible: what supports what, and what may have been left out.
+`ragio` is a language for recording the reasons behind decisions and philosophical theories so that other people can read, question, and object to them. It does not produce a conclusion. Decision documents make explicit what supports a choice; philosophical documents make explicit concepts, claims, arguments, contexts, and their typed relations.
+
+A document beginning with `filosofia "title"` uses the philosophical profile in the same `.ragio` catalog and IDE. See [the philosophical profile reference](philosophy-language.md). Existing decision documents and their five-dimension validator remain unchanged.
 
 ## 1. The model: five dimensions
 

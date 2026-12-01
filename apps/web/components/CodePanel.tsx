@@ -76,7 +76,7 @@ const CARATTERE_CLASSE: Record<string, string> = {
 };
 
 type Esito =
-  | { tipo: "ok"; elementi: number; testo: string }
+  | { tipo: "ok"; elementi: number; testo: string; avvisi: string[] }
   | { tipo: "ko"; messaggio: string; riga: number; hint?: string }
   | null;
 
@@ -268,7 +268,12 @@ export default function CodePanel({
       setEsito({ tipo: "ko", messaggio: r.errore.message, riga: r.errore.line, hint: r.errore.hint });
       return;
     }
-    setEsito({ tipo: "ok", elementi: r.ragionamento.elementi.length, testo: print(r.ragionamento) });
+    setEsito({
+      tipo: "ok",
+      elementi: r.ragionamento.elementi.length,
+      testo: print(r.ragionamento),
+      avvisi: r.avvisi.map((warning) => warning.message),
+    });
   };
 
   // ---- salvataggio ------------------------------------------------------
@@ -374,9 +379,9 @@ export default function CodePanel({
         </div>
         <div className="codice-meta">
           {caso && <span>{caso.elementi.length} elementi</span>}
-          {caso && <span>{caso.interessati.length} portatori di interesse</span>}
-          {report && <span>{report.stantii.length} stantii</span>}
-          {report && (
+          {caso?.profilo !== "filosofia" && caso && <span>{caso.interessati.length} portatori di interesse</span>}
+          {caso?.profilo !== "filosofia" && report && <span>{report.stantii.length} stantii</span>}
+          {caso?.profilo !== "filosofia" && report && (
             <span>
               {report.lacune.length + report.fallacie.length + report.difetti.length + report.sospetti.length}{" "}
               reperti
@@ -385,7 +390,12 @@ export default function CodePanel({
           {solaLettura && <span className="ko">sola lettura: il file non parsa</span>}
         </div>
         {caso?.decisore && <p className="codice-decisore">decide: {caso.decisore.nome}</p>}
-        {caso?.caso && <p className="codice-caso">{caso.caso}</p>}
+        {caso?.caso && (
+          <p className="codice-caso">
+            {caso.profilo === "filosofia" ? "ambito: " : ""}
+            {caso.caso}
+          </p>
+        )}
         {avvisi.length > 0 && (
           <ul className="avvisi">
             {avvisi.map((a, i) => (
@@ -393,13 +403,16 @@ export default function CodePanel({
             ))}
           </ul>
         )}
-        <div className="codice-legenda" aria-label="il carattere epistemico delle cinque dimensioni">
+        <div
+          className="codice-legenda"
+          aria-label={caso?.profilo === "filosofia" ? "raggruppamento orientativo degli elementi filosofici" : "il carattere epistemico delle cinque dimensioni"}
+        >
           {DIMENSIONI.map((d) => (
             <span key={d} className="legenda-voce">
               <IconaDimensione dimensione={d} icona={(icone ?? iconePredefinite())[d]} decorativa />
               <span className="legenda-nome">{DIMENSIONE_LABEL[d]}</span>
               <span className={`carattere ${CARATTERE_CLASSE[DIMENSIONE_CARATTERE[d]] ?? ""}`}>
-                {DIMENSIONE_CARATTERE[d]}
+                {caso?.profilo === "filosofia" ? "gruppo" : DIMENSIONE_CARATTERE[d]}
               </span>
             </span>
           ))}
@@ -548,8 +561,10 @@ export default function CodePanel({
           )}
           {esito?.tipo === "ok" && (
             <p className="editor-esito ok barra-esito">
-              il testo si legge: {esito.elementi} elementi in cinque dimensioni. La forma canonica è
+              il testo si legge: {esito.elementi} elementi
+              {caso?.profilo === "filosofia" ? " nel profilo filosofico." : " in cinque dimensioni."} La forma canonica è
               stabile (testo → albero → testo non cambia nulla).
+              {esito.avvisi.map((warning, index) => <span key={index}> {warning}</span>)}
             </p>
           )}
           {esito?.tipo === "ko" && (

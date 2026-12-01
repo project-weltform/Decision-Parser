@@ -5,3 +5,5 @@ export * from "./parse.js";
 export * from "./print.js";
 export * from "./validator.js";
 export * from "./highlight.js";
+export * from "./philosophy-model.js";
+export * from "./parse-philosophy.js";

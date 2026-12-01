@@ -189,7 +189,7 @@ export default function CatalogModal({
 
   // ---- le operazioni ------------------------------------------------------
 
-  async function creaCaso(richiesta: { nome: string; cartella: string; nuovaCartella?: string }) {
+  async function creaCaso(richiesta: { nome: string; cartella: string; nuovaCartella?: string; contenuto?: string }) {
     const esito = await chiama("/api/catalogo/crea", richiesta);
     if (!esito.ok && esito.dati.motivo === "nome-esistente" && esito.dati.proposta) {
       setAvviso({
@@ -198,7 +198,7 @@ export default function CatalogModal({
       });
       return;
     }
-    const fatto = await dopoOperazione(esito, `Creato «${richiesta.nome}» dalla bozza iniziale: si apre in modifica.`);
+    const fatto = await dopoOperazione(esito, `Creato «${richiesta.nome}»: si apre in modifica.`);
     if (fatto) {
       const id = (esito.dati as { id?: string }).id ?? "";
       if (id) onApriInModifica(id);
@@ -312,8 +312,9 @@ export default function CatalogModal({
             </span>
           ) : (
             <span className="albero-caso-stato">
-              {c.elementi} elementi · {c.reperti} reperti ·{" "}
-              <span className={c.stantii > 0 ? "accento" : ""}>{c.stantii} stantii</span>
+              {c.profilo === "filosofia"
+                ? `filosofia · ${c.elementi} elementi · ${c.relazioni ?? 0} relazioni`
+                : `${c.elementi} elementi · ${c.reperti} reperti · ${c.stantii} stantii`}
               {(c.revisioni ?? 0) > 0 ? ` · ${c.revisioni} revisioni` : ""}
             </span>
           )}
@@ -372,16 +373,16 @@ export default function CatalogModal({
           <div>
             <p className="occhiello">catalogo dei casi</p>
             <h2>
-              {totale} {totale === 1 ? "decisione" : "decisioni"} in {catalogo?.cartelle.length ?? 0}{" "}
+              {totale} {totale === 1 ? "documento" : "documenti"} in {catalogo?.cartelle.length ?? 0}{" "}
               {(catalogo?.cartelle.length ?? 0) === 1 ? "cartella" : "cartelle"}
             </h2>
           </div>
           <div className="modale-azioni-testa">
             <button onClick={() => setPannello(pannello === "nuovo" ? null : "nuovo")} className={pannello === "nuovo" ? "primary" : ""}>
-              nuovo caso
+              nuovo documento
             </button>
             <button onClick={() => setPannello(pannello === "carica" ? null : "carica")} className={pannello === "carica" ? "primary" : ""}>
-              carica caso
+              importa documenti
             </button>
             <button
               onClick={() => setPannello(pannello === "cartella" ? null : "cartella")}
@@ -411,7 +412,7 @@ export default function CatalogModal({
             {catalogo && ramo("", 0)}
             {catalogo && totale === 0 && catalogo.cartelle.length === 0 && (
               <p className="vuoto">
-                La cartella dei casi è vuota. «nuovo caso» crea il primo, «carica caso» ne porta uno che hai già.
+                Il catalogo è vuoto. «nuovo documento» crea una decisione o una teoria filosofica; «importa documenti» ne carica di esistenti.
               </p>
             )}
             <p className="modale-piede meta">
@@ -477,11 +478,12 @@ function PannelloNuovo({
 }: {
   cartelle: string[];
   occupato: boolean;
-  onCrea: (r: { nome: string; cartella: string; nuovaCartella?: string }) => void;
+  onCrea: (r: { nome: string; cartella: string; nuovaCartella?: string; contenuto?: string }) => void;
 }) {
   const [nome, setNome] = useState("");
   const [cartella, setCartella] = useState("");
   const [nuova, setNuova] = useState("");
+  const [profilo, setProfilo] = useState<"decisione" | "filosofia">("decisione");
 
   const id = useMemo(() => {
     const n = nome
@@ -501,18 +503,29 @@ function PannelloNuovo({
       onSubmit={(e) => {
         e.preventDefault();
         if (nome.trim() === "") return;
-        onCrea({ nome, cartella, nuovaCartella: nuova.trim() || undefined });
+        const contenuto =
+          profilo === "filosofia"
+            ? `filosofia ${JSON.stringify(nome.trim())}\nambito "Da precisare"\n\n`
+            : undefined;
+        onCrea({ nome, cartella, nuovaCartella: nuova.trim() || undefined, contenuto });
       }}
     >
-      <h3>nuovo caso</h3>
+      <h3>nuovo documento</h3>
       <p className="meta">
-        Nasce da una bozza minima che parsa subito — un fatto, un criterio e una strada scelta — con i posti vuoti da riempire. Dopo la
-        creazione si apre nel tool, in modifica.
+        Scegli il profilo semantico. Il file entra nello stesso catalogo e si apre nello stesso IDE.
       </p>
 
       <label>
-        nome del caso
-        <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="alzare-il-lago-del-vajont" autoFocus />
+        profilo
+        <select value={profilo} onChange={(e) => setProfilo(e.target.value as "decisione" | "filosofia")}>
+          <option value="decisione">decisione (cinque dimensioni)</option>
+          <option value="filosofia">filosofia (tesi e argomenti)</option>
+        </select>
+      </label>
+
+      <label>
+        {profilo === "filosofia" ? "titolo della teoria" : "nome del caso"}
+        <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder={profilo === "filosofia" ? "utilitarismo degli atti" : "alzare-il-lago-del-vajont"} autoFocus />
       </label>
       <p className="modale-anteprima">
         file: <code>cases/{id || "…"}.ragio</code>
@@ -592,7 +605,7 @@ function PannelloCarica({
 
   return (
     <div className="modale-form">
-      <h3>carica un caso</h3>
+      <h3>importa documenti</h3>
       <p className="meta">
         Due vie, la stessa verifica: il contenuto passa dal parser <em>prima</em> di essere scritto. Un testo che non parsa è rifiutato
         con riga e messaggio, e nulla viene scritto.
