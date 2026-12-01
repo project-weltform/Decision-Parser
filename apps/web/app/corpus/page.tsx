@@ -22,7 +22,7 @@ import IconaDimensione from "../../components/IconaDimensione";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "ragio — corpus dei ragionamenti",
+  title: "Decision Parser — corpus dei ragionamenti",
   description:
     "Tutti i ragionamenti codificati come insieme: elementi, reperti, obiettivi non valutati, obiezioni raccolte e accesso ai dati in forma strutturata.",
 };

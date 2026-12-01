@@ -1,8 +1,8 @@
-# Decision Topology
+# Decision Parser
 
 > **GitHub description:** A DSL and workbench for making decision reasoning explicit across five dimensions—without scoring the decision.
 
-Decision Topology is an experimental, local-first workbench for writing down the reasons behind a decision, inspecting how those reasons depend on one another, and making room for objections. Its `ragio` domain-specific language (DSL) describes a decision across five dimensions: **Reality, Context, Scenario, Problem, and Decision**.
+Decision Parser is an experimental, local-first workbench for writing down the reasons behind a decision, inspecting how those reasons depend on one another, and making room for objections. Its `ragio` domain-specific language (DSL) describes a decision across five dimensions: **Reality, Context, Scenario, Problem, and Decision**.
 
 The validator checks the *structure* of a justification. It can point out missing elements, unsupported links, circular dependencies, and assumptions that may need attention. It does **not** decide whether a policy is good, verify whether a source is true, or assign a score.
 

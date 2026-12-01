@@ -47,9 +47,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "ragio — documentazione",
+  title: "Decision Parser — documentazione",
   description:
-    "Che cosa fa ragio, come si scrive un caso nel linguaggio, che cosa significano i reperti del validatore e che cosa lo strumento non sa fare.",
+    "Che cosa fa Decision Parser, come si scrive un caso nel linguaggio ragio, che cosa significano i reperti del validatore e che cosa lo strumento non sa fare.",
 };
 
 /** Un caso letto, con il suo testo: la base di ogni esempio della pagina. */
