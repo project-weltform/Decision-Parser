@@ -35,10 +35,23 @@ elemento premessa_benessere :: premessa
   dice "Il benessere delle persone coinvolte è un criterio centrale della valutazione morale."
   natura normativa
 
+elemento premessa_esclusivita :: premessa
+  dice "La correttezza morale dipende esclusivamente dagli effetti sul benessere, non dall'intenzione o da vincoli indipendenti."
+  natura normativa
+  stato "passaggio normativo esplicito, non dedotto automaticamente"
+
+elemento premessa_aggregazione :: premessa
+  dice "I benefici e i danni per persone diverse possono essere aggregati in un valore complessivo."
+  natura normativa
+
+elemento premessa_massimizzazione :: premessa
+  dice "Tra le azioni disponibili è giusta quella che produce il valore complessivo più alto."
+  natura normativa
+
 # Tesi e argomento: l'argomento collega le premesse alla tesi. La tesi qui è una
 # formulazione sintetica, non l'unica versione storica dell'utilitarismo.
 elemento argomento_massimizzazione :: argomento
-  dice "L'argomento utilitarista collega la rilevanza morale delle conseguenze e del benessere a un criterio di massimizzazione. Il passaggio normativo richiede ulteriore giustificazione."
+  dice "L'argomento collega l'esclusività del criterio delle conseguenze, l'aggregazione del benessere e la sua massimizzazione. La validità dei passaggi resta da discutere."
   stato "ricostruzione introduttiva; passaggio controverso"
 
 elemento tesi_massimizzazione :: tesi
@@ -76,6 +89,10 @@ relazione presuppone tesi_massimizzazione -> concetto_benessere
 relazione presuppone tesi_massimizzazione -> assunzione_imparzialita
 relazione premessa_di premessa_conseguenze -> argomento_massimizzazione
 relazione premessa_di premessa_benessere -> argomento_massimizzazione
+relazione premessa_di premessa_esclusivita -> argomento_massimizzazione
+relazione premessa_di premessa_aggregazione -> argomento_massimizzazione
+relazione premessa_di premessa_massimizzazione -> argomento_massimizzazione
+relazione premessa_di assunzione_imparzialita -> argomento_massimizzazione
 relazione sostiene argomento_massimizzazione -> tesi_massimizzazione
 relazione contesta obiezione_distribuzione -> tesi_massimizzazione
 relazione risponde_a risposta_effetti_indiretti -> obiezione_distribuzione

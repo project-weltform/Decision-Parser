@@ -1054,6 +1054,30 @@ main.app {
   line-height: 1.4;
 }
 
+.analisi-filosofica {
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+}
+
+.analisi-filosofica li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.analisi-riferimenti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.analisi-riferimenti .rif {
+  width: auto;
+  padding: 2px 6px;
+}
+
 .rifi,
 .rifi-interessati,
 .obiezioni-pannello,

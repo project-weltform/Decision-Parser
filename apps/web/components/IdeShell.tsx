@@ -18,7 +18,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Ragionamento, Report, Elemento, Dimensione } from "@ragio/core";
-import { DIMENSIONI } from "@ragio/core";
+import { analyzePhilosophy, DIMENSIONI } from "@ragio/core";
 import type { CatalogEntry } from "../lib/catalog";
 import type { Objection } from "../lib/store";
 import { iconePredefinite, type Icone, type Scarto } from "../lib/icone";
@@ -214,6 +214,11 @@ export default function IdeShell({
     return m;
   }, [ragionamento]);
 
+  const analisiFilosofica = useMemo(
+    () => (ragionamento ? analyzePhilosophy(ragionamento) : []),
+    [ragionamento]
+  );
+
   const onObiezione = useCallback((o: Objection) => setObjections((prev) => [...prev, o]), []);
 
   const casoCorrente = useMemo(() => catalog.find((c) => c.id === casoId) ?? null, [catalog, casoId]);
@@ -347,6 +352,7 @@ export default function IdeShell({
         <StructurePanel
           ragionamento={ragionamento}
           report={report}
+          analisiFilosofica={analisiFilosofica}
           selezione={selezione}
           perDimensione={perDimensione}
           objections={objections}

@@ -5,6 +5,7 @@ import { parsePhilosophy } from "../parse-philosophy.js";
 import { parse } from "../parse.js";
 import { print } from "../print.js";
 import { validate } from "../validator.js";
+import { analyzePhilosophy } from "../analyze-philosophy.js";
 
 const SAMPLE = new URL("../../../../cases/utilitarismo-classico.ragio", import.meta.url);
 
@@ -95,7 +96,7 @@ test("il profilo filosofico usa il parser, printer e IDE model comuni", () => {
   assert.ok(parsed.ok);
   assert.equal(parsed.ragionamento.profilo, "filosofia");
   assert.equal(parsed.ragionamento.elementi.find((e) => e.id === "tesi_massimizzazione")?.natura, "tesi");
-  assert.equal(parsed.ragionamento.relazioniFilosofiche?.length, 11);
+  assert.equal(parsed.ragionamento.relazioniFilosofiche?.length, 15);
   assert.deepEqual(validate(parsed.ragionamento), {
     lacune: [],
     fallacie: [],
@@ -108,6 +109,44 @@ test("il profilo filosofico usa il parser, printer e IDE model comuni", () => {
   const roundTrip = parse(print(parsed.ragionamento));
   assert.ok(roundTrip.ok);
   assert.equal(roundTrip.ragionamento.profilo, "filosofia");
-  assert.equal(roundTrip.ragionamento.relazioniFilosofiche?.length, 11);
+  assert.equal(roundTrip.ragionamento.relazioniFilosofiche?.length, 15);
   assert.deepEqual(roundTrip.ragionamento.elementi.map((e) => [e.id, e.natura, e.testo]), parsed.ragionamento.elementi.map((e) => [e.id, e.natura, e.testo]));
+});
+
+test("l'analisi filosofica segnala lacune del grafo senza giudicare il contenuto", () => {
+  const parsed = parse(readFileSync(SAMPLE, "utf8"));
+  assert.ok(parsed.ok);
+  assert.deepEqual(
+    analyzePhilosophy(parsed.ragionamento).map((finding) => finding.code),
+    ["copertura_risposta_non_dichiarata"]
+  );
+  assert.deepEqual(
+    analyzePhilosophy({
+      ...parsed.ragionamento,
+      relazioniFilosofiche: [
+        ...(parsed.ragionamento.relazioniFilosofiche ?? []),
+        {
+          tipo: "risponde_a",
+          da: "risposta_effetti_indiretti",
+          a: "caso_sacrificio",
+          line: 1,
+        },
+      ],
+    }),
+    []
+  );
+  assert.deepEqual(
+    analyzePhilosophy({
+      ...parsed.ragionamento,
+      relazioniFilosofiche: parsed.ragionamento.relazioniFilosofiche?.filter(
+        (relation) => relation.tipo !== "premessa_di"
+      ),
+    }).map((finding) => finding.code),
+    [
+      "argomento_senza_premesse",
+      "assunzione_non_integrata",
+      "copertura_risposta_non_dichiarata",
+    ]
+  );
+  assert.deepEqual(analyzePhilosophy({ ...parsed.ragionamento, profilo: undefined }), []);
 });

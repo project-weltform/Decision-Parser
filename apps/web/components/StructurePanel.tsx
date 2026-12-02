@@ -12,7 +12,7 @@
 // dimensioni: consultabile, ma non la vista principale.
 
 import { useMemo, useState } from "react";
-import type { Ragionamento, Report, Finding, Elemento, Dimensione } from "@ragio/core";
+import type { Ragionamento, Report, Finding, Elemento, Dimensione, PhilosophyFinding } from "@ragio/core";
 import {
   DIMENSIONI,
   DIMENSIONE_LABEL,
@@ -31,6 +31,7 @@ import ObjectionForm from "./ObjectionForm";
 interface Props {
   ragionamento: Ragionamento | null;
   report: Report | null;
+  analisiFilosofica: PhilosophyFinding[];
   selezione: Selezione;
   perDimensione: Record<Dimensione, Elemento[]>;
   objections: Objection[];
@@ -41,6 +42,39 @@ interface Props {
   onObiezione: (o: Objection) => void;
   /** le icone scelte per le dimensioni */
   icone?: Icone;
+}
+
+function AnalisiFilosofica({
+  reperti,
+  onSeleziona,
+}: {
+  reperti: PhilosophyFinding[];
+  onSeleziona: (s: Selezione) => void;
+}) {
+  return (
+    <div className="blocco analisi-filosofica">
+      <h4>analisi strutturale · {reperti.length}</h4>
+      {reperti.length === 0 ? (
+        <p className="momento">nessuna lacuna strutturale rilevata in questa vista.</p>
+      ) : (
+        <ul className="rifi">
+          {reperti.map((finding, index) => (
+            <li key={`${finding.code}-${index}`}>
+              <strong>{finding.title}</strong>
+              <p className="momento">{finding.detail}</p>
+              <div className="analisi-riferimenti">
+                {finding.elementIds.map((id) => (
+                  <button className="rif" key={id} onClick={() => onSeleziona({ tipo: "elemento", id })}>
+                    {id}
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 const CARATTERE_CLASSE: Record<string, string> = {
@@ -62,6 +96,7 @@ function dataLeggibile(iso: string): string {
 export default function StructurePanel({
   ragionamento,
   report,
+  analisiFilosofica,
   selezione,
   perDimensione,
   objections,
@@ -199,6 +234,7 @@ export default function StructurePanel({
           icona={iconeUsa[elemento.dimensione]}
           relazioniFilosofiche={ragionamento.relazioniFilosofiche ?? []}
           profiloFilosofia={ragionamento.profilo === "filosofia"}
+          analisiFilosofica={analisiFilosofica}
         />
       ) : interessato ? (
         <ContestoInteressato
@@ -208,7 +244,11 @@ export default function StructurePanel({
           onSeleziona={onSeleziona}
         />
       ) : ragionamento.profilo === "filosofia" ? (
-        <SintesiFilosofica ragionamento={ragionamento} onSeleziona={onSeleziona} />
+        <SintesiFilosofica
+          ragionamento={ragionamento}
+          analisiFilosofica={analisiFilosofica}
+          onSeleziona={onSeleziona}
+        />
       ) : (
         <SenzaSelezione report={report} globali={globali} titoli={titoli} onSeleziona={onSeleziona} />
       )}
@@ -219,9 +259,11 @@ export default function StructurePanel({
 function SintesiFilosofica({
   ragionamento,
   onSeleziona,
+  analisiFilosofica,
 }: {
   ragionamento: Ragionamento;
   onSeleziona: (s: Selezione) => void;
+  analisiFilosofica: PhilosophyFinding[];
 }) {
   return (
     <div className="contesto">
@@ -230,9 +272,9 @@ function SintesiFilosofica({
         <p className="contesto-natura">profilo filosofico · {ragionamento.elementi.length} elementi · {ragionamento.relazioniFilosofiche?.length ?? 0} relazioni</p>
       </div>
       {ragionamento.ambito && <p className="contesto-testo">{ragionamento.ambito}</p>}
+      <AnalisiFilosofica reperti={analisiFilosofica} onSeleziona={onSeleziona} />
       <p className="momento">
-        Seleziona un elemento nell&apos;outline o nel codice per vedere fonti, natura dell&apos;enunciato e relazioni esplicite.
-        Le connessioni sono interpretazioni dichiarate nel documento; non sono valutate automaticamente.
+        L&apos;analisi rileva solo lacune nei collegamenti dichiarati: non valuta la verità delle premesse né la validità degli argomenti.
       </p>
       <div className="blocco">
         <h4>elementi della teoria</h4>
@@ -268,6 +310,7 @@ function Contesto({
   icona,
   relazioniFilosofiche,
   profiloFilosofia,
+  analisiFilosofica,
 }: {
   e: Elemento;
   byId: Map<string, Elemento>;
@@ -284,6 +327,7 @@ function Contesto({
   icona: string;
   relazioniFilosofiche: NonNullable<Ragionamento["relazioniFilosofiche"]>;
   profiloFilosofia: boolean;
+  analisiFilosofica: PhilosophyFinding[];
 }) {
   const aValle = inverse.get(e.id) ?? [];
   const stantioFinding = reperti.find((f) => f.code === "elemento_stantio");
@@ -347,26 +391,34 @@ function Contesto({
       {e.replica && <p className="contesto-fonte">replica: {e.replica}</p>}
 
       {profiloFilosofia ? (
-        <div className="blocco">
-          <h4>relazioni dichiarate</h4>
-          {relazioniFilosofiche.filter((r) => r.da === e.id || r.a === e.id).length === 0 && (
-            <p className="momento">nessun legame dichiarato</p>
+        <>
+          <div className="blocco">
+            <h4>relazioni dichiarate</h4>
+            {relazioniFilosofiche.filter((r) => r.da === e.id || r.a === e.id).length === 0 && (
+              <p className="momento">nessun legame dichiarato</p>
+            )}
+            <ul className="rifi">
+              {relazioniFilosofiche
+                .filter((r) => r.da === e.id || r.a === e.id)
+                .map((relation, index) => {
+                  const altro = relation.da === e.id ? relation.a : relation.da;
+                  const verso = relation.da === e.id ? "→" : "←";
+                  return (
+                    <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
+                      <span>{verso} {relation.tipo} </span>
+                      <Rif id={altro} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
+          {analisiFilosofica.some((finding) => finding.elementIds.includes(e.id)) && (
+            <AnalisiFilosofica
+              reperti={analisiFilosofica.filter((finding) => finding.elementIds.includes(e.id))}
+              onSeleziona={onSeleziona}
+            />
           )}
-          <ul className="rifi">
-            {relazioniFilosofiche
-              .filter((r) => r.da === e.id || r.a === e.id)
-              .map((relation, index) => {
-                const altro = relation.da === e.id ? relation.a : relation.da;
-                const verso = relation.da === e.id ? "→" : "←";
-                return (
-                  <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
-                    <span>{verso} {relation.tipo} </span>
-                    <Rif id={altro} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
-                  </li>
-                );
-              })}
-          </ul>
-        </div>
+        </>
       ) : (
         <>
       {stantioFinding && (
