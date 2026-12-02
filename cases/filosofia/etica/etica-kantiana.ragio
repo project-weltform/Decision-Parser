@@ -1,0 +1,137 @@
+# Ricostruzione introduttiva di alcuni argomenti dell'etica kantiana.
+# Non esaurisce l'etica di Kant né le controversie interpretative sul suo metodo.
+
+filosofia "Etica kantiana: dovere, autonomia e universalizzazione"
+ambito "Etica normativa: il fondamento dei doveri e i criteri per valutare massime e azioni."
+
+elemento contesto_illuminismo :: contesto
+  dice "La filosofia morale di Kant si sviluppa nel confronto con razionalismo, empirismo e illuminismo. Questa collocazione aiuta a orientarsi, ma non costituisce una prova delle tesi morali."
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento concetto_buona_volonta :: concetto
+  dice "La buona volontà è una disposizione ad agire per dovere; per Kant il suo valore morale non dipende dal successo ottenuto."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento concetto_massima :: concetto
+  dice "Una massima è il principio soggettivo secondo cui un agente decide di agire; valutarla richiede di esplicitare la regola e le circostanze rilevanti."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento concetto_legge_universale :: concetto
+  dice "La formulazione della legge universale chiede di agire solo secondo una massima che si possa al tempo stesso volere come legge universale."
+  natura definitoria
+  statuto attribuita
+  attribuita_a "Immanuel Kant"
+  fonte kant_fondazione "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+  ancora kant_fondazione localizzatore "Akademie-Ausgabe 4:421"
+
+elemento concetto_umanita :: concetto
+  dice "La formulazione dell'umanità prescrive di trattare l'umanità, in sé e negli altri, sempre anche come fine e mai semplicemente come mezzo."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Immanuel Kant"
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento concetto_autonomia :: concetto
+  dice "L'autonomia è la capacità della volontà razionale di darsi una legge morale, anziché ricevere il criterio ultimo da desideri o autorità esterne."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento premessa_valore_morale :: premessa
+  dice "Il valore morale di un'azione non si identifica con il risultato fortunato: è rilevante il principio per cui l'agente agisce."
+  natura normativa
+  statuto ricostruzione
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento premessa_ragione_pratica :: premessa
+  dice "Una norma morale che pretende validità per ogni agente razionale non può dipendere soltanto da inclinazioni contingenti o vantaggi attesi."
+  natura normativa
+  statuto ricostruzione
+
+elemento argomento_universalizzazione :: argomento
+  dice "Se una massima pretende di autorizzare l'agente in una circostanza, ma non può essere voluta coerentemente come regola comune, la sua pretesa morale è problematica. Il test richiede di formulare con cura la massima."
+  statuto ricostruzione
+
+elemento tesi_imperativo_categorico :: tesi
+  dice "La moralità richiede principi che possano valere universalmente per agenti razionali, non meri precetti condizionati dal vantaggio personale."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Immanuel Kant"
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento argomento_dignita :: argomento
+  dice "Se la capacità razionale di fissare fini ha valore non riducibile a un prezzo, allora usare una persona soltanto come strumento contraddice il rispetto dovuto alla sua umanità."
+  statuto ricostruzione
+
+elemento tesi_umanita_come_fine :: tesi
+  dice "Le persone non devono essere trattate semplicemente come mezzi per fini altrui."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Immanuel Kant"
+  fonte "Immanuel Kant, Fondazione della metafisica dei costumi (1785)"
+
+elemento assunzione_liberta :: assunzione
+  dice "La responsabilità morale presuppone che l'agente possa considerarsi capace di agire secondo ragioni, pur senza risolvere qui la controversia metafisica sul libero arbitrio."
+  natura metafisica
+  statuto ricostruzione
+
+elemento obiezione_conflitto_doveri :: obiezione
+  dice "Doveri formulati come vincoli universali possono sembrare entrare in conflitto in circostanze eccezionali, e il test della massima non sempre offre una procedura univoca per risolvere il caso."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_formulazione_massima :: risposta
+  dice "Una risposta interpretativa è che il test valuti massime specifiche e non slogan astratti; resta controverso come descrivere la massima senza incorporare già il giudizio desiderato."
+  statuto ricostruzione
+  fonte "Onora O'Neill, Constructions of Reason (1989)"
+
+elemento obiezione_conseguenze :: obiezione
+  dice "Una lettura rigorosa dei doveri può apparire insensibile a conseguenze prevedibili, per esempio quando dire la verità espone qualcuno a un danno grave."
+  natura valutativa
+  statuto ricostruzione
+  fonte "Bernard Williams, Ethics and the Limits of Philosophy (1985)"
+
+elemento risposta_doverti_prima_faccia :: risposta
+  dice "Le formulazioni kantiane possono essere interpretate come un criterio per rispettare l'agenzia e non come indifferenza verso ogni conseguenza; la portata di questa risposta nei casi estremi rimane discussa."
+  statuto ricostruzione
+
+elemento scenario_promessa_falsa :: scenario
+  dice "Una persona valuta se promettere falsamente di restituire un prestito, contando sul fatto che il creditore non possa verificare le sue intenzioni."
+  natura normativa
+  statuto ricostruzione
+
+elemento caso_aiuto_menzogna :: caso
+  dice "In un caso ipotetico, una persona mente a chi cerca di danneggiare un innocente. Il caso mette in tensione il dovere di veridicità, la protezione della persona e il ruolo delle conseguenze."
+  forma_caso esperimento_mentale
+  statuto ricostruzione
+
+elemento conseguenza_rispetto :: conseguenza
+  dice "La prospettiva kantiana invita a chiedere se la regola dell'azione sia giustificabile a tutti e se rispetti l'agenzia delle persone coinvolte."
+  statuto ricostruzione
+
+relazione collocata_in tesi_imperativo_categorico -> contesto_illuminismo
+relazione definisce concetto_buona_volonta -> tesi_imperativo_categorico
+relazione definisce concetto_massima -> concetto_legge_universale
+relazione definisce concetto_legge_universale -> tesi_imperativo_categorico
+relazione presuppone tesi_imperativo_categorico -> concetto_autonomia
+relazione presuppone tesi_imperativo_categorico -> concetto_massima
+relazione presuppone tesi_imperativo_categorico -> premessa_ragione_pratica
+relazione premessa_di premessa_valore_morale -> argomento_universalizzazione
+relazione premessa_di premessa_ragione_pratica -> argomento_universalizzazione
+relazione sostiene argomento_universalizzazione -> tesi_imperativo_categorico
+relazione definisce concetto_umanita -> tesi_umanita_come_fine
+relazione presuppone argomento_dignita -> concetto_autonomia
+relazione premessa_di assunzione_liberta -> argomento_dignita
+relazione sostiene argomento_dignita -> tesi_umanita_come_fine
+relazione contesta obiezione_conflitto_doveri -> argomento_universalizzazione
+relazione risponde_a risposta_formulazione_massima -> obiezione_conflitto_doveri
+relazione contesta obiezione_conseguenze -> tesi_imperativo_categorico
+relazione risponde_a risposta_doverti_prima_faccia -> obiezione_conseguenze
+relazione affronta risposta_doverti_prima_faccia -> caso_aiuto_menzogna
+relazione mette_alla_prova scenario_promessa_falsa -> tesi_imperativo_categorico
+relazione mette_alla_prova caso_aiuto_menzogna -> tesi_umanita_come_fine
+relazione produce tesi_umanita_come_fine -> conseguenza_rispetto

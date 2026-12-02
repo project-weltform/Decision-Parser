@@ -3,8 +3,9 @@
 // Un caso è un file `.ragio` dentro `cases/`. Il suo identificatore è il
 // **percorso relativo** alla cartella dei casi, senza estensione:
 //
-//     cases/vajont-1963.ragio            → id "vajont-1963"
-//     cases/storici/vajont-1963.ragio    → id "storici/vajont-1963"
+//     cases/decisioni/infrastrutture/vajont-1963.ragio
+//                                        → id "decisioni/infrastrutture/vajont-1963"
+//     cases/filosofia/etica/v.ragio      → id "filosofia/etica/v"
 //
 // Perché il percorso e non il solo nome del file: le cartelle sono
 // organizzazione fisica, quindi due casi possono legittimamente chiamarsi allo
@@ -13,15 +14,9 @@
 // delle revisioni (`.data/storico/<id>/`) e le obiezioni (`caseId`): due casi
 // distinti si mescolerebbero. Con l'id = percorso i due restano distinti.
 //
-// Il cambio di forma non richiede migrazione dei casi esistenti: un file che
-// sta direttamente in `cases/` ha come percorso relativo il proprio nome, quindi
-// l'id di `vajont-1963.ragio` è `vajont-1963` prima e dopo. I link
-// `?caso=vajont-1963&sel=…` e `/api/corpus` continuano a funzionare, e lo
-// storico che stava in `.data/storico/vajont-1963/` resta esattamente dove
-// l'id nuovo lo cerca.
-//
-// Solo quando un caso *si sposta* il suo id cambia: e lo spostamento è
-// un'operazione sola che porta con sé file, storico e obiezioni (lib/casi.ts).
+// Spostare un caso cambia il suo id; la rotta di spostamento in lib/casi.ts
+// porta con sé file, storico e obiezioni. Gli spostamenti di catalogo iniziali
+// vanno quindi trattati come migrazioni esplicite, non come semplici rinomini.
 
 /** Un segmento di percorso ammesso: nome di file, non «.», non «..». */
 const SEGMENTO = /^[a-z0-9][a-z0-9._-]*$/i;

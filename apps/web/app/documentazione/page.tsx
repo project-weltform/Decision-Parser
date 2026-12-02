@@ -84,7 +84,7 @@ async function leggiCasi(): Promise<CasoLetto[]> {
 /** Il primo caso del catalogo che soddisfa una condizione, Vajont per primo. */
 function primoCaso(casi: CasoLetto[], pred: (c: CasoLetto) => boolean): CasoLetto | null {
   const ordinati = [...casi].sort((a, b) =>
-    a.id === "vajont-1963" ? -1 : b.id === "vajont-1963" ? 1 : a.id.localeCompare(b.id)
+    a.id === "decisioni/infrastrutture/vajont-1963" ? -1 : b.id === "decisioni/infrastrutture/vajont-1963" ? 1 : a.id.localeCompare(b.id)
   );
   return ordinati.find(pred) ?? null;
 }
@@ -189,7 +189,7 @@ export default async function Documentazione() {
   const icone = await iconeCorrenti();
   const catalogo = await readCatalog();
   const predefinito = casoPredefinito(catalogo);
-  const vajont = casi.find((c) => c.id === "vajont-1963") ?? casi[0] ?? null;
+  const vajont = casi.find((c) => c.id === "decisioni/infrastrutture/vajont-1963") ?? casi[0] ?? null;
   const superato = await casoSuperato();
 
   // un esempio per campo: prima dal catalogo, poi — per i campi che nessun caso
@@ -671,8 +671,8 @@ export default async function Documentazione() {
             Si può anche mettere un file a mano sotto <code>cases/</code>, o in una sua sottocartella:
             non serve ricompilare nulla, il catalogo legge dal disco a ogni richiesta. L&apos;identificatore
             di un caso è il suo percorso relativo senza estensione, quindi un caso in{" "}
-            <code>cases/storici/vajont-1963.ragio</code> si apre con{" "}
-            <code>/?caso=storici/vajont-1963</code>. Le sottocartelle sono organizzazione fisica: il
+            <code>cases/decisioni/infrastrutture/vajont-1963.ragio</code> si apre con{" "}
+            <code>/?caso=decisioni/infrastrutture/vajont-1963</code>. Le sottocartelle sono organizzazione fisica: il
             modale le mostra come albero, e spostare un caso porta con sé il suo storico delle revisioni
             e le sue obiezioni. La cartella <code>cases/superati/</code> è l&apos;archivio e resta fuori
             dal catalogo.
@@ -727,7 +727,7 @@ export default async function Documentazione() {
                       {occ ? (
                         <div className="doc-occorrenza">
                           <span className="doc-etichetta">
-                            nel catalogo{occ.caso.id === "vajont-1963" ? " · Vajont" : ""}
+                            nel catalogo{occ.caso.id === "decisioni/infrastrutture/vajont-1963" ? " · Vajont" : ""}
                           </span>
                           <p>{occ.dettaglio}</p>
                           <p className="doc-fonte">

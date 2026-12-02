@@ -1,0 +1,118 @@
+# Ricostruzione introduttiva di alcune linee dell'etica della cura, una famiglia
+# di approcci e non una teoria unitaria né una morale riservata alle donne.
+
+filosofia "Etica della cura: relazioni, dipendenza e responsabilità"
+ambito "Etica normativa e politica: bisogni, pratiche di cura e relazioni di dipendenza."
+
+elemento contesto_cura :: contesto
+  dice "L'etica della cura si sviluppa in dialogo con teorie morali che privilegiano principi astratti o agenti indipendenti. Le sue formulazioni differiscono tra autrici e ambiti."
+  fonte "Virginia Held, The Ethics of Care (2006)"
+  fonte "Joan C. Tronto, Moral Boundaries (1993)"
+
+elemento concetto_cura :: concetto
+  dice "La cura comprende pratiche e relazioni orientate a riconoscere e rispondere a bisogni concreti; può essere personale, istituzionale e politica."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Joan C. Tronto, Moral Boundaries (1993)"
+
+elemento concetto_dipendenza :: concetto
+  dice "La dipendenza non è un'eccezione marginale: vulnerabilità e bisogno di sostegno ricorrono nel corso della vita, anche se in forme diverse."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "Eva Feder Kittay, Love's Labor (1999)"
+
+elemento concetto_autonomia_relazionale :: concetto
+  dice "L'autonomia può essere sostenuta o ostacolata da relazioni e condizioni sociali; non richiede di immaginare ogni agente come autosufficiente."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Catriona Mackenzie e Natalie Stoljar, Relational Autonomy (2000)"
+
+elemento premessa_vulnerabilita :: premessa
+  dice "Le persone attraversano situazioni di vulnerabilità e dipendenza nelle quali i bisogni non sono soddisfatti dalla sola capacità di scegliere."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "Eva Feder Kittay, Love's Labor (1999)"
+
+elemento premessa_responsabilita :: premessa
+  dice "Rispondere ai bisogni richiede attenzione alla situazione concreta e alle conseguenze della pratica per chi riceve e per chi presta cura."
+  natura normativa
+  statuto ricostruzione
+
+elemento premessa_distribuzione :: premessa
+  dice "Il lavoro di cura e i suoi costi possono essere distribuiti in modo diseguale tra famiglie, gruppi sociali e istituzioni."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "Joan C. Tronto, Moral Boundaries (1993)"
+
+elemento argomento_relazionale :: argomento
+  dice "Se vulnerabilità e dipendenza sono condizioni ricorrenti e i bisogni si comprendono nelle relazioni concrete, una valutazione morale adeguata deve includere responsabilità di cura oltre a regole generali."
+  statuto ricostruzione
+
+elemento tesi_rilevanza_cura :: tesi
+  dice "La cura e le relazioni di dipendenza sono dimensioni morali e politiche centrali, non semplici applicazioni private di principi stabiliti altrove."
+  natura normativa
+  statuto ricostruzione
+
+elemento argomento_istituzioni :: argomento
+  dice "Se le pratiche di cura hanno costi e potere distribuiti socialmente, giudicarle richiede di esaminare anche istituzioni, voce di chi riceve cura e condizioni di chi la presta."
+  statuto ricostruzione
+
+elemento tesi_organizzazione :: tesi
+  dice "Le istituzioni devono rendere visibili e distribuire equamente responsabilità e risorse della cura, preservando la voce delle persone coinvolte."
+  natura normativa
+  statuto ricostruzione
+
+elemento obiezione_parzialita :: obiezione
+  dice "La cura può favorire persone vicine e lasciare in secondo piano imparzialità, estranei o bisogni in competizione."
+  natura normativa
+  statuto ricostruzione
+
+elemento risposta_giustizia :: risposta
+  dice "Molte teoriche della cura non sostituiscono la giustizia con la vicinanza personale: chiedono di includere relazioni e bisogni nell'analisi di istituzioni e obblighi, senza offrire una regola automatica per ogni conflitto."
+  statuto ricostruzione
+  fonte "Virginia Held, The Ethics of Care (2006)"
+
+elemento obiezione_ruoli :: obiezione
+  dice "Associare la cura a disposizioni femminili può naturalizzare ruoli di genere e consolidare la distribuzione diseguale del lavoro di cura."
+  natura valutativa
+  statuto ricostruzione
+
+elemento risposta_politica :: risposta
+  dice "Una prospettiva politica della cura analizza come le responsabilità vengono assegnate e contesta che siano destini naturali di un gruppo; resta essenziale ascoltare chi svolge lavoro di cura e chi ne dipende."
+  statuto ricostruzione
+  fonte "Joan C. Tronto, Caring Democracy (2013)"
+
+elemento scenario_servizi :: scenario
+  dice "Un comune deve distribuire risorse limitate tra assistenza domiciliare, servizi per l'infanzia e sostegno a chi presta cura non retribuita."
+  natura valutativa
+  statuto ricostruzione
+
+elemento caso_decisione_assistita :: caso
+  dice "Una persona anziana rifiuta un servizio che i familiari ritengono necessario. Il caso mette in tensione autonomia, relazione, sicurezza e voce della persona."
+  forma_caso schematico
+  statuto ricostruzione
+
+elemento conseguenza_politiche :: conseguenza
+  dice "La prospettiva invita a valutare non solo gli esiti individuali, ma anche chi presta cura, chi la riceve e come le istituzioni sostengono o scaricano tale lavoro."
+  statuto ricostruzione
+
+relazione collocata_in tesi_rilevanza_cura -> contesto_cura
+relazione definisce concetto_cura -> tesi_rilevanza_cura
+relazione presuppone tesi_rilevanza_cura -> concetto_dipendenza
+relazione presuppone tesi_rilevanza_cura -> concetto_autonomia_relazionale
+relazione premessa_di premessa_vulnerabilita -> argomento_relazionale
+relazione premessa_di premessa_responsabilita -> argomento_relazionale
+relazione sostiene argomento_relazionale -> tesi_rilevanza_cura
+relazione presuppone argomento_istituzioni -> concetto_cura
+relazione premessa_di premessa_distribuzione -> argomento_istituzioni
+relazione premessa_di premessa_responsabilita -> argomento_istituzioni
+relazione sostiene argomento_istituzioni -> tesi_organizzazione
+relazione contesta obiezione_parzialita -> tesi_rilevanza_cura
+relazione risponde_a risposta_giustizia -> obiezione_parzialita
+relazione affronta risposta_giustizia -> caso_decisione_assistita
+relazione contesta obiezione_ruoli -> argomento_istituzioni
+relazione risponde_a risposta_politica -> obiezione_ruoli
+relazione affronta risposta_politica -> scenario_servizi
+relazione mette_alla_prova scenario_servizi -> tesi_organizzazione
+relazione mette_alla_prova caso_decisione_assistita -> tesi_rilevanza_cura
+relazione produce tesi_organizzazione -> conseguenza_politiche

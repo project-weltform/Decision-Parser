@@ -1,0 +1,126 @@
+# Ricostruzione introduttiva della struttura delle rivoluzioni scientifiche.
+# "Paradigma" ha significati diversi nel testo di Kuhn e nella discussione
+# successiva; qui è usato con cautela per pratiche ed esemplari condivisi.
+
+filosofia "Kuhn: paradigmi, scienza normale e rivoluzioni scientifiche"
+ambito "Filosofia della scienza: sviluppo storico delle discipline, anomalie e mutamenti teorici."
+
+elemento contesto_struttura_rivoluzioni :: contesto
+  dice "La struttura delle rivoluzioni scientifiche di Thomas Kuhn, pubblicata nel 1962 e rivista nel 1970, interpreta episodi della storia della scienza attraverso fasi di ricerca ordinaria e cambiamenti di quadro."
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962; seconda edizione 1970)"
+
+elemento concetto_paradigma :: concetto
+  dice "Nel libro, paradigma può indicare risultati esemplari e impegni condivisi che orientano una comunità scientifica; il termine è polisemico e Kuhn precisò la distinzione nella postfazione del 1969."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions, postscript (1969)"
+
+elemento concetto_scienza_normale :: concetto
+  dice "La scienza normale risolve problemi entro un quadro condiviso, precisandone applicazioni e misure invece di sottoporre continuamente a revisione ogni impegno fondamentale."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962)"
+
+elemento concetto_anomalia :: concetto
+  dice "Un'anomalia è un risultato o problema che resiste alle aspettative del quadro vigente; la sua presenza non basta da sola a produrre una crisi o una rivoluzione."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962)"
+
+elemento fatto_sviluppo_storico :: fatto
+  dice "La storia delle discipline documenta periodi di continuità nella soluzione di problemi e cambiamenti rilevanti nei concetti, nei metodi e negli standard."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962)"
+
+elemento premessa_pratiche_condivise :: premessa
+  dice "Problemi, strumenti e criteri di soluzione diventano praticabili quando una comunità condivide esemplari e aspettative di ricerca."
+  natura epistemica
+  statuto ricostruzione
+
+elemento premessa_resistenza_anomalie :: premessa
+  dice "Le anomalie vengono spesso affrontate localmente; una difficoltà persistente può diventare più rilevante quando mette sotto pressione aspettative centrali e pratiche consolidate."
+  natura epistemica
+  statuto ricostruzione
+
+elemento argomento_sviluppo :: argomento
+  dice "Se un quadro condiviso rende possibile il lavoro ordinario, ma alcune difficoltà persistenti possono destabilizzarne le aspettative, il cambiamento scientifico può includere transizioni di quadro oltre all'accumulo di risultati."
+  statuto ricostruzione
+
+elemento tesi_sviluppo_discontinuo :: tesi
+  dice "Kuhn descrive lo sviluppo scientifico come una combinazione di scienza normale e rivoluzioni, non come una successione sempre lineare di scoperte aggiunte a un quadro immutato."
+  natura epistemica
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962)"
+
+elemento concetto_incommensurabilita :: concetto
+  dice "L'incommensurabilità indica difficoltà di confronto o traduzione completa tra quadri che organizzano diversamente problemi, concetti e standard; non implica automaticamente che ogni confronto razionale sia impossibile."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962); postscript (1969)"
+
+elemento argomento_comparazione :: argomento
+  dice "Se concetti e criteri assumono significati in pratiche teoriche diverse, il confronto tra paradigmi può richiedere interpretazione e non sempre ridursi a un test neutrale formulato nello stesso linguaggio."
+  statuto ricostruzione
+
+elemento tesi_confronto_locale :: tesi
+  dice "Il cambiamento di paradigma può comportare discontinuità concettuali e difficoltà di traduzione, senza per questo escludere ogni confronto tra teorie."
+  natura epistemica
+  statuto ricostruzione
+
+elemento obiezione_relativismo :: obiezione
+  dice "Se standard e problemi dipendono da paradigmi, non è chiaro come spiegare la scelta razionale tra teorie concorrenti né il progresso scientifico."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_valori :: risposta
+  dice "Kuhn discute criteri condivisi, come accuratezza, coerenza e ampiezza, pur riconoscendo che possono essere applicati con pesi diversi; non presenta il cambiamento come una decisione priva di ragioni."
+  statuto ricostruzione
+  fonte "Thomas S. Kuhn, The Essential Tension (1977)"
+
+elemento obiezione_ambiguita :: obiezione
+  dice "La molteplicità dei significati di paradigma può rendere difficile identificare con precisione che cosa cambi tra una fase di ricerca e l'altra."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_distinzione :: risposta
+  dice "La postfazione del 1969 distingue la matrice disciplinare dagli esemplari condivisi; questa precisazione aiuta l'analisi, ma non elimina ogni controversia interpretativa."
+  statuto ricostruzione
+
+elemento scenario_anomalia_persistente :: scenario
+  dice "Un gruppo di ricerca ottiene ripetutamente risultati incompatibili con una previsione importante, mentre il resto del quadro continua a risolvere problemi in modo efficace. Occorre distinguere una difficoltà locale da una crisi."
+  natura epistemica
+  statuto ricostruzione
+
+elemento caso_transizione :: caso
+  dice "Si confrontino due comunità che spiegano lo stesso insieme di osservazioni con concetti e strumenti differenti. Il caso domanda quali confronti restino possibili e quali richiedano una traduzione tra pratiche."
+  forma_caso schematico
+  statuto ricostruzione
+
+elemento conseguenza_storia_scienza :: conseguenza
+  dice "La ricostruzione kuhniana invita a studiare non solo singole teorie, ma anche pratiche, esemplari e comunità che rendono possibile la ricerca."
+  statuto ricostruzione
+
+relazione collocata_in tesi_sviluppo_discontinuo -> contesto_struttura_rivoluzioni
+relazione definisce concetto_paradigma -> tesi_sviluppo_discontinuo
+relazione definisce concetto_scienza_normale -> tesi_sviluppo_discontinuo
+relazione definisce concetto_anomalia -> premessa_resistenza_anomalie
+relazione presuppone tesi_sviluppo_discontinuo -> concetto_paradigma
+relazione premessa_di premessa_pratiche_condivise -> argomento_sviluppo
+relazione premessa_di premessa_resistenza_anomalie -> argomento_sviluppo
+relazione premessa_di fatto_sviluppo_storico -> argomento_sviluppo
+relazione sostiene argomento_sviluppo -> tesi_sviluppo_discontinuo
+relazione definisce concetto_incommensurabilita -> tesi_confronto_locale
+relazione presuppone argomento_comparazione -> concetto_incommensurabilita
+relazione premessa_di premessa_pratiche_condivise -> argomento_comparazione
+relazione sostiene argomento_comparazione -> tesi_confronto_locale
+relazione contesta obiezione_relativismo -> tesi_sviluppo_discontinuo
+relazione risponde_a risposta_valori -> obiezione_relativismo
+relazione contesta obiezione_ambiguita -> tesi_sviluppo_discontinuo
+relazione risponde_a risposta_distinzione -> obiezione_ambiguita
+relazione affronta risposta_valori -> caso_transizione
+relazione affronta risposta_valori -> scenario_anomalia_persistente
+relazione mette_alla_prova scenario_anomalia_persistente -> tesi_sviluppo_discontinuo
+relazione mette_alla_prova caso_transizione -> tesi_confronto_locale
+relazione illustra scenario_anomalia_persistente -> premessa_resistenza_anomalie
+relazione produce tesi_sviluppo_discontinuo -> conseguenza_storia_scienza

@@ -1,0 +1,143 @@
+# Ricostruzione introduttiva dell'etica aristotelica delle virtù.
+# Non presenta la filosofia pratica di Aristotele come una teoria contemporanea
+# già pronta né tratta tutte le interpretazioni dell'eudaimonia come equivalenti.
+
+filosofia "Etica delle virtù: eudaimonia, carattere e saggezza pratica"
+ambito "Etica normativa: formazione del carattere, deliberazione e vita buona nella tradizione aristotelica."
+
+elemento contesto_etica_antica :: contesto
+  dice "L'Etica Nicomachea indaga il bene umano e la vita pratica nella polis. La ricostruzione riguarda alcuni argomenti del testo, non l'intero pensiero aristotelico."
+  fonte "Aristotele, Etica Nicomachea"
+
+elemento concetto_eudaimonia :: concetto
+  dice "Eudaimonia è spesso tradotta come felicità o fioritura: indica il bene umano complessivo, non un semplice stato momentaneo di piacere."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Aristotele, Etica Nicomachea, libro I"
+
+elemento concetto_virtu :: concetto
+  dice "La virtù etica è una disposizione stabile del carattere, formata attraverso abitudini e orientata a scegliere in modo appropriato."
+  natura definitoria
+  statuto ricostruzione
+  fonte aristotele_en "Aristotle, Nicomachean Ethics, books II–III"
+
+elemento concetto_giusto_mezzo :: concetto
+  dice "Il giusto mezzo è relativo a noi e determinato dalla ragione pratica; non equivale a una media aritmetica né a una regola identica per ogni circostanza."
+  natura definitoria
+  statuto attribuita
+  attribuita_a "Aristotele"
+  fonte "Aristotele, Etica Nicomachea, libro II"
+
+elemento concetto_phronesis :: concetto
+  dice "La phronesis, o saggezza pratica, è la capacità di deliberare bene su ciò che favorisce una vita buona nelle circostanze concrete."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Aristotele, Etica Nicomachea, libro VI"
+
+elemento metodo_abitudine :: metodo
+  dice "L'educazione del carattere passa attraverso pratiche ripetute: si diventa giusti compiendo azioni giuste, con il ruolo formativo delle leggi e della comunità."
+  statuto ricostruzione
+  fonte "Aristotele, Etica Nicomachea, libri II e X"
+
+elemento premessa_attivita :: premessa
+  dice "Per valutare il bene umano non basta elencare capacità: occorre considerare l'attività caratteristica dell'essere umano e il modo in cui è esercitata."
+  natura normativa
+  statuto ricostruzione
+
+elemento premessa_ragione :: premessa
+  dice "La vita umana buona coinvolge attività dell'anima secondo ragione, articolate nell'arco di una vita e non riducibili a un singolo successo."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Aristotele"
+  fonte "Aristotele, Etica Nicomachea, libro I"
+
+elemento argomento_funzione :: argomento
+  dice "Se il bene di una cosa si comprende in rapporto alla sua funzione e la vita umana si caratterizza anche per attività razionali, una vita riuscita consiste nell'esercitarle bene secondo virtù."
+  statuto ricostruzione
+
+elemento tesi_eudaimonia_virtu :: tesi
+  dice "L'eudaimonia consiste in un'attività dell'anima secondo virtù, entro una vita compiuta; non è un premio separato dall'agire."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Aristotele"
+  fonte "Aristotele, Etica Nicomachea, libro I"
+
+elemento argomento_formazione :: argomento
+  dice "Se le virtù sono disposizioni formate dall'abitudine e la deliberazione pratica applica la ragione alle circostanze, educare il carattere è parte costitutiva dell'agire bene."
+  statuto ricostruzione
+
+elemento premessa_abitudine :: premessa
+  dice "Le disposizioni virtuose si formano attraverso la ripetizione di azioni appropriate, ma richiedono anche educazione e giudizio sulle circostanze."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "Aristotele, Etica Nicomachea, libri II e VI"
+
+elemento tesi_carattere_pratica :: tesi
+  dice "L'agire virtuoso dipende da disposizioni stabili e da una percezione pratica delle circostanze, non dalla sola applicazione meccanica di regole."
+  natura normativa
+  statuto ricostruzione
+  fonte "Aristotele, Etica Nicomachea, libri II, III e VI"
+
+elemento assunzione_beni_esterni :: assunzione
+  dice "Una vita buona può richiedere anche alcuni beni esterni e condizioni favorevoli; la virtù non rende irrilevanti ogni perdita, vulnerabilità o sventura."
+  natura normativa
+  statuto ricostruzione
+  fonte "Aristotele, Etica Nicomachea, libro I"
+
+elemento obiezione_elitarismo :: obiezione
+  dice "La concezione aristotelica può sembrare dipendere da un modello controverso di funzione umana e da condizioni sociali che escludono alcune persone dalla piena partecipazione."
+  natura normativa
+  statuto ricostruzione
+
+elemento risposta_pluralita :: risposta
+  dice "Una lettura contemporanea può separare l'attenzione aristotelica a pratiche, relazioni e capacità dalla gerarchia sociale del contesto antico; resta da giustificare quali beni siano davvero costitutivi."
+  statuto ricostruzione
+  fonte "Martha C. Nussbaum, The Fragility of Goodness (1986)"
+
+elemento obiezione_regole :: obiezione
+  dice "Fare appello al giudizio della persona virtuosa rischia di essere circolare: è virtuoso chi giudica bene, ma non è sempre chiaro come chi apprende possa riconoscere quel giudizio."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_educazione :: risposta
+  dice "L'apprendimento morale può iniziare da esempi, pratiche condivise e correzione, sviluppando gradualmente la capacità di deliberare; questo chiarisce un percorso formativo, non elimina il disaccordo sui criteri."
+  statuto ricostruzione
+
+elemento scenario_coraggio :: scenario
+  dice "Una persona valuta se intervenire davanti a un rischio per proteggere altri: il pericolo, le capacità disponibili e le alternative modificano ciò che sarebbe coraggioso o imprudente."
+  natura valutativa
+  statuto ricostruzione
+
+elemento caso_medicina :: caso
+  dice "Una medica deve scegliere come comunicare una prognosi incerta a un paziente che chiede informazioni per decidere. Onestà, compassione e prudenza pratica possono sembrare tirare in direzioni diverse."
+  forma_caso schematico
+  statuto ricostruzione
+
+elemento conseguenza_educazione_civica :: conseguenza
+  dice "L'etica delle virtù sposta l'attenzione anche sulle istituzioni e sulle pratiche che rendono possibile apprendere capacità morali e partecipare a una vita condivisa."
+  statuto ricostruzione
+
+relazione collocata_in tesi_eudaimonia_virtu -> contesto_etica_antica
+relazione definisce concetto_eudaimonia -> tesi_eudaimonia_virtu
+relazione definisce concetto_virtu -> tesi_carattere_pratica
+relazione definisce concetto_giusto_mezzo -> concetto_virtu
+relazione presuppone tesi_carattere_pratica -> concetto_phronesis
+relazione presuppone tesi_carattere_pratica -> metodo_abitudine
+relazione premessa_di premessa_attivita -> argomento_funzione
+relazione premessa_di premessa_ragione -> argomento_funzione
+relazione premessa_di assunzione_beni_esterni -> argomento_funzione
+relazione sostiene argomento_funzione -> tesi_eudaimonia_virtu
+relazione premessa_di premessa_abitudine -> argomento_formazione
+relazione presuppone argomento_formazione -> concetto_virtu
+relazione presuppone argomento_formazione -> concetto_phronesis
+relazione sostiene argomento_formazione -> tesi_carattere_pratica
+relazione presuppone tesi_eudaimonia_virtu -> assunzione_beni_esterni
+relazione contesta obiezione_elitarismo -> tesi_eudaimonia_virtu
+relazione risponde_a risposta_pluralita -> obiezione_elitarismo
+relazione contesta obiezione_regole -> argomento_formazione
+relazione risponde_a risposta_educazione -> obiezione_regole
+relazione affronta risposta_educazione -> caso_medicina
+relazione mette_alla_prova scenario_coraggio -> tesi_carattere_pratica
+relazione mette_alla_prova caso_medicina -> tesi_carattere_pratica
+relazione illustra scenario_coraggio -> obiezione_regole
+relazione produce tesi_carattere_pratica -> conseguenza_educazione_civica

@@ -1,0 +1,186 @@
+# Ricostruzione introduttiva della giustizia come equità di John Rawls.
+# La posizione è presentata come teoria politica della giustizia, non come
+# descrizione completa del liberalismo rawlsiano o delle sue revisioni.
+
+filosofia "Rawls: giustizia come equità e struttura di base"
+ambito "Filosofia politica: principi per valutare le istituzioni fondamentali di una società democratica."
+
+elemento contesto_giustizia_politica :: contesto
+  dice "Rawls formula una teoria della giustizia per le istituzioni fondamentali di una società democratica e pluralista, in dialogo critico con l'utilitarismo."
+  fonte "John Rawls, A Theory of Justice (1971; edizione riveduta 1999)"
+
+elemento concetto_struttura_base :: concetto
+  dice "La struttura di base comprende le principali istituzioni politiche, giuridiche ed economiche che distribuiscono diritti, opportunità e vantaggi sociali."
+  natura definitoria
+  statuto ricostruzione
+  fonte "John Rawls, A Theory of Justice (1971)"
+
+elemento concetto_posizione_originaria :: concetto
+  dice "La posizione originaria è una situazione ipotetica di scelta usata per rappresentare condizioni eque di accordo sui principi di giustizia; non è un evento storico."
+  natura definitoria
+  statuto ricostruzione
+  fonte "John Rawls, A Theory of Justice (1971)"
+
+elemento concetto_velo_ignoranza :: concetto
+  dice "Il velo d'ignoranza impedisce alle parti della posizione originaria di conoscere la propria classe, concezione del bene e collocazione sociale, pur lasciando loro conoscenze generali sulla società."
+  natura definitoria
+  statuto attribuita
+  attribuita_a "John Rawls"
+  fonte rawls_justice "John Rawls, A Theory of Justice (1971; edizione riveduta 1999)"
+  ancora rawls_justice localizzatore "sezione sulla posizione originaria e il velo d'ignoranza"
+
+elemento concetto_beni_primari :: concetto
+  dice "I beni primari sono mezzi e condizioni che cittadini con diversi fini possono generalmente avere ragione di volere, come libertà, opportunità, reddito e basi sociali del rispetto di sé."
+  natura definitoria
+  statuto ricostruzione
+  fonte "John Rawls, A Theory of Justice (1971)"
+
+elemento tesi_primo_principio :: tesi
+  dice "Ogni persona ha eguale diritto a un sistema pienamente adeguato di libertà fondamentali eguali, compatibile con lo stesso sistema per tutti."
+  natura normativa
+  statuto attribuita
+  attribuita_a "John Rawls"
+  fonte "John Rawls, A Theory of Justice (1971; edizione riveduta 1999)"
+
+elemento tesi_eguaglianza_opportunita :: tesi
+  dice "Le diseguaglianze sociali ed economiche devono essere collegate a posizioni aperte a tutti in condizioni di equa eguaglianza delle opportunità."
+  natura normativa
+  statuto attribuita
+  attribuita_a "John Rawls"
+  fonte "John Rawls, A Theory of Justice (1971)"
+
+elemento tesi_principio_differenza :: tesi
+  dice "Le diseguaglianze economiche e sociali devono andare a massimo beneficio dei membri meno avvantaggiati, entro istituzioni che rispettano le libertà eguali e l'equa opportunità."
+  natura normativa
+  statuto attribuita
+  attribuita_a "John Rawls"
+  fonte "John Rawls, A Theory of Justice (1971; edizione riveduta 1999)"
+
+elemento argomento_equita :: argomento
+  dice "Se i principi sono scelti senza conoscere la propria posizione sociale, le parti non possono calibrarli per proteggere un vantaggio particolare; la procedura mira a rappresentare condizioni eque di scelta."
+  statuto ricostruzione
+
+elemento tesi_giustizia_equita :: tesi
+  dice "La giustizia come equità valuta la struttura di base mediante principi che cittadini liberi ed eguali accetterebbero in una procedura equa di rappresentazione."
+  natura normativa
+  statuto ricostruzione
+
+elemento assunzione_pluralismo :: assunzione
+  dice "In una società libera persiste un pluralismo ragionevole di concezioni religiose, morali e filosofiche; i principi politici non possono presupporre che tutti condividano una dottrina comprensiva."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "John Rawls, Political Liberalism (1993)"
+
+elemento premessa_rischio_posizionale :: premessa
+  dice "Quando le regole sociali vengono scelte conoscendo il proprio status, è possibile favorire interessi contingenti a scapito di chi occupa posizioni più vulnerabili."
+  natura normativa
+  statuto ricostruzione
+
+elemento premessa_liberta_eguali :: premessa
+  dice "La tutela delle libertà fondamentali eguali è un vincolo prioritario nella valutazione delle istituzioni."
+  natura normativa
+  statuto ricostruzione
+
+elemento premessa_opportunita_equa :: premessa
+  dice "L'accesso alle posizioni sociali deve essere equo, non soltanto formalmente aperto."
+  natura normativa
+  statuto ricostruzione
+
+elemento premessa_vantaggio_meno_avvantaggiati :: premessa
+  dice "Le diseguaglianze economiche richiedono una giustificazione che consideri le prospettive dei meno avvantaggiati."
+  natura normativa
+  statuto ricostruzione
+
+elemento argomento_principi :: argomento
+  dice "I principi di libertà eguale, equa opportunità e vantaggio dei meno avvantaggiati definiscono insieme criteri ordinati per valutare la struttura di base."
+  statuto ricostruzione
+
+elemento argomento_liberta_eguale :: argomento
+  dice "Proteggere un sistema di libertà fondamentali eguali impedisce che i diritti di alcuni siano sacrificati per massimizzare i vantaggi complessivi di altri."
+  statuto ricostruzione
+
+elemento argomento_opportunita_equa :: argomento
+  dice "La sola apertura formale delle posizioni non neutralizza l'effetto delle condizioni sociali di partenza; l'equa opportunità richiede di valutarne l'accessibilità effettiva."
+  statuto ricostruzione
+
+elemento argomento_principio_differenza :: argomento
+  dice "Consentire diseguaglianze solo quando migliorano le prospettive dei meno avvantaggiati subordina la distribuzione dei vantaggi a un criterio di reciprocità."
+  statuto ricostruzione
+
+elemento obiezione_criterio_beni :: obiezione
+  dice "Una premessa distributiva basata su un indice comune di beni primari può non rappresentare adeguatamente differenze nelle capacità individuali di convertire risorse in libertà effettive."
+  natura valutativa
+  statuto ricostruzione
+  fonte "Amartya Sen, The Idea of Justice (2009)"
+
+elemento risposta_istituzioni :: risposta
+  dice "Una risposta rawlsiana è che la teoria regoli diritti, opportunità e distribuzioni istituzionali, senza pretendere di misurare ogni funzionamento individuale; resta aperto se ciò basti a trattare disabilità e bisogni diversi."
+  statuto ricostruzione
+  fonte "John Rawls, A Theory of Justice (1971)"
+
+elemento obiezione_merito :: obiezione
+  dice "Il principio di differenza può sembrare trattare in modo insufficiente le pretese di chi contribuisce maggiormente o quelle legate a responsabilità individuali."
+  natura normativa
+  statuto ricostruzione
+
+elemento risposta_incentivi :: risposta
+  dice "Le diseguaglianze possono essere ammesse quando migliorano le prospettive dei meno avvantaggiati, per esempio sostenendo incentivi necessari; non basta però invocare un incentivo senza valutarne effetti e alternative."
+  statuto ricostruzione
+
+elemento obiezione_individualismo :: obiezione
+  dice "La scelta nella posizione originaria potrebbe essere contestata come troppo astratta rispetto a storia, potere e conflitti reali che formano le istituzioni."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_rappresentazione :: risposta
+  dice "La posizione originaria può essere letta come dispositivo di rappresentazione per rendere esplicita l'equità, non come descrizione di una contrattazione realmente avvenuta; resta da discutere quali vincoli siano giustificati."
+  statuto ricostruzione
+
+elemento scenario_riforma_istruzione :: scenario
+  dice "Una riforma assegna più risorse alle scuole di aree svantaggiate e finanzia programmi selettivi che aumentano il gettito e alcune opportunità. Bisogna confrontare effetti sui meno avvantaggiati e accesso equo."
+  natura valutativa
+  statuto ricostruzione
+
+elemento caso_eredita :: caso
+  dice "Si confrontino due cittadini con talento e impegno simili ma nati in famiglie con risorse molto diverse. Il caso chiede se opportunità formalmente aperte bastino a rendere equa la competizione."
+  forma_caso schematico
+  statuto ricostruzione
+
+elemento conseguenza_istituzioni :: conseguenza
+  dice "L'analisi rawlsiana dirige l'attenzione dalle sole intenzioni individuali alle regole di fondo che distribuiscono libertà, opportunità e prospettive."
+  statuto ricostruzione
+
+relazione collocata_in tesi_giustizia_equita -> contesto_giustizia_politica
+relazione definisce concetto_posizione_originaria -> tesi_giustizia_equita
+relazione definisce concetto_velo_ignoranza -> concetto_posizione_originaria
+relazione presuppone tesi_giustizia_equita -> concetto_struttura_base
+relazione presuppone tesi_giustizia_equita -> concetto_posizione_originaria
+relazione presuppone tesi_giustizia_equita -> assunzione_pluralismo
+relazione premessa_di assunzione_pluralismo -> argomento_equita
+relazione presuppone tesi_principio_differenza -> concetto_beni_primari
+relazione premessa_di premessa_rischio_posizionale -> argomento_equita
+relazione presuppone argomento_equita -> concetto_velo_ignoranza
+relazione sostiene argomento_equita -> tesi_giustizia_equita
+relazione premessa_di assunzione_pluralismo -> argomento_principi
+relazione premessa_di premessa_liberta_eguali -> argomento_principi
+relazione premessa_di premessa_opportunita_equa -> argomento_principi
+relazione premessa_di premessa_vantaggio_meno_avvantaggiati -> argomento_principi
+relazione sostiene argomento_principi -> tesi_giustizia_equita
+relazione premessa_di premessa_liberta_eguali -> argomento_liberta_eguale
+relazione sostiene argomento_liberta_eguale -> tesi_primo_principio
+relazione premessa_di premessa_opportunita_equa -> argomento_opportunita_equa
+relazione sostiene argomento_opportunita_equa -> tesi_eguaglianza_opportunita
+relazione premessa_di premessa_vantaggio_meno_avvantaggiati -> argomento_principio_differenza
+relazione sostiene argomento_principio_differenza -> tesi_principio_differenza
+relazione contesta obiezione_criterio_beni -> premessa_vantaggio_meno_avvantaggiati
+relazione risponde_a risposta_istituzioni -> obiezione_criterio_beni
+relazione contesta obiezione_merito -> tesi_principio_differenza
+relazione risponde_a risposta_incentivi -> obiezione_merito
+relazione affronta risposta_incentivi -> scenario_riforma_istruzione
+relazione contesta obiezione_individualismo -> argomento_equita
+relazione risponde_a risposta_rappresentazione -> obiezione_individualismo
+relazione affronta risposta_rappresentazione -> caso_eredita
+relazione mette_alla_prova caso_eredita -> tesi_eguaglianza_opportunita
+relazione mette_alla_prova scenario_riforma_istruzione -> tesi_principio_differenza
+relazione illustra scenario_riforma_istruzione -> obiezione_merito
+relazione produce tesi_giustizia_equita -> conseguenza_istituzioni

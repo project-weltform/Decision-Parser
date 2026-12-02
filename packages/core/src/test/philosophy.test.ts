@@ -7,13 +7,17 @@ import { print } from "../print.js";
 import { validate } from "../validator.js";
 import { analyzePhilosophy } from "../analyze-philosophy.js";
 
-const SAMPLE = new URL("../../../../cases/filosofia/utilitarismo-classico.ragio", import.meta.url);
-const GNWT = new URL("../../../../cases/spazio-lavoro-neuronale-globale.ragio", import.meta.url);
-const IIT = new URL("../../../../cases/informazione-integrata-iit.ragio", import.meta.url);
-const CRITICAL_THEORY = new URL("../../../../cases/teoria-critica-contemporanea.ragio", import.meta.url);
-const TRANSHUMANISM = new URL("../../../../cases/transumanesimo.ragio", import.meta.url);
-const STRUCTURAL_REALISM = new URL("../../../../cases/realismo-strutturale.ragio", import.meta.url);
-const PHENOMENOLOGY = new URL("../../../../cases/filosofia/fenomenologia.ragio", import.meta.url);
+const SAMPLE = new URL("../../../../cases/filosofia/etica/utilitarismo-classico.ragio", import.meta.url);
+const GNWT = new URL("../../../../cases/filosofia/mente/spazio-lavoro-neuronale-globale.ragio", import.meta.url);
+const IIT = new URL("../../../../cases/filosofia/mente/informazione-integrata-iit.ragio", import.meta.url);
+const CRITICAL_THEORY = new URL("../../../../cases/filosofia/politica/teoria-critica-contemporanea.ragio", import.meta.url);
+const TRANSHUMANISM = new URL("../../../../cases/filosofia/tecnologia/transumanesimo.ragio", import.meta.url);
+const STRUCTURAL_REALISM = new URL("../../../../cases/filosofia/metafisica/realismo-strutturale.ragio", import.meta.url);
+const PHENOMENOLOGY = new URL("../../../../cases/filosofia/esperienza/fenomenologia.ragio", import.meta.url);
+const STOICISM = new URL("../../../../cases/filosofia/etica/stoicismo.ragio", import.meta.url);
+const CARE_ETHICS = new URL("../../../../cases/filosofia/etica/etica-della-cura.ragio", import.meta.url);
+const HOBBES = new URL("../../../../cases/filosofia/politica/contrattualismo-hobbesiano.ragio", import.meta.url);
+const KUHN = new URL("../../../../cases/filosofia/scienza/paradigmi-kuhn.ragio", import.meta.url);
 
 const MINIMO = `filosofia "Prova"
 ambito "Etica normativa"
@@ -337,6 +341,25 @@ test("il prototipo dell'utilitarismo copre contesto, realtà, scenari e argoment
   assert.ok(parsed.filosofia.elements.some((e) => e.kind === "obiezione"));
   assert.ok(parsed.filosofia.relations.some((r) => r.kind === "mette_alla_prova"));
   assert.deepEqual(parsed.avvisi, []);
+});
+
+test("le nuove ricostruzioni etiche e politiche parsa e non hanno lacune strutturali", () => {
+  for (const file of [STOICISM, CARE_ETHICS, HOBBES]) {
+    const parsed = parse(readFileSync(file, "utf8"));
+    assert.ok(parsed.ok, `il caso ${file.pathname} deve parsare`);
+    assert.deepEqual(parsed.avvisi, [], `il caso ${file.pathname} non deve avere avvisi`);
+    assert.deepEqual(analyzePhilosophy(parsed.ragionamento), [], `il caso ${file.pathname} non deve avere lacune`);
+  }
+});
+
+test("la ricostruzione di Kuhn distingue scienza normale, anomalie e cambi di paradigma", () => {
+  const parsed = parse(readFileSync(KUHN, "utf8"));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "concetto_scienza_normale"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "concetto_incommensurabilita"));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(analyzePhilosophy(parsed.ragionamento), []);
 });
 
 test("la ricostruzione GNWT parsa, conserva le relazioni e rende visibili i test contemporanei", () => {

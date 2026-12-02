@@ -561,7 +561,7 @@ test("i reperti si possono raggruppare per elemento", () => {
 // --- il caso storico ---
 
 test("il caso storico si analizza e produce reperti motivati", () => {
-  const src = readFileSync(new URL("../../../../cases/vajont-1963.ragio", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../../../cases/decisioni/infrastrutture/vajont-1963.ragio", import.meta.url), "utf8");
   const r = parse(src);
   assert.ok(r.ok);
   const rep = validate(r.ragionamento);
@@ -575,7 +575,7 @@ test("il caso storico si analizza e produce reperti motivati", () => {
 });
 
 test("il caso storico mostra la propagazione da una previsione smentita", () => {
-  const src = readFileSync(new URL("../../../../cases/vajont-1963.ragio", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../../../cases/decisioni/infrastrutture/vajont-1963.ragio", import.meta.url), "utf8");
   const r = parse(src);
   assert.ok(r.ok);
   const rep = validate(r.ragionamento);
@@ -585,7 +585,7 @@ test("il caso storico mostra la propagazione da una previsione smentita", () => 
 });
 
 test("il caso storico regge il round-trip dopo la stampa canonica", () => {
-  const src = readFileSync(new URL("../../../../cases/vajont-1963.ragio", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../../../../cases/decisioni/infrastrutture/vajont-1963.ragio", import.meta.url), "utf8");
   const r = parse(src);
   assert.ok(r.ok);
   const testo = print(r.ragionamento);
@@ -603,7 +603,7 @@ test("il caso storico regge il round-trip dopo la stampa canonica", () => {
 // caso a questa proprietà: se qualcuno lo riscrive in modo da fargli produrre
 // lacune o fallacie, il test cade, e cade dalla parte giusta.
 
-const SUINA = new URL("../../../../cases/influenza-suina-1976.ragio", import.meta.url);
+const SUINA = new URL("../../../../cases/decisioni/salute/influenza-suina-1976.ragio", import.meta.url);
 
 /** Il profilo di un caso storico: elementi, reperti per famiglia, stantii. */
 function profilo(file: URL) {
@@ -656,7 +656,7 @@ test("il caso dell'influenza suina regge il round-trip dopo la stampa canonica",
 });
 
 test("i due casi storici hanno profili diversi: il Vajont porta una lacuna, la suina nessuna", () => {
-  const vajont = profilo(new URL("../../../../cases/vajont-1963.ragio", import.meta.url));
+  const vajont = profilo(new URL("../../../../cases/decisioni/infrastrutture/vajont-1963.ragio", import.meta.url));
   const suina = profilo(SUINA);
   // il caso costruito per mostrare una previsione usata come certezza ha una lacuna
   assert.ok(vajont.rep.lacune.length > 0);

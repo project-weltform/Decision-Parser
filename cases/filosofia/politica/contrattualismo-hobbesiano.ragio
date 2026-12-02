@@ -1,0 +1,126 @@
+# Ricostruzione introduttiva dell'argomento hobbesiano per l'autorità politica.
+# Non assimila il contrattualismo successivo a Hobbes né presenta il patto come
+# un evento storico realmente avvenuto.
+
+filosofia "Hobbes: sicurezza, patto e autorità sovrana"
+ambito "Filosofia politica: giustificazione dell'autorità civile a partire da insicurezza e accordo."
+
+elemento contesto_guerre :: contesto
+  dice "Il Leviatano viene pubblicato nel 1651, in un periodo di conflitto politico e religioso in Inghilterra. Il contesto aiuta a situare l'opera, ma non dimostra l'argomento."
+  fonte "Thomas Hobbes, Leviathan (1651)"
+
+elemento concetto_stato_natura :: concetto
+  dice "Lo stato di natura è un modello di condizione senza un potere comune capace di garantire stabilmente le regole; non va letto necessariamente come cronaca di una società storica universale."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas Hobbes, Leviathan, capitoli XIII–XV"
+
+elemento concetto_patto :: concetto
+  dice "Il patto è un atto di autorizzazione reciproca con cui ciascuno riconosce le azioni del sovrano comune, secondo la ricostruzione hobbesiana."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas Hobbes, Leviathan, capitoli XVII–XVIII"
+
+elemento concetto_sovranita :: concetto
+  dice "La sovranità designa il potere comune incaricato di rendere efficaci le leggi e di proteggere la pace civile."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Thomas Hobbes, Leviathan, capitoli XVII–XVIII"
+
+elemento premessa_insicurezza :: premessa
+  dice "In assenza di garanzie comuni, vulnerabilità reciproca e incertezza sulle intenzioni altrui rendono precaria la sicurezza."
+  natura descrittiva
+  statuto ricostruzione
+  fonte "Thomas Hobbes, Leviathan, capitolo XIII"
+
+elemento premessa_conservazione :: premessa
+  dice "La conservazione della vita è un fine fondamentale e la ragione individua condizioni che possono favorire la pace."
+  natura normativa
+  statuto ricostruzione
+  fonte "Thomas Hobbes, Leviathan, capitoli XIV–XV"
+
+elemento premessa_garanzia_comune :: premessa
+  dice "Un accordo privo di un potere capace di farlo rispettare può non offrire sicurezza sufficiente contro la violazione opportunistica."
+  natura normativa
+  statuto ricostruzione
+
+elemento argomento_autorita :: argomento
+  dice "Se l'insicurezza senza potere comune minaccia la conservazione e i patti non sono affidabili senza garanzie, gli individui hanno ragione di autorizzare un'autorità comune che renda possibile la pace."
+  statuto ricostruzione
+
+elemento tesi_autorita :: tesi
+  dice "Per Hobbes, l'istituzione di un potere sovrano comune è giustificata come condizione di pace e sicurezza rispetto alla condizione di conflitto senza garanzie."
+  natura normativa
+  statuto ricostruzione
+  fonte "Thomas Hobbes, Leviathan, capitoli XVII–XVIII"
+
+elemento premessa_limite_obbedienza :: premessa
+  dice "L'obbligo politico è legato alla capacità del sovrano di proteggere; il diritto di resistere alla minaccia diretta alla propria vita non viene semplicemente ceduto."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Thomas Hobbes"
+  fonte "Thomas Hobbes, Leviathan, capitolo XXI"
+
+elemento argomento_obbligo :: argomento
+  dice "Se l'autorità è istituita per proteggere e la protezione viene meno in modo radicale, la giustificazione dell'obbedienza non può essere separata interamente dalla possibilità di conservarsi."
+  statuto ricostruzione
+
+elemento tesi_obbligo_condizionato :: tesi
+  dice "L'obbligo di obbedienza non elimina ogni diritto individuale di resistere a una minaccia immediata alla propria vita."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Thomas Hobbes"
+  fonte "Thomas Hobbes, Leviathan, capitolo XXI"
+
+elemento obiezione_assolutismo :: obiezione
+  dice "Concentrare un potere molto ampio nel sovrano può esporre i sudditi ad abusi senza offrire strumenti istituzionali adeguati di contestazione."
+  natura normativa
+  statuto ricostruzione
+
+elemento risposta_protezione :: risposta
+  dice "La difesa hobbesiana richiama il rischio di tornare all'insicurezza del conflitto; questa risposta non risolve da sola come limitare l'abuso del potere senza indebolire la protezione."
+  statuto ricostruzione
+
+elemento obiezione_esclusione :: obiezione
+  dice "Il modello può sottovalutare dipendenze e diseguaglianze preesistenti, e non chiarisce pienamente chi sia incluso come parte autorizzante o protetta."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_modello :: risposta
+  dice "Leggere lo stato di natura come dispositivo teorico chiarisce la funzione dell'argomento, ma non basta a rispondere alle critiche su esclusione, genere e distribuzione del potere."
+  statuto ricostruzione
+
+elemento scenario_pandemia :: scenario
+  dice "Durante un'epidemia un governo impone restrizioni per contenere il contagio. Si discutono efficacia, durata, controllo pubblico e condizioni per sospendere le misure."
+  natura valutativa
+  statuto ricostruzione
+
+elemento caso_rifiuto_ordine :: caso
+  dice "Una persona rifiuta un ordine statale che la espone a un pericolo immediato. Il caso mette alla prova il rapporto tra obbedienza, protezione e diritto di conservarsi."
+  forma_caso schematico
+  statuto ricostruzione
+
+elemento conseguenza_ordine :: conseguenza
+  dice "L'argomento hobbesiano porta a valutare l'autorità anche in base alla sicurezza che rende possibile, senza stabilire da solo quali controlli costituzionali siano sufficienti."
+  statuto ricostruzione
+
+relazione collocata_in tesi_autorita -> contesto_guerre
+relazione definisce concetto_stato_natura -> tesi_autorita
+relazione definisce concetto_patto -> concetto_sovranita
+relazione presuppone tesi_autorita -> concetto_stato_natura
+relazione presuppone tesi_autorita -> concetto_sovranita
+relazione premessa_di premessa_insicurezza -> argomento_autorita
+relazione premessa_di premessa_conservazione -> argomento_autorita
+relazione premessa_di premessa_garanzia_comune -> argomento_autorita
+relazione sostiene argomento_autorita -> tesi_autorita
+relazione premessa_di premessa_limite_obbedienza -> argomento_obbligo
+relazione presuppone argomento_obbligo -> concetto_sovranita
+relazione sostiene argomento_obbligo -> tesi_obbligo_condizionato
+relazione contesta obiezione_assolutismo -> tesi_autorita
+relazione risponde_a risposta_protezione -> obiezione_assolutismo
+relazione contesta obiezione_esclusione -> argomento_autorita
+relazione risponde_a risposta_modello -> obiezione_esclusione
+relazione affronta risposta_protezione -> scenario_pandemia
+relazione mette_alla_prova scenario_pandemia -> tesi_autorita
+relazione mette_alla_prova caso_rifiuto_ordine -> tesi_obbligo_condizionato
+relazione produce tesi_autorita -> conseguenza_ordine

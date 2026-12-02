@@ -15,8 +15,8 @@
 // Lo storico vive in `.data/storico/<caso>/`, una cartella per caso, un file per
 // revisione: `r0001-2026-11-30T17-20-00-000Z.ragio`. `<caso>` è l'id del caso:
 // il suo percorso relativo alla cartella dei casi, senza estensione, quindi un
-// caso in `cases/storici/vajont.ragio` ha lo storico in
-// `.data/storico/storici/vajont/`. Un caso che si sposta porta con sé questa
+// caso in `cases/decisioni/infrastrutture/vajont.ragio` ha lo storico in
+// `.data/storico/decisioni/infrastrutture/vajont/`. Un caso che si sposta porta con sé questa
 // cartella (vedi `lib/casi.ts`), e due casi con lo stesso nome in cartelle
 // diverse non si contendono lo storico. Il nome porta la sequenza
 // e il momento UTC del salvataggio; il contenuto del file è la versione

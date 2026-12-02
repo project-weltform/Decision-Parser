@@ -7,7 +7,7 @@ import { parse, stripComments } from "../parse.js";
 import { print } from "../print.js";
 import { NATURA_DIMENSIONE, type Natura, type Ragionamento } from "../model.js";
 
-const CASO = new URL("../../../../cases/vajont-1963.ragio", import.meta.url);
+const CASO = new URL("../../../../cases/decisioni/infrastrutture/vajont-1963.ragio", import.meta.url);
 
 const MINIMO = `ragionamento "prova"
 caso "un caso"

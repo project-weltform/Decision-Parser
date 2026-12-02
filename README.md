@@ -52,7 +52,7 @@ npm start
 
 ## Working with cases
 
-Cases are `.ragio` files under `cases/`. They are read from disk at runtime; add a file there or in a subfolder and it will appear in the catalog without rebuilding. A case ID is its path relative to `cases/`, without the extension. For example, `cases/historical/vajont-1963.ragio` has the ID `historical/vajont-1963`.
+Cases are `.ragio` files under `cases/`. They are read from disk at runtime; add a file there or in a subfolder and it will appear in the catalog without rebuilding. A case ID is its path relative to `cases/`, without the extension. The catalog groups philosophical reconstructions by area under `cases/filosofia/` and decision examples under `cases/decisioni/`; for example, `cases/decisioni/infrastrutture/vajont-1963.ragio` has the ID `decisioni/infrastrutture/vajont-1963`.
 
 The interface includes:
 
@@ -84,9 +84,9 @@ Case files in `cases/` are ordinary files and may be included in commits. Runtim
 
 ## Examples and scope
 
-- [`cases/vajont-1963.ragio`](cases/vajont-1963.ragio) is an interpretive reconstruction of the Vajont dam decision. It explicitly marks assumptions where the sources do not establish a fact.
-- [`cases/influenza-suina-1976.ragio`](cases/influenza-suina-1976.ragio) models the 1976 US swine-flu vaccination campaign, a case where the decision and its outcome remain contested.
-- [`cases/esempio-carenze.ragio`](cases/esempio-carenze.ragio) is a fictional, intentionally incomplete example for exercising validator findings.
+- [`cases/decisioni/infrastrutture/vajont-1963.ragio`](cases/decisioni/infrastrutture/vajont-1963.ragio) is an interpretive reconstruction of the Vajont dam decision. It explicitly marks assumptions where the sources do not establish a fact.
+- [`cases/decisioni/salute/influenza-suina-1976.ragio`](cases/decisioni/salute/influenza-suina-1976.ragio) models the 1976 US swine-flu vaccination campaign, a case where the decision and its outcome remain contested.
+- [`cases/esempi/decisioni/esempio-carenze.ragio`](cases/esempi/decisioni/esempio-carenze.ragio) is a fictional, intentionally incomplete example for exercising validator findings.
 
 These are research examples, not authoritative historical records. The validator checks declared structure; it does not fact-check the examples or adjudicate their conclusions. See [the technical reference](docs/language.md) for the model, syntax, findings, and known limitations.
 
@@ -96,4 +96,4 @@ Philosophical documents use the same `.ragio` files, catalog, and three-panel ID
 
 The profile can record whether a statement is a reconstruction or attributed to an author, distinguish case forms, attach sources and text anchors, and declare outcomes (`aperta`, `attenuata`, `superata`, `non_valutata`) or relation strength (`forte`, `debole`, `contestata`). These are author-declared metadata: the analyzer can flag missing graph links and reminders, but it does not determine whether an argument is valid or an objection has truly been answered. Philosophical counts appear in their own section of `/corpus` and under the `filosofia` key in `/api/corpus`; they are not added to decision findings.
 
-Start with the commented [classical utilitarianism example](cases/filosofia/utilitarismo-classico.ragio), or explore [phenomenology](cases/filosofia/fenomenologia.ragio), [structural realism](cases/realismo-strutturale.ragio), and [contemporary critical theory](cases/teoria-critica-contemporanea.ragio). The [philosophical format reference](docs/philosophy-language.md) documents the grammar, metadata, analysis, and limitations.
+Start with the commented [classical utilitarianism example](cases/filosofia/etica/utilitarismo-classico.ragio), or compare [Kantian ethics](cases/filosofia/etica/etica-kantiana.ragio), [virtue ethics](cases/filosofia/etica/etica-delle-virtu.ragio), [Stoic ethics](cases/filosofia/etica/stoicismo.ragio), and [care ethics](cases/filosofia/etica/etica-della-cura.ragio). Political philosophy includes [Rawls](cases/filosofia/politica/giustizia-rawls.ragio), [Hobbes](cases/filosofia/politica/contrattualismo-hobbesiano.ragio), and [contemporary critical theory](cases/filosofia/politica/teoria-critica-contemporanea.ragio). Other areas include [Kuhn's philosophy of science](cases/filosofia/scienza/paradigmi-kuhn.ragio), [philosophy of mind](cases/filosofia/mente/spazio-lavoro-neuronale-globale.ragio), [structural realism](cases/filosofia/metafisica/realismo-strutturale.ragio), and [phenomenology](cases/filosofia/esperienza/fenomenologia.ragio). The [philosophical format reference](docs/philosophy-language.md) documents the grammar, metadata, analysis, and limitations.

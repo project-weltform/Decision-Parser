@@ -1,0 +1,103 @@
+# Ricostruzione introduttiva di temi dell'etica stoica, non una dottrina
+# uniforme tra Zenone, Epitteto, Seneca e Marco Aurelio.
+
+filosofia "Etica stoica: virtù, giudizio e ciò che dipende da noi"
+ambito "Etica antica: carattere, giudizio e condotta entro condizioni non interamente controllabili."
+
+elemento contesto_stoico :: contesto
+  dice "La tradizione stoica attraversa periodi e autori diversi. Questo caso mette a fuoco temi attestati soprattutto nelle testimonianze di Epitteto, senza attribuire loro una formulazione identica."
+  fonte "Epitteto, Manuale"
+  fonte "Seneca, Lettere a Lucilio"
+
+elemento concetto_proairesi :: concetto
+  dice "La prohairesis è la facoltà di giudicare, assentire e orientare la propria condotta; non coincide con il controllo di tutti gli eventi esterni."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Epitteto, Manuale"
+
+elemento concetto_indifferenti :: concetto
+  dice "Salute, ricchezza e reputazione non sono beni morali in sé: nella tassonomia stoica sono indifferenti rispetto alla virtù, pur potendo essere preferibili o da evitare nella scelta pratica."
+  natura definitoria
+  statuto ricostruzione
+  fonte "Epitteto, Manuale"
+
+elemento concetto_virtu :: concetto
+  dice "La virtù è l'unico bene in senso morale; vivere virtuosamente richiede un uso razionale dei giudizi e delle scelte."
+  natura normativa
+  statuto ricostruzione
+  fonte "Diogene Laerzio, Vite dei filosofi, libro VII"
+
+elemento premessa_giudizio :: premessa
+  dice "Una rappresentazione di ciò che accade non obbliga da sola ad assentire al giudizio valutativo che vi aggiungiamo."
+  natura epistemica
+  statuto ricostruzione
+  fonte "Epitteto, Manuale"
+
+elemento premessa_bene_morale :: premessa
+  dice "Il successo esterno non è sufficiente per rendere buona un'azione, e la perdita di un bene esterno non rende da sola viziosa la condotta."
+  natura normativa
+  statuto ricostruzione
+
+elemento premessa_ragione :: premessa
+  dice "La risposta appropriata a una situazione dipende dal giudizio e dal ruolo pratico, non dalla pretesa che ogni evento sia sotto il controllo individuale."
+  natura normativa
+  statuto ricostruzione
+
+elemento argomento_controllo :: argomento
+  dice "Se gli eventi esterni non dipendono interamente da noi, ma giudizi e assensi sono ambiti della nostra attività razionale, la formazione del carattere deve concentrarsi soprattutto sul modo in cui rispondiamo agli eventi."
+  statuto ricostruzione
+
+elemento tesi_bene_virtu :: tesi
+  dice "La qualità morale della vita dipende principalmente dall'esercizio della virtù e dal governo razionale dei giudizi, non dal possesso di condizioni esterne favorevoli."
+  natura normativa
+  statuto ricostruzione
+
+elemento obiezione_potere :: obiezione
+  dice "Insistere su ciò che dipende dall'agente può oscurare quanto coercizione, povertà o violenza restringano le possibilità reali e producano danni non riducibili a un giudizio."
+  natura normativa
+  statuto ricostruzione
+
+elemento risposta_condizioni :: risposta
+  dice "Una lettura non fatalista distingue il giudizio morale dalle condizioni materiali senza negare che queste ultime contino per la vita e per i doveri verso gli altri; resta aperto quanto la distinzione basti a guidare l'azione politica."
+  statuto ricostruzione
+
+elemento obiezione_emozioni :: obiezione
+  dice "La critica stoica delle passioni può sembrare svalutare emozioni che segnalano un torto, un legame o una perdita e che motivano risposte appropriate."
+  natura valutativa
+  statuto ricostruzione
+
+elemento risposta_passioni :: risposta
+  dice "Alcune letture distinguono le passioni irrazionali da reazioni e affetti compatibili con il giudizio; la ricostruzione e l'estensione di questa distinzione variano tra gli stoici."
+  statuto ricostruzione
+
+elemento scenario_perdita :: scenario
+  dice "Una persona perde un impiego per una decisione ingiusta e deve scegliere come reagire, mentre dipendono da lei solo in parte reddito, reputazione e possibilità di ricorso."
+  natura valutativa
+  statuto ricostruzione
+
+elemento caso_testimonianza :: caso
+  dice "Una testimone può denunciare un abuso rischiando conseguenze personali. Il caso domanda se la disciplina del giudizio favorisca il coraggio pratico o possa essere interpretata come accettazione passiva del danno."
+  forma_caso schematico
+  statuto ricostruzione
+
+elemento conseguenza_esercizio :: conseguenza
+  dice "La prospettiva stoica valorizza pratiche di esame dei giudizi e di preparazione alle difficoltà, senza trasformarle automaticamente in una teoria completa delle istituzioni."
+  statuto ricostruzione
+
+relazione collocata_in tesi_bene_virtu -> contesto_stoico
+relazione definisce concetto_virtu -> tesi_bene_virtu
+relazione presuppone tesi_bene_virtu -> concetto_proairesi
+relazione presuppone tesi_bene_virtu -> concetto_indifferenti
+relazione premessa_di premessa_giudizio -> argomento_controllo
+relazione premessa_di premessa_bene_morale -> argomento_controllo
+relazione premessa_di premessa_ragione -> argomento_controllo
+relazione sostiene argomento_controllo -> tesi_bene_virtu
+relazione contesta obiezione_potere -> tesi_bene_virtu
+relazione risponde_a risposta_condizioni -> obiezione_potere
+relazione contesta obiezione_emozioni -> argomento_controllo
+relazione risponde_a risposta_passioni -> obiezione_emozioni
+relazione affronta risposta_passioni -> caso_testimonianza
+relazione affronta risposta_condizioni -> scenario_perdita
+relazione mette_alla_prova scenario_perdita -> tesi_bene_virtu
+relazione mette_alla_prova caso_testimonianza -> argomento_controllo
+relazione produce tesi_bene_virtu -> conseguenza_esercizio

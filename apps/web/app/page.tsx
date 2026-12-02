@@ -16,7 +16,7 @@ export default async function Home({ searchParams }: Props) {
 
   const catalog = await readCatalog();
   // l'id di un caso è il suo percorso relativo dentro `cases/` (per esempio
-  // `storici/vajont-1963`), quindi arriva nell'indirizzo con una barra: si
+  // `decisioni/infrastrutture/vajont-1963`), quindi arriva nell'indirizzo con barre:
   // confronta con gli id del catalogo così com'è, senza decodifiche ulteriori
   const scelto = (caso && catalog.find((c) => c.id === caso)) || casoPredefinito(catalog);
   const caricato = scelto ? await loadCase(scelto.id) : null;

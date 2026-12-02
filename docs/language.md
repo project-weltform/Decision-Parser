@@ -171,9 +171,9 @@ These are structural signals, not judgments about whether the decision or its au
 
 The repository includes three active examples:
 
-- **Vajont, 1963** (`cases/vajont-1963.ragio`): an interpretive reconstruction of the decision to raise the reservoir beyond the level indicated by the hydraulic model. The file marks assumptions where sources do not establish a fact. Its findings include a missing estimated consequence for the rejected alternative and stale elements downstream of a changed prediction.
-- **US swine flu campaign, 1976** (`cases/influenza-suina-1976.ragio`): a reconstruction of the US mass-immunization decision. The case illustrates a defensible decision with a contested outcome; the validator reports stale elements downstream of an unrealized scenario, not a retrospective verdict.
-- **Intentionally incomplete example** (`cases/esempio-carenze.ragio`): a fictional case designed to demonstrate several findings.
+- **Vajont, 1963** (`cases/decisioni/infrastrutture/vajont-1963.ragio`): an interpretive reconstruction of the decision to raise the reservoir beyond the level indicated by the hydraulic model. The file marks assumptions where sources do not establish a fact. Its findings include a missing estimated consequence for the rejected alternative and stale elements downstream of a changed prediction.
+- **US swine flu campaign, 1976** (`cases/decisioni/salute/influenza-suina-1976.ragio`): a reconstruction of the US mass-immunization decision. The case illustrates a defensible decision with a contested outcome; the validator reports stale elements downstream of an unrealized scenario, not a retrospective verdict.
+- **Intentionally incomplete example** (`cases/esempi/decisioni/esempio-carenze.ragio`): a fictional case designed to demonstrate several findings.
 
 `cases/superati/` contains an older case written in a different, flat-chain model. It is retained for documentary purposes and excluded from the active catalog and tests.
 

@@ -5,7 +5,8 @@
 // caso significa aggiungere un file, senza ricompilare l'applicazione.
 //
 // Le sottocartelle di `cases/` sono organizzazione fisica: un caso in
-// `cases/storici/vajont-1963.ragio` ha l'identificatore `storici/vajont-1963`
+// `cases/decisioni/infrastrutture/vajont-1963.ragio` ha l'identificatore
+// `decisioni/infrastrutture/vajont-1963`
 // (percorso relativo, senza estensione). L'identità dei casi e le regole sui
 // nomi stanno in `lib/percorsi.ts`, che spiega perché il percorso e non il solo
 // nome del file.
@@ -33,9 +34,9 @@ export interface CatalogError {
 
 /** Voce del catalogo: quanto basta a mostrarla e sceglierla nell'albero. */
 export interface CatalogEntry {
-  /** identificatore stabile: percorso relativo senza estensione, es. `storici/vajont-1963` */
+  /** identificatore: percorso relativo senza estensione, es. `decisioni/infrastrutture/vajont-1963` */
   id: string;
-  /** percorso relativo con estensione, es. `storici/vajont-1963.ragio` */
+  /** percorso relativo con estensione, es. `decisioni/infrastrutture/vajont-1963.ragio` */
   file: string;
   /** la cartella che lo contiene: stringa vuota se sta nella radice del catalogo */
   cartella: string;
@@ -275,7 +276,7 @@ export async function loadCase(id: string): Promise<CasoCaricato | null> {
 /** Il caso predefinito: il Vajont se c'è, altrimenti il primo del catalogo. */
 export function casoPredefinito(catalog: CatalogEntry[]): CatalogEntry | null {
   return (
-    catalog.find((c) => c.id === "vajont-1963") ??
+    catalog.find((c) => c.id === "decisioni/infrastrutture/vajont-1963") ??
     catalog.find((c) => c.nome === "vajont-1963") ??
     catalog[0] ??
     null
