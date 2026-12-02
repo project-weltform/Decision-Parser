@@ -123,19 +123,6 @@ export default function CatalogModal({
     return () => window.removeEventListener("keydown", suTasto);
   }, [onChiudi, occupato]);
 
-  // l'albero parte aperto: chi apre il modale vuole vedere dove sono i casi.
-  // Le cartelle che compaiono dopo (create qui, o su disco mentre il modale è
-  // aperto) si aggiungono aperte: una cartella creata e poi nascosta sarebbe
-  // un caso spostato che sparisce dalla vista proprio quando lo si cerca.
-  useEffect(() => {
-    if (!catalogo) return;
-    setEspansi((prev) => {
-      const n = new Set(prev);
-      for (const c of catalogo.cartelle) n.add(c);
-      return n;
-    });
-  }, [catalogo]);
-
   const perCartella = useMemo(() => {
     const m = new Map<string, CatalogEntry[]>();
     for (const c of catalogo?.casi ?? []) {
@@ -144,6 +131,19 @@ export default function CatalogModal({
       m.set(c.cartella, lista);
     }
     return m;
+  }, [catalogo]);
+
+  const conteggiCartelle = useMemo(() => {
+    const conteggi = new Map<string, number>();
+    for (const cartella of catalogo?.cartelle ?? []) {
+      conteggi.set(
+        cartella,
+        (catalogo?.casi ?? []).filter(
+          (caso) => caso.cartella === cartella || caso.cartella.startsWith(`${cartella}/`)
+        ).length
+      );
+    }
+    return conteggi;
   }, [catalogo]);
 
   const sottoCartelle = useMemo(() => {
@@ -378,6 +378,9 @@ export default function CatalogModal({
                     {aperta ? "−" : "+"}
                   </span>
                   {nome}
+                  <span className="albero-cartella-conteggio" aria-label={`${conteggiCartelle.get(f) ?? 0} casi`}>
+                    {conteggiCartelle.get(f) ?? 0}
+                  </span>
                 </button>
                 <span className="meta">{f}</span>
               </div>
