@@ -8,23 +8,16 @@
 // il «perché» apribile, e un clic che porta all'elemento), e le obiezioni umane
 // su quel punto — che restano, così, locali a ciò che si sta leggendo.
 //
-// Una seconda scheda dello stesso pannello dà la vista d'insieme delle cinque
-// dimensioni: consultabile, ma non la vista principale.
-
-import { useMemo, useState } from "react";
-import type { Ragionamento, Report, Finding, Elemento, Dimensione, PhilosophyFinding } from "@ragio/core";
+import { useMemo } from "react";
+import type { Ragionamento, Report, Finding, Elemento, PhilosophyFinding } from "@ragio/core";
 import {
-  DIMENSIONI,
   DIMENSIONE_LABEL,
-  DIMENSIONE_CARATTERE,
-  DIMENSIONE_DESCRIZIONE,
   NATURA_LABEL,
   GRADO_LABEL,
 } from "@ragio/core";
 import type { Objection } from "../lib/store";
 import type { Icone } from "../lib/icone";
 import { iconePredefinite } from "../lib/icone";
-import { GRUPPI_FILOSOFICI, GRUPPO_FILOSOFICO_PER_NATURA } from "../lib/gruppi-filosofia";
 import type { Selezione } from "./IdeShell";
 import IconaDimensione from "./IconaDimensione";
 import ObjectionForm from "./ObjectionForm";
@@ -34,7 +27,6 @@ interface Props {
   report: Report | null;
   analisiFilosofica: PhilosophyFinding[];
   selezione: Selezione;
-  perDimensione: Record<Dimensione, Elemento[]>;
   objections: Objection[];
   storeError: string | null;
   titoli: Record<string, string>;
@@ -81,13 +73,6 @@ function AnalisiFilosofica({
   );
 }
 
-const CARATTERE_CLASSE: Record<string, string> = {
-  descrittiva: "descr",
-  modale: "modale",
-  normativa: "norma",
-  prescrittiva: "prescr",
-};
-
 function dataLeggibile(iso: string): string {
   const d = new Date(iso);
   const gg = String(d.getUTCDate()).padStart(2, "0");
@@ -102,7 +87,6 @@ export default function StructurePanel({
   report,
   analisiFilosofica,
   selezione,
-  perDimensione,
   objections,
   storeError,
   titoli,
@@ -112,7 +96,6 @@ export default function StructurePanel({
   icone,
 }: Props) {
   const iconeUsa = icone ?? iconePredefinite();
-  const [scheda, setScheda] = useState<"elemento" | "insieme">("elemento");
 
   const byId = useMemo(
     () => new Map((ragionamento?.elementi ?? []).map((e) => [e.id, e])),
@@ -191,28 +174,11 @@ export default function StructurePanel({
         <p className="occhiello">struttura</p>
         <div className="schede">
           <button
-            className={scheda === "elemento" && !selezione ? "primary" : ""}
-            aria-pressed={scheda === "elemento" && !selezione}
-            onClick={() => {
-              setScheda("elemento");
-              onSeleziona(null);
-            }}
+            className={!selezione ? "primary" : ""}
+            aria-pressed={!selezione}
+            onClick={() => onSeleziona(null)}
           >
             panoramica
-          </button>
-          <button
-            className={scheda === "elemento" && Boolean(selezione) ? "primary" : ""}
-            aria-pressed={scheda === "elemento" && Boolean(selezione)}
-            onClick={() => setScheda("elemento")}
-          >
-            contesto
-          </button>
-          <button
-            className={scheda === "insieme" ? "primary" : ""}
-            aria-pressed={scheda === "insieme"}
-            onClick={() => setScheda("insieme")}
-          >
-            insieme
           </button>
         </div>
       </div>
@@ -223,17 +189,7 @@ export default function StructurePanel({
         </p>
       )}
 
-      {scheda === "insieme" ? (
-        <VistaInsieme
-          perDimensione={perDimensione}
-          report={report}
-          profiloFilosofia={ragionamento.profilo === "filosofia"}
-          analisiFilosofica={analisiFilosofica}
-          onSeleziona={onSeleziona}
-          selezione={selezione}
-          icone={iconeUsa}
-        />
-      ) : elemento ? (
+      {elemento ? (
         <Contesto
           e={elemento}
           byId={byId}
@@ -292,18 +248,6 @@ function SintesiFilosofica({
       <p className="momento">
         L&apos;analisi rileva solo lacune nei collegamenti dichiarati: non valuta la verità delle premesse né la validità degli argomenti.
       </p>
-      <div className="blocco">
-        <h4>elementi della teoria</h4>
-        <ul className="rifi">
-          {ragionamento.elementi.map((element) => (
-            <li key={element.id}>
-              <button className="rif" onClick={() => onSeleziona({ tipo: "elemento", id: element.id })}>
-                {element.id}<span className="rif-natura">{NATURA_LABEL[element.natura]}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }
@@ -737,104 +681,6 @@ function SenzaSelezione({
           </ul>
         )}
       </div>
-    </div>
-  );
-}
-
-// ---------- vista d'insieme ----------
-
-function VistaInsieme({
-  perDimensione,
-  report,
-  profiloFilosofia,
-  analisiFilosofica,
-  onSeleziona,
-  selezione,
-  icone,
-}: {
-  perDimensione: Record<Dimensione, Elemento[]>;
-  report: Report;
-  profiloFilosofia: boolean;
-  analisiFilosofica: PhilosophyFinding[];
-  onSeleziona: (s: Selezione) => void;
-  selezione: Selezione;
-  icone: Icone;
-}) {
-  const stantii = new Set(report.stantii.map((f) => (f.dove.tipo === "elemento" ? f.dove.id : "")));
-  const conReperto = new Set<string>();
-  for (const f of [...report.lacune, ...report.fallacie, ...report.difetti, ...report.sospetti]) {
-    if (f.dove.tipo === "elemento") conReperto.add(f.dove.id);
-  }
-  for (const finding of analisiFilosofica) {
-    for (const id of finding.elementIds) conReperto.add(id);
-  }
-  const gruppi = profiloFilosofia
-    ? GRUPPI_FILOSOFICI.map((gruppo) => ({
-        id: gruppo.id,
-        nome: gruppo.nome,
-        dimensione: gruppo.dimensioneIcona,
-        descrizione: gruppo.descrizione,
-        carattere: null,
-        elementi: Object.values(perDimensione)
-          .flat()
-          .filter((element) => GRUPPO_FILOSOFICO_PER_NATURA[element.natura] === gruppo.id),
-      }))
-    : DIMENSIONI.map((dimensione) => ({
-        id: dimensione,
-        nome: DIMENSIONE_LABEL[dimensione],
-        dimensione,
-        descrizione: DIMENSIONE_DESCRIZIONE[dimensione],
-        carattere: DIMENSIONE_CARATTERE[dimensione],
-        elementi: perDimensione[dimensione],
-      }));
-  return (
-    <div className="insieme">
-      <p className="momento">
-        {profiloFilosofia
-          ? "Mappa della teoria per contesto, concetti, argomenti, controversie e casi. È una vista d'insieme, non il grafo delle relazioni: seleziona un elemento per esplorare i suoi legami."
-          : "Le cinque dimensioni, nell'ordine in cui si costruisce un ragionamento, con il carattere epistemico di ciascuna. È una vista d'insieme per orientarsi, non il grafo delle dipendenze: per quello si seleziona un elemento e si torna alla scheda «contesto»."}
-      </p>
-      {gruppi.map((gruppo) => {
-        const elementi = gruppo.elementi;
-        return (
-          <div className={`insieme-dim insieme-${gruppo.dimensione}`} key={gruppo.id}>
-            <div className="insieme-dim-testa">
-              <IconaDimensione dimensione={gruppo.dimensione} icona={icone[gruppo.dimensione]} decorativa />
-              <span className="insieme-dim-nome">{gruppo.nome}</span>
-              {gruppo.carattere && (
-                <span className={`carattere ${CARATTERE_CLASSE[gruppo.carattere] ?? ""}`}>
-                  {gruppo.carattere}
-                </span>
-              )}
-              <span className="insieme-dim-numero">{elementi.length}</span>
-            </div>
-            <p className="insieme-dim-descr">{gruppo.descrizione}</p>
-            <ul className="insieme-lista">
-              {elementi.map((e) => {
-                const attiva = selezione?.tipo === "elemento" && selezione.id === e.id;
-                return (
-                  <li key={e.id}>
-                    <button
-                      className={[
-                        "insieme-voce",
-                        attiva ? "attiva" : "",
-                        stantii.has(e.id) ? "stantia" : "",
-                        conReperto.has(e.id) ? "con-reperto" : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" ")}
-                      onClick={() => onSeleziona({ tipo: "elemento", id: e.id })}
-                    >
-                      {e.id}
-                    </button>
-                  </li>
-                );
-              })}
-              {elementi.length === 0 && <li className="insieme-vuoto">vuota</li>}
-            </ul>
-          </div>
-        );
-      })}
     </div>
   );
 }

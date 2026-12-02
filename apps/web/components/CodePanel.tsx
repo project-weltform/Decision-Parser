@@ -34,8 +34,10 @@ import {
 import { conteggioDiff, diffRighe } from "../lib/diff";
 import type { Icone } from "../lib/icone";
 import { iconePredefinite } from "../lib/icone";
+import { GRUPPI_FILOSOFICI } from "../lib/gruppi-filosofia";
 import IconaDimensione from "./IconaDimensione";
 import RevisioniPanel from "./RevisioniPanel";
+import PhilosophyGrid from "./PhilosophyGrid";
 
 type StatoSalvataggio =
   | { tipo: "pulito" }
@@ -99,6 +101,7 @@ export default function CodePanel({
   icone,
 }: Props) {
   const [modo, setModo] = useState<"lettura" | "modifica">(modificaIniziale ? "modifica" : "lettura");
+  const [vista, setVista] = useState<"testo" | "griglia">("testo");
   const [bozza, setBozza] = useState(source);
   const [esito, setEsito] = useState<Esito>(null);
   const [stato, setStato] = useState<StatoSalvataggio>({ tipo: "pulito" });
@@ -120,6 +123,7 @@ export default function CodePanel({
     setBozza(source);
     setEsito(null);
     setModo(modificaIniziale ? "modifica" : "lettura");
+    setVista("testo");
     setStato({ tipo: "pulito" });
     setConferma(null);
     setStoricoAperto(false);
@@ -269,6 +273,7 @@ export default function CodePanel({
   // modifica spostando il textarea (che è l'unico strato che scorre) e il cursore.
   useEffect(() => {
     if (!selezione) return;
+    if (modo === "lettura" && vista === "griglia") return;
     if (modo === "modifica") {
       const r = rigaNellaBozza(selezione);
       const a = areaRef.current;
@@ -289,7 +294,7 @@ export default function CodePanel({
     if (!r) return;
     const el = contenitore.current?.querySelector<HTMLElement>(`[data-riga="${r.da}"]`);
     el?.scrollIntoView({ block: "center", behavior: "smooth" });
-  }, [selezione, saltoNonce, intervalli, modo, rigaNellaBozza, portaInVista]);
+  }, [selezione, saltoNonce, intervalli, modo, vista, rigaNellaBozza, portaInVista]);
 
   // il textarea può scorrere da solo (battuta in fondo, frecce, incolla): oltre
   // all'evento `scroll`, ricopio la posizione dopo ogni ridisegno e un giro di
@@ -405,18 +410,60 @@ export default function CodePanel({
           {!solaLettura && (
             <div className="schede" style={{ marginLeft: "auto" }}>
               <button
-                className={modo === "lettura" ? "primary" : ""}
+                className={`selettore-vista${modo === "lettura" ? " primary" : ""}`}
                 aria-pressed={modo === "lettura"}
+                aria-label="modalità lettura"
+                title="modalità lettura"
                 onClick={() => setModo("lettura")}
               >
-                lettura
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2.5 4.5c2.6-.9 5.1-.6 7.5.8v11c-2.4-1.4-4.9-1.7-7.5-.8z" />
+                  <path d="M17.5 4.5c-2.6-.9-5.1-.6-7.5.8v11c2.4-1.4 4.9-1.7 7.5-.8z" />
+                </svg>
               </button>
               <button
-                className={modo === "modifica" ? "primary" : ""}
+                className={`selettore-vista${modo === "modifica" ? " primary" : ""}`}
                 aria-pressed={modo === "modifica"}
-                onClick={() => setModo("modifica")}
+                aria-label="modalità modifica"
+                title="modalità modifica"
+                onClick={() => {
+                  setModo("modifica");
+                  setVista("testo");
+                }}
               >
-                modifica
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m3 14.5-.8 3.3 3.3-.8L16.8 5.7a1.8 1.8 0 0 0-2.5-2.5z" />
+                  <path d="m12.8 4.7 2.5 2.5" />
+                </svg>
+              </button>
+            </div>
+          )}
+          {caso?.profilo === "filosofia" && modo === "lettura" && (
+            <div className="schede" style={{ marginLeft: solaLettura ? "auto" : undefined }}>
+              <button
+                className={`selettore-vista${vista === "testo" ? " primary" : ""}`}
+                aria-pressed={vista === "testo"}
+                aria-label="vista testo"
+                title="vista testo"
+                onClick={() => setVista("testo")}
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 4.5h14M3 8h14M3 11.5h9M3 15h12" />
+                </svg>
+              </button>
+              <button
+                className={`selettore-vista${vista === "griglia" ? " primary" : ""}`}
+                aria-pressed={vista === "griglia"}
+                aria-label="vista griglia"
+                title="vista griglia"
+                onClick={() => setVista("griglia")}
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="6" height="6" />
+                  <rect x="11.5" y="2.5" width="6" height="6" />
+                  <rect x="2.5" y="11.5" width="6" height="6" />
+                  <rect x="11.5" y="11.5" width="6" height="6" />
+                </svg>
               </button>
             </div>
           )}
@@ -459,15 +506,26 @@ export default function CodePanel({
           className="codice-legenda"
           aria-label={caso?.profilo === "filosofia" ? "raggruppamento orientativo degli elementi filosofici" : "il carattere epistemico delle cinque dimensioni"}
         >
-          {DIMENSIONI.map((d) => (
-            <span key={d} className="legenda-voce">
-              <IconaDimensione dimensione={d} icona={(icone ?? iconePredefinite())[d]} decorativa />
-              <span className="legenda-nome">{DIMENSIONE_LABEL[d]}</span>
-              <span className={`carattere ${CARATTERE_CLASSE[DIMENSIONE_CARATTERE[d]] ?? ""}`}>
-                {caso?.profilo === "filosofia" ? "gruppo" : DIMENSIONE_CARATTERE[d]}
-              </span>
-            </span>
-          ))}
+          {caso?.profilo === "filosofia"
+            ? GRUPPI_FILOSOFICI.map((gruppo) => (
+                <span key={gruppo.id} className="legenda-voce">
+                  <IconaDimensione
+                    dimensione={gruppo.dimensioneIcona}
+                    icona={(icone ?? iconePredefinite())[gruppo.dimensioneIcona]}
+                    decorativa
+                  />
+                  <span className="legenda-nome">{gruppo.nome}</span>
+                </span>
+              ))
+            : DIMENSIONI.map((d) => (
+                <span key={d} className="legenda-voce">
+                  <IconaDimensione dimensione={d} icona={(icone ?? iconePredefinite())[d]} decorativa />
+                  <span className="legenda-nome">{DIMENSIONE_LABEL[d]}</span>
+                  <span className={`carattere ${CARATTERE_CLASSE[DIMENSIONE_CARATTERE[d]] ?? ""}`}>
+                    {DIMENSIONE_CARATTERE[d]}
+                  </span>
+                </span>
+              ))}
         </div>
       </header>
 
@@ -635,7 +693,14 @@ export default function CodePanel({
           )}
         </>
       ) : (
-        <div className="codice-scorri" ref={contenitore}>
+        caso?.profilo === "filosofia" && vista === "griglia" ? (
+          <PhilosophyGrid
+            caso={caso}
+            selezione={selezione}
+            onSeleziona={onSeleziona}
+            icone={icone ?? iconePredefinite()}
+          />
+        ) : <div className="codice-scorri" ref={contenitore}>
           <pre className="codice-testo">
             {righe.map((testoRiga, i) => {
               const n = i + 1;

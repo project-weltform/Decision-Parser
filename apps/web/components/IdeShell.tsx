@@ -354,7 +354,6 @@ export default function IdeShell({
           report={report}
           analisiFilosofica={analisiFilosofica}
           selezione={selezione}
-          perDimensione={perDimensione}
           objections={objections}
           storeError={storeError}
           titoli={titoli}
