@@ -15,6 +15,12 @@
   --panel: #1b1e22;
   --panel-2: #17191d;
   --accent-testo: #f19470;
+  --syntax-struttura: #f19470;
+  --syntax-campo: #8ec8e8;
+  --syntax-relazione: #c5acee;
+  --syntax-tipo: #9bd4a8;
+  --syntax-stringa: #d5d9de;
+  --syntax-commento: #a0a6af;
 
   --font: "Power Grotesk", "Die Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
@@ -44,6 +50,12 @@
      3,89:1 sul grigio della pagina, #8f2400 arriva a 4,80:1 sul fondo e 5,37:1
      sui pannelli. */
   --accent-testo: #8f2400;
+  --syntax-struttura: #8f2400;
+  --syntax-campo: #07566d;
+  --syntax-relazione: #4b3b82;
+  --syntax-tipo: #20532f;
+  --syntax-stringa: #20252b;
+  --syntax-commento: #444a52;
   color-scheme: light;
 }
 
@@ -855,12 +867,27 @@ main.app {
 }
 
 .tok-parola_chiave {
-  color: var(--accent);
+  color: var(--syntax-struttura);
+}
+
+.tok-struttura {
+  color: var(--syntax-struttura);
+}
+
+.tok-campo {
+  color: var(--syntax-campo);
+}
+
+.tok-relazione {
+  color: var(--syntax-relazione);
+}
+
+.tok-tipo {
+  color: var(--syntax-tipo);
 }
 
 .tok-natura {
-  color: var(--text);
-  border-bottom: 1px solid var(--line);
+  color: var(--syntax-tipo);
 }
 
 .tok-nome {
@@ -872,20 +899,12 @@ main.app {
 }
 
 .tok-stringa {
-  color: #cfd2d7;
-}
-
-[data-theme="light"] .tok-stringa {
-  color: #2a2e34;
+  color: var(--syntax-stringa);
 }
 
 .tok-commento {
-  color: var(--text-muted);
+  color: var(--syntax-commento);
   font-style: italic;
-}
-
-[data-theme="light"] .tok-commento {
-  color: #6c727a;
 }
 
 .tok-url {
@@ -1038,6 +1057,31 @@ main.app {
   text-transform: uppercase;
   color: var(--text-secondary);
   margin: 0 0 8px;
+}
+
+.relazioni-verso + .relazioni-verso {
+  margin-top: 12px;
+}
+
+.relazioni-verso h5 {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0 0 5px;
+}
+
+.relazioni-verso li {
+  display: grid;
+  grid-template-columns: minmax(88px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.relazione-tipo {
+  color: var(--syntax-relazione);
+  font-family: var(--mono);
+  font-size: 11px;
 }
 
 .blocco-stantio {
@@ -3447,6 +3491,10 @@ main.doc {
 .albero-cartella-nome:hover {
   color: var(--accent);
   border-color: transparent;
+}
+
+.albero-cartella-nome.scelta {
+  color: var(--accent);
 }
 
 .albero-segno {

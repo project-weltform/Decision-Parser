@@ -348,6 +348,8 @@ function Contesto({
   const aValle = inverse.get(e.id) ?? [];
   const stantioFinding = reperti.find((f) => f.code === "elemento_stantio");
   const altriReperti = reperti.filter((f) => f.code !== "elemento_stantio");
+  const relazioniInUscita = relazioniFilosofiche.filter((relation) => relation.da === e.id);
+  const relazioniInEntrata = relazioniFilosofiche.filter((relation) => relation.a === e.id);
 
   return (
     <div className="contesto">
@@ -410,23 +412,35 @@ function Contesto({
         <>
           <div className="blocco">
             <h4>relazioni dichiarate</h4>
-            {relazioniFilosofiche.filter((r) => r.da === e.id || r.a === e.id).length === 0 && (
+            {relazioniInUscita.length + relazioniInEntrata.length === 0 && (
               <p className="momento">nessun legame dichiarato</p>
             )}
-            <ul className="rifi">
-              {relazioniFilosofiche
-                .filter((r) => r.da === e.id || r.a === e.id)
-                .map((relation, index) => {
-                  const altro = relation.da === e.id ? relation.a : relation.da;
-                  const verso = relation.da === e.id ? "→" : "←";
-                  return (
+            {relazioniInUscita.length > 0 && (
+              <div className="relazioni-verso">
+                <h5>parte da questo elemento</h5>
+                <ul className="rifi">
+                  {relazioniInUscita.map((relation, index) => (
                     <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
-                      <span>{verso} {relation.tipo} </span>
-                      <Rif id={altro} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
+                      <span className="relazione-tipo">{relation.tipo} →</span>
+                      <Rif id={relation.a} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
                     </li>
-                  );
-                })}
-            </ul>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {relazioniInEntrata.length > 0 && (
+              <div className="relazioni-verso">
+                <h5>arriva a questo elemento</h5>
+                <ul className="rifi">
+                  {relazioniInEntrata.map((relation, index) => (
+                    <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
+                      <span className="relazione-tipo">← {relation.tipo}</span>
+                      <Rif id={relation.da} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           {analisiFilosofica.some((finding) => finding.elementIds.includes(e.id)) && (
             <AnalisiFilosofica

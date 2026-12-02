@@ -86,6 +86,7 @@ export function parsePhilosophy(source: string): PhilosophyParseResult {
   const avvisi: Diagnostic[] = [];
   const ids = new Set<string>();
   const declaredRelations: PhilosophyRelation[] = [];
+  const seenRelations = new Set<string>();
   let titoloDichiarato = false;
   let ambitoDichiarato = false;
 
@@ -127,7 +128,17 @@ export function parsePhilosophy(source: string): PhilosophyParseResult {
       sources: [],
       line: item.line,
     };
+    const campiSingoli = new Set<AstField["t"]>();
     for (const field of item.campi) {
+      if (field.t !== "fonte" && campiSingoli.has(field.t)) {
+        avvisi.push({
+          code: "campo_duplicato",
+          message: `Il campo «${field.t}» è dichiarato più volte per «${item.id}»; viene mantenuto l'ultimo valore.`,
+          line: field.line,
+        });
+      }
+      if (field.t !== "fonte") campiSingoli.add(field.t);
+
       switch (field.t) {
         case "dice":
           element.text = field.v;
@@ -155,6 +166,16 @@ export function parsePhilosophy(source: string): PhilosophyParseResult {
         line: relation.line,
       });
       continue;
+    }
+    const key = `${relation.kind}\0${relation.from}\0${relation.to}`;
+    if (seenRelations.has(key)) {
+      avvisi.push({
+        code: "relazione_duplicata",
+        message: `La relazione «${relation.kind} ${relation.from} -> ${relation.to}» è dichiarata più volte.`,
+        line: relation.line,
+      });
+    } else {
+      seenRelations.add(key);
     }
     filosofia.relations.push(relation);
   }

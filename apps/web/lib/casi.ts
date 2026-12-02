@@ -57,6 +57,7 @@ export type MotivoFallimento =
   | "nome-esistente"
   | "cartella-non-valida"
   | "cartella-esistente"
+  | "cartella-non-vuota"
   | "cartella-assente"
   | "caso-assente"
   | "caso-non-valido"
@@ -346,6 +347,42 @@ export async function rinominaCartella(r: RichiestaRinominaCartella): Promise<Es
       } as const;
     }
     return { ok: true, cartella: nuova, casi: dentro.length } as const;
+  });
+}
+
+/** Elimina una cartella solo se è realmente vuota; non rimuove mai contenuti ricorsivamente. */
+export async function eliminaCartella(r: { cartella: string; dirs?: OpzioniDirs }): Promise<Esito<{ cartella: string }>> {
+  if (!cartellaValida(r.cartella)) {
+    return { ok: false, motivo: "cartella-non-valida", messaggio: "Il percorso della cartella non è valido." };
+  }
+
+  return accoda(async () => {
+    const base = cartelle(r.dirs);
+    if (!base) {
+      return { ok: false, motivo: "illeggibile", messaggio: "La cartella dei casi non si trova: nulla è stato eliminato." } as const;
+    }
+    const percorso = join(base.casi, r.cartella);
+    try {
+      await fs.rmdir(percorso);
+      return { ok: true, cartella: r.cartella } as const;
+    } catch (e) {
+      const codice = (e as NodeJS.ErrnoException).code;
+      if (codice === "ENOENT") {
+        return { ok: false, motivo: "cartella-assente", messaggio: `La cartella «${r.cartella}» non esiste.` } as const;
+      }
+      if (codice === "ENOTEMPTY" || codice === "EEXIST") {
+        return {
+          ok: false,
+          motivo: "cartella-non-vuota",
+          messaggio: `La cartella «${r.cartella}» contiene ancora file o sottocartelle: spostali o rimuovili prima di eliminare la cartella.`,
+        } as const;
+      }
+      return {
+        ok: false,
+        motivo: "illeggibile",
+        messaggio: `La cartella non è stata eliminata (${e instanceof Error ? e.message : "errore"}).`,
+      } as const;
+    }
   });
 }
 

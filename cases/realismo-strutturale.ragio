@@ -1,0 +1,109 @@
+# Ricostruzione introduttiva: il realismo strutturale epistemico e quello
+# ontico condividono l'attenzione alle relazioni, ma differiscono sulla loro
+# portata conoscitiva e ontologica.
+
+filosofia "Realismo strutturale: conoscenza e realtà"
+ambito "Filosofia della scienza: che cosa sopravvive ai cambiamenti delle teorie scientifiche e che cosa possiamo conoscere del mondo."
+
+elemento contesto :: contesto
+  dice "Il realismo strutturale è una famiglia di posizioni nella filosofia della scienza che attribuisce un ruolo centrale alla struttura relazionale del mondo o delle nostre teorie."
+  fonte "James Ladyman, What is Structural Realism? (1998)"
+
+elemento concetto_struttura :: concetto
+  dice "Per struttura si intende, in questa ricostruzione, una rete di relazioni e dipendenze tra entità o grandezze, rappresentata anche da modelli matematici."
+  natura definitoria
+  stato "definizione operativa; le versioni del realismo strutturale precisano diversamente che cosa conta come struttura"
+
+# La versione epistemica limita la pretesa realista a ciò che la scienza riesce
+# a conoscere della struttura, senza negare necessariamente oggetti sottostanti.
+elemento premessa_continuita :: premessa
+  dice "Nelle transizioni tra teorie scientifiche, alcune relazioni matematiche e strutture empiricamente riuscite possono essere conservate anche quando cambiano le interpretazioni degli oggetti."
+  natura descrittiva
+  fonte "John Worrall, Structural Realism: The Best of Both Worlds? (1989)"
+
+elemento premessa_limite_conoscenza :: premessa
+  dice "Il successo e la continuità strutturale delle teorie non garantiscono da soli che possiamo conoscere la natura intrinseca delle entità descritte."
+  natura epistemica
+
+elemento argomento_epistemico :: argomento
+  dice "La continuità di alcune strutture nelle transizioni teoriche offre una ragione per conservare un impegno realista verso quelle strutture, pur sospendendo giudizi più forti sulla natura intrinseca degli oggetti."
+  stato "ricostruzione dell'argomento per il realismo strutturale epistemico"
+
+elemento tesi_epistemica :: tesi
+  dice "La scienza può darci conoscenza affidabile soprattutto della struttura relazionale del mondo, mentre la natura intrinseca degli oggetti può restare inconoscibile."
+  natura epistemica
+  fonte "John Worrall, Structural Realism: The Best of Both Worlds? (1989)"
+
+# La versione ontica formula una tesi più forte: la struttura non è soltanto
+# ciò che conosciamo, ma ha priorità nella descrizione fondamentale della realtà.
+elemento assunzione_ontologica :: assunzione
+  dice "Una descrizione fondamentale del mondo può attribuire priorità alle relazioni e alle strutture, senza trattare gli oggetti individuali come sostanze indipendenti e intrinsecamente caratterizzate."
+  natura metafisica
+
+elemento premessa_anti_sostanziale :: premessa
+  dice "Se le proprietà e l'identità degli oggetti dipendono interamente dalle loro relazioni, postulare sostanze dotate di una natura intrinseca indipendente può essere esplicativamente superfluo."
+  natura metafisica
+
+elemento argomento_ontico :: argomento
+  dice "Se la struttura relazionale basta a rendere conto dei ruoli causali e delle proprietà degli oggetti, si può sostenere che la struttura sia ontologicamente fondamentale."
+  stato "passaggio metafisico controverso, più forte della tesi epistemica"
+
+elemento tesi_ontica :: tesi
+  dice "In alcune versioni del realismo strutturale ontico, la struttura relazionale è fondamentale e gli oggetti non sono individui indipendenti dalle relazioni che li costituiscono."
+  natura metafisica
+  stato "famiglia di tesi ontologiche; non segue automaticamente dalla versione epistemica"
+  fonte "James Ladyman, What is Structural Realism? (1998)"
+
+# Obiezioni: il problema di Newman contesta la forza informativa di una
+# struttura specificata soltanto in termini matematici; l'obiezione sugli
+# oggetti contesta che relazioni senza relata siano intelligibili.
+elemento obiezione_newman :: obiezione
+  dice "Se una teoria afferma soltanto che esiste una struttura di un certo tipo matematico, senza vincoli empirici sufficienti, la tesi strutturale può diventare quasi vuota: molti sistemi possono realizzare quella struttura."
+  natura epistemica
+  fonte "Max Newman, Mr. Russell's Causal Theory of Perception (1928)"
+
+elemento risposta_struttura_empirica :: risposta
+  dice "Una risposta può sostenere che le strutture scientifiche non sono specificate dalla sola cardinalità: modelli, relazioni causali e vincoli empirici restringono quali strutture siano rilevanti."
+  stato "risposta possibile; resta da chiarire quali vincoli evitino la trivializzazione"
+
+elemento obiezione_relata :: obiezione
+  dice "Se le relazioni sono considerate fondamentali senza relata identificabili, non è chiaro che cosa le relazioni colleghino né come distinguere una struttura da un'altra."
+  natura metafisica
+
+elemento risposta_relata :: risposta
+  dice "Le versioni ontiche possono trattare gli oggetti come nodi o posizioni individuati dalla rete relazionale, ma resta controverso se ciò basti a spiegare identità e persistenza."
+  stato "risposta aperta; non risolve il problema dell'individuazione"
+
+elemento scenario_transizione :: scenario
+  dice "Una teoria scientifica viene sostituita da una successiva: alcune relazioni formalizzate e previsioni riuscite vengono recuperate in un dominio limitato, mentre cambia l'interpretazione di che cosa siano gli enti coinvolti."
+  natura descrittiva
+
+elemento caso_struttura :: caso
+  dice "Si confrontino le due teorie chiedendo quali relazioni siano effettivamente preservate, quali risultati empirici le vincolino e se la continuità giustifichi una conclusione solo epistemica o anche ontologica."
+  stato "schema di confronto; non ricostruisce una specifica transizione storica"
+
+elemento conseguenza_realismo :: conseguenza
+  dice "La tesi epistemica autorizza un impegno realistico selettivo verso strutture scientifiche; la tesi ontica aggiunge una conclusione sulla priorità fondamentale delle relazioni."
+
+relazione collocata_in tesi_epistemica -> contesto
+relazione collocata_in tesi_ontica -> contesto
+relazione definisce concetto_struttura -> tesi_epistemica
+relazione presuppone tesi_epistemica -> concetto_struttura
+relazione premessa_di premessa_continuita -> argomento_epistemico
+relazione premessa_di premessa_limite_conoscenza -> argomento_epistemico
+relazione sostiene argomento_epistemico -> tesi_epistemica
+relazione presuppone tesi_ontica -> assunzione_ontologica
+relazione premessa_di premessa_anti_sostanziale -> argomento_ontico
+relazione premessa_di assunzione_ontologica -> argomento_ontico
+relazione sostiene argomento_ontico -> tesi_ontica
+relazione contesta obiezione_newman -> tesi_epistemica
+relazione risponde_a risposta_struttura_empirica -> obiezione_newman
+relazione affronta risposta_struttura_empirica -> caso_struttura
+relazione contesta obiezione_relata -> tesi_ontica
+relazione risponde_a risposta_relata -> obiezione_relata
+relazione affronta risposta_relata -> caso_struttura
+relazione mette_alla_prova caso_struttura -> tesi_epistemica
+relazione mette_alla_prova caso_struttura -> tesi_ontica
+relazione illustra scenario_transizione -> caso_struttura
+relazione produce tesi_epistemica -> conseguenza_realismo
+relazione produce tesi_ontica -> conseguenza_realismo

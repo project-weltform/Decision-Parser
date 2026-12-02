@@ -88,6 +88,7 @@ export default function CatalogModal({
   const [erroreLettura, setErroreLettura] = useState<string | null>(null);
   const [espansi, setEspansi] = useState<Set<string>>(new Set());
   const [selezionato, setSelezionato] = useState<string | null>(null);
+  const [cartellaSelezionata, setCartellaSelezionata] = useState<string | null>(null);
   const [pannello, setPannello] = useState<Pannello>(null);
   const [occupato, setOccupato] = useState(false);
   const [avviso, setAvviso] = useState<{ tipo: "ok" | "ko"; testo: string } | null>(null);
@@ -265,7 +266,33 @@ export default function CatalogModal({
 
   async function rinominaCartella(cartella: string, nome: string) {
     const esito = await chiama("/api/catalogo/rinomina", { tipo: "cartella", cartella, nome });
-    await dopoOperazione(esito, `Cartella rinominata in «${nome}».`);
+    const fatto = await dopoOperazione(esito, `Cartella rinominata in «${nome}».`);
+    if (fatto) {
+      const nuova = (esito.dati as { cartella?: string }).cartella;
+      if (nuova) {
+        setCartellaSelezionata(nuova);
+        setEspansi((precedenti) => {
+          const aggiornate = new Set(precedenti);
+          aggiornate.delete(cartella);
+          aggiornate.add(nuova);
+          return aggiornate;
+        });
+      }
+    }
+  }
+
+  async function eliminaCartella(cartella: string) {
+    if (!window.confirm(`Eliminare la cartella vuota «${cartella}»? I file e le sottocartelle non verranno rimossi.`)) return;
+    const esito = await chiama("/api/catalogo/cartelle", { cartella }, "DELETE");
+    const fatto = await dopoOperazione(esito, `Cartella «${cartella}» eliminata.`);
+    if (fatto) {
+      setCartellaSelezionata(null);
+      setEspansi((precedenti) => {
+        const aggiornate = new Set(precedenti);
+        aggiornate.delete(cartella);
+        return aggiornate;
+      });
+    }
   }
 
   async function archivia(id: string) {
@@ -300,6 +327,7 @@ export default function CatalogModal({
             // aperto: il dettaglio del caso è quello che si voleva vedere
             setPannello(null);
             setSelezionato(c.id);
+            setCartellaSelezionata(null);
           }}
           aria-current={c.id === casoId ? "true" : undefined}
         >
@@ -331,16 +359,20 @@ export default function CatalogModal({
             <li key={f}>
               <div className="albero-cartella" style={{ paddingLeft: `${4 + profondita * 16}px` }}>
                 <button
-                  className="albero-cartella-nome"
+                  className={`albero-cartella-nome ${cartellaSelezionata === f ? "scelta" : ""}`}
                   aria-expanded={aperta}
-                  onClick={() =>
+                  aria-current={cartellaSelezionata === f ? "true" : undefined}
+                  onClick={() => {
+                    setSelezionato(null);
+                    setPannello(null);
+                    setCartellaSelezionata(f);
                     setEspansi((prev) => {
                       const n = new Set(prev);
                       if (n.has(f)) n.delete(f);
                       else n.add(f);
                       return n;
-                    })
-                  }
+                    });
+                  }}
                 >
                   <span className="albero-segno" aria-hidden="true">
                     {aperta ? "−" : "+"}
@@ -434,6 +466,22 @@ export default function CatalogModal({
                 }}
               />
             )}
+            {!pannello && cartellaSelezionata && catalogo?.cartelle.includes(cartellaSelezionata) && (
+              <DettaglioCartella
+                cartella={cartellaSelezionata}
+                casi={catalogo.casi.filter(
+                  (caso) =>
+                    caso.cartella === cartellaSelezionata ||
+                    caso.cartella.startsWith(`${cartellaSelezionata}/`)
+                ).length}
+                sottocartelle={(catalogo.cartelle ?? []).filter((cartella) =>
+                  cartella.startsWith(`${cartellaSelezionata}/`)
+                ).length}
+                occupato={occupato}
+                onRinomina={rinominaCartella}
+                onElimina={eliminaCartella}
+              />
+            )}
             {!pannello && casoScelto && (
               <DettaglioCaso
                 caso={casoScelto}
@@ -448,7 +496,7 @@ export default function CatalogModal({
                 onElimina={elimina}
               />
             )}
-            {!pannello && !casoScelto && (
+            {!pannello && !casoScelto && !cartellaSelezionata && (
               <div className="modale-vuoto">
                 <p className="occhiello">nessun caso scelto</p>
                 <p>
@@ -468,6 +516,87 @@ export default function CatalogModal({
 }
 
 // ---------------------------------------------------------------------------
+// gestire una cartella
+// ---------------------------------------------------------------------------
+
+function DettaglioCartella({
+  cartella,
+  casi,
+  sottocartelle,
+  occupato,
+  onRinomina,
+  onElimina,
+}: {
+  cartella: string;
+  casi: number;
+  sottocartelle: number;
+  occupato: boolean;
+  onRinomina: (cartella: string, nome: string) => void;
+  onElimina: (cartella: string) => void;
+}) {
+  const ultimo = cartella.slice(cartella.lastIndexOf("/") + 1);
+  const [nome, setNome] = useState(ultimo);
+
+  useEffect(() => setNome(ultimo), [ultimo, cartella]);
+
+  const vuota = casi === 0 && sottocartelle === 0;
+
+  return (
+    <div className="dettaglio">
+      <div className="dettaglio-testa">
+        <p className="occhiello">cartella selezionata</p>
+        <h3>{ultimo}</h3>
+        <p className="dettaglio-file">
+          <code>{cartella}</code>
+        </p>
+      </div>
+      <dl className="dettaglio-numeri">
+        <div>
+          <dt>documenti contenuti</dt>
+          <dd>{casi}</dd>
+        </div>
+        <div>
+          <dt>sottocartelle</dt>
+          <dd>{sottocartelle}</dd>
+        </div>
+      </dl>
+      <section className="dettaglio-sezione">
+        <h4>rinominare</h4>
+        <div className="dettaglio-riga">
+          <input
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            aria-label="nuovo nome della cartella"
+          />
+          <button
+            disabled={occupato || nome.trim() === "" || nome.trim() === ultimo}
+            onClick={() => onRinomina(cartella, nome.trim())}
+          >
+            rinomina
+          </button>
+        </div>
+        <p className="meta">
+          La rinomina aggiorna il percorso della cartella e gli identificatori di tutti i documenti contenuti.
+        </p>
+      </section>
+      <section className="dettaglio-sezione dettaglio-rimozione">
+        <h4>eliminare</h4>
+        <p className="meta">
+          Si possono eliminare solo cartelle vuote. Documenti e sottocartelle devono prima essere spostati o rimossi.
+        </p>
+        <button
+          className="pericolo"
+          disabled={occupato || !vuota}
+          onClick={() => onElimina(cartella)}
+          title={!vuota ? "la cartella contiene documenti o sottocartelle" : undefined}
+        >
+          elimina cartella vuota
+        </button>
+      </section>
+    </div>
+  );
+}
+
 // creare un caso nuovo
 // ---------------------------------------------------------------------------
 

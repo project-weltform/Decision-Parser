@@ -17,6 +17,7 @@ import {
   cosaSiPerde,
   creaCartella,
   creaCaso,
+  eliminaCartella,
   eliminaCaso,
   modelloCaso,
   proponiNome,
@@ -406,6 +407,7 @@ test("rinominare una cartella cambia l'id dei casi e porta con sé storico e obi
       improntaAttesa: impronta(CASO),
       dirs: a.dirs,
     });
+
     await addObjection(
       { caseId: "storici/vajont", author: "Giuseppe", targetId: "r1", code: null, text: "obiezione" },
       a.dirs
@@ -421,6 +423,31 @@ test("rinominare una cartella cambia l'id dei casi e porta con sé storico e obi
     assert.equal((await listaRevisioni("casi-storici/vajont", a.dirs)).length, 1);
     assert.equal((await listObjections("casi-storici/vajont", a.dirs)).length, 1);
     assert.equal((await listObjections("storici/vajont", a.dirs)).length, 0);
+  } finally {
+    await a.pulisci();
+  }
+});
+
+test("eliminare una cartella riesce solo quando è vuota", async () => {
+  const a = await ambiente();
+  try {
+    await creaCartella({ nome: "vuota", dirs: a.dirs });
+    const eliminata = await eliminaCartella({ cartella: "vuota", dirs: a.dirs });
+    assert.deepEqual(eliminata, { ok: true, cartella: "vuota" });
+    assert.equal(await a.esiste("vuota"), false);
+
+    await creaCartella({ nome: "con-caso", dirs: a.dirs });
+    await a.scrivi("con-caso/prova.ragio", CASO);
+    const nonVuota = await eliminaCartella({ cartella: "con-caso", dirs: a.dirs });
+    assert.equal(nonVuota.ok, false);
+    if (!nonVuota.ok) assert.equal(nonVuota.motivo, "cartella-non-vuota");
+    assert.equal(await a.esiste("con-caso/prova.ragio"), true);
+
+    await creaCartella({ nome: "con-sottocartella", dirs: a.dirs });
+    await fs.mkdir(join(a.dirs.casi, "con-sottocartella", "figlia"));
+    const conFiglia = await eliminaCartella({ cartella: "con-sottocartella", dirs: a.dirs });
+    assert.equal(conFiglia.ok, false);
+    if (!conFiglia.ok) assert.equal(conFiglia.motivo, "cartella-non-vuota");
   } finally {
     await a.pulisci();
   }

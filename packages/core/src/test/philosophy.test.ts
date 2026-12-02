@@ -12,6 +12,7 @@ const GNWT = new URL("../../../../cases/spazio-lavoro-neuronale-globale.ragio", 
 const IIT = new URL("../../../../cases/informazione-integrata-iit.ragio", import.meta.url);
 const CRITICAL_THEORY = new URL("../../../../cases/teoria-critica-contemporanea.ragio", import.meta.url);
 const TRANSHUMANISM = new URL("../../../../cases/transumanesimo.ragio", import.meta.url);
+const STRUCTURAL_REALISM = new URL("../../../../cases/realismo-strutturale.ragio", import.meta.url);
 
 const MINIMO = `filosofia "Prova"
 ambito "Etica normativa"
@@ -58,6 +59,30 @@ elemento tesi :: tesi # nota
   ]);
 });
 
+test("segnala i campi singoli duplicati ma conserva tutte le fonti", () => {
+  const parsed = parsePhilosophy(`filosofia "Teoria"
+elemento tesi :: tesi
+  dice "Prima formulazione."
+  dice "Seconda formulazione."
+  natura normativa
+  natura epistemica
+  fonte "Prima fonte"
+  fonte "Seconda fonte"
+`);
+  assert.ok(parsed.ok);
+  const tesi = parsed.filosofia.elements[0];
+  assert.equal(tesi.text, "Seconda formulazione.");
+  assert.equal(tesi.assertionKind, "epistemica");
+  assert.deepEqual(tesi.sources.map((source) => source.title), ["Prima fonte", "Seconda fonte"]);
+  assert.deepEqual(
+    parsed.avvisi.map(({ code, line }) => ({ code, line })),
+    [
+      { code: "campo_duplicato", line: 4 },
+      { code: "campo_duplicato", line: 6 },
+    ]
+  );
+});
+
 test("segnala riferimenti a elementi non dichiarati", () => {
   const parsed = parsePhilosophy(`filosofia "Prova"
 relazione sostiene a -> b
@@ -66,6 +91,24 @@ relazione sostiene a -> b
   assert.equal(parsed.filosofia.relations.length, 0);
   assert.equal(parsed.avvisi[0]?.code, "riferimento_inesistente");
   assert.match(parsed.avvisi[0]?.message ?? "", /a, b/);
+});
+
+test("segnala relazioni duplicate senza rimuoverle dal grafo", () => {
+  const parsed = parsePhilosophy(`filosofia "Prova"
+elemento argomento :: argomento
+elemento tesi :: tesi
+relazione sostiene argomento -> tesi
+relazione sostiene argomento -> tesi
+`);
+  assert.ok(parsed.ok);
+  assert.equal(parsed.filosofia.relations.length, 2);
+  assert.deepEqual(parsed.avvisi, [
+    {
+      code: "relazione_duplicata",
+      message: "La relazione «sostiene argomento -> tesi» è dichiarata più volte.",
+      line: 5,
+    },
+  ]);
 });
 
 test("rifiuta una relazione o un tipo di elemento non riconosciuto", () => {
@@ -240,6 +283,39 @@ test("la ricostruzione del transumanesimo separa autonomia, disuguaglianza e gov
     .map((relation) => relation.a)
     .sort();
   assert.deepEqual(testedTheses, ["tesi_cautela", "tesi_potenziamento"]);
+
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.equal(
+    roundTrip.ragionamento.relazioniFilosofiche?.length,
+    parsed.ragionamento.relazioniFilosofiche?.length
+  );
+});
+
+test("il realismo strutturale distingue la tesi epistemica da quella ontica", () => {
+  const parsed = parse(readFileSync(STRUCTURAL_REALISM, "utf8"));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_epistemica"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_ontica"));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(analyzePhilosophy(parsed.ragionamento), []);
+
+  const supports = parsed.ragionamento.relazioniFilosofiche?.filter(
+    (relation) => relation.tipo === "sostiene"
+  );
+  assert.deepEqual(
+    supports?.map((relation) => [relation.da, relation.a]).sort(),
+    [
+      ["argomento_epistemico", "tesi_epistemica"],
+      ["argomento_ontico", "tesi_ontica"],
+    ]
+  );
+  const testedTheses = parsed.ragionamento.relazioniFilosofiche
+    ?.filter((relation) => relation.tipo === "mette_alla_prova" && relation.da === "caso_struttura")
+    .map((relation) => relation.a)
+    .sort();
+  assert.deepEqual(testedTheses, ["tesi_epistemica", "tesi_ontica"]);
 
   const roundTrip = parse(print(parsed.ragionamento));
   assert.ok(roundTrip.ok);

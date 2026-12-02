@@ -8,6 +8,10 @@ import { NATURE } from "./model.js";
 
 export type TokenClass =
   | "parola_chiave"
+  | "struttura"
+  | "campo"
+  | "relazione"
+  | "tipo"
   | "natura"
   | "grado"
   | "nome"
@@ -68,11 +72,79 @@ const KEYWORDS = new Set([
 
 const NATURES = new Set<string>(NATURE);
 const GRADI = new Set(["stimata", "plausibile", "speculativa"]);
-const TIPI = new Set(["politica", "regolatoria", "clinica", "tecnica", "etica", "aziendale", "esempio"]);
+const TIPI_CASO = new Set(["politica", "regolatoria", "clinica", "tecnica", "etica", "aziendale", "esempio"]);
+const TIPI_FILOSOFICI = new Set([
+  "descrittiva",
+  "normativa",
+  "definitoria",
+  "metafisica",
+  "epistemica",
+  "valutativa",
+]);
+const STRUTTURA = new Set([
+  "ragionamento",
+  "filosofia",
+  "elemento",
+  "relazione",
+  "caso",
+  "decisore",
+  "interessato",
+  "documento",
+]);
+const CAMPI = new Set([
+  "dice",
+  "fonte",
+  "dipende",
+  "da",
+  "sostegno",
+  "valuta",
+  "scartata",
+  "di",
+  "adottata",
+  "cambiato",
+  "allineato",
+  "tocca",
+  "obietta",
+  "risponde",
+  "a",
+  "replica",
+  "tipo",
+  "ambito",
+  "natura",
+  "stato",
+]);
+const RELAZIONI = new Set([
+  "definisce",
+  "presuppone",
+  "premessa_di",
+  "sostiene",
+  "contesta",
+  "risponde_a",
+  "illustra",
+  "mette_alla_prova",
+  "collocata_in",
+  "produce",
+  "variante_di",
+]);
+const TIPI = new Set([
+  ...NATURES,
+  ...TIPI_FILOSOFICI,
+  "contesto",
+  "fatto",
+  "concetto",
+  "argomento",
+  "tesi",
+  "premessa",
+  "obiezione",
+  "risposta",
+  "conseguenza",
+  "caso",
+]);
 
 export function highlight(source: string): Token[] {
   const tokens: Token[] = [];
   let i = 0;
+  let dopoTipo = false;
   const push = (cls: TokenClass, text: string) => {
     if (text) tokens.push({ cls, text });
   };
@@ -115,12 +187,23 @@ export function highlight(source: string): Token[] {
       let j = i;
       while (j < source.length && /[a-z0-9_]/.test(source[j])) j++;
       const word = source.slice(i, j);
-      if (KEYWORDS.has(word)) push("parola_chiave", word);
-      else if (NATURES.has(word)) push("natura", word);
+      if (dopoTipo && TIPI.has(word)) push("tipo", word);
+      else if (STRUTTURA.has(word)) push("struttura", word);
+      else if (CAMPI.has(word)) push("campo", word);
+      else if (RELAZIONI.has(word)) push("relazione", word);
+      else if (NATURES.has(word) || TIPI_FILOSOFICI.has(word)) push("tipo", word);
+      else if (KEYWORDS.has(word)) push("parola_chiave", word);
       else if (GRADI.has(word)) push("grado", word);
-      else if (TIPI.has(word)) push("natura", word);
+      else if (TIPI_CASO.has(word)) push("tipo", word);
       else push("nome", word);
+      dopoTipo = false;
       i = j;
+      continue;
+    }
+
+    if (source.startsWith("->", i)) {
+      push("relazione", "->");
+      i += 2;
       continue;
     }
 
@@ -137,6 +220,13 @@ export function highlight(source: string): Token[] {
       while (j < source.length && !/[ \t\r\n]/.test(source[j])) j++;
       push("url", source.slice(i, j));
       i = j;
+      continue;
+    }
+
+    if (source.startsWith("::", i)) {
+      push("segno", "::");
+      dopoTipo = true;
+      i += 2;
       continue;
     }
 
