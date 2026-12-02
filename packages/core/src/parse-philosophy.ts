@@ -2,6 +2,7 @@
 
 import { parse as pegParse } from "./philosophy-grammar.js";
 import { stripComments, type Diagnostic } from "./parse.js";
+import { isPhilosophyRelationCompatible, PHILOSOPHY_RELATION_CONTRACTS } from "./philosophy-semantics.js";
 import type {
   PhilosophyAssertionKind,
   PhilosophyAnchor,
@@ -109,6 +110,7 @@ export function parsePhilosophy(source: string): PhilosophyParseResult {
   };
   const avvisi: Diagnostic[] = [];
   const ids = new Set<string>();
+  const elementKinds = new Map<string, PhilosophyElementKind>();
   const declaredRelations: PhilosophyRelation[] = [];
   const seenRelations = new Set<string>();
   const fontiUsate = new Set<string>();
@@ -188,6 +190,7 @@ export function parsePhilosophy(source: string): PhilosophyParseResult {
       continue;
     }
     ids.add(item.id);
+    elementKinds.set(item.id, item.tipo);
     const element: PhilosophyElement = {
       id: item.id,
       kind: item.tipo,
@@ -309,6 +312,19 @@ export function parsePhilosophy(source: string): PhilosophyParseResult {
         line: relation.line,
       });
       continue;
+    }
+    const fromKind = elementKinds.get(relation.from);
+    const toKind = elementKinds.get(relation.to);
+    if (fromKind && toKind && !isPhilosophyRelationCompatible(relation.kind, fromKind, toKind)) {
+      const contract = PHILOSOPHY_RELATION_CONTRACTS[relation.kind];
+      avvisi.push({
+        code: "relazione_tipizzata_non_compatibile",
+        message:
+          `La relazione «${relation.kind} ${relation.from} -> ${relation.to}» collega ` +
+          `«${fromKind}» a «${toKind}», ma richiede ` +
+          `«${contract.from.join(" / ")}» -> «${contract.to.join(" / ")}».`,
+        line: relation.line,
+      });
     }
     const key = `${relation.kind}\0${relation.from}\0${relation.to}`;
     if (seenRelations.has(key)) {

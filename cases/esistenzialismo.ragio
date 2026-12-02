@@ -1,0 +1,137 @@
+# Ricostruzione circoscritta di un argomento presentato da Sartre.
+# Non rappresenta l'intera tradizione esistenzialista né tutte le fasi del suo pensiero.
+
+filosofia "Sartre: scelta e responsabilità in L'esistenzialismo è un umanismo"
+ambito "Ricostruzione introduttiva della tesi sull'esistenza che precede l'essenza e del nesso tra scelta e responsabilità."
+
+elemento contesto_conferenza :: contesto
+  dice "Il documento ricostruisce alcuni passaggi della conferenza di Sartre del 1945, pubblicata nel 1946, senza presentarli come una dottrina condivisa da tutti gli esistenzialisti."
+  fonte sartre_contesto "Jean-Paul Sartre, L'esistenzialismo è un umanismo (conferenza 1945; pubblicazione 1946)"
+  ancora sartre_contesto localizzatore "passaggi sull'esistenza che precede l'essenza e sulla responsabilità della scelta"
+
+elemento concetto_esistenza_precede_essenza :: concetto
+  dice "La formula indica che, per l'essere umano, non è presupposta un'essenza o uno scopo determinato che stabilisca in anticipo che cosa debba diventare."
+  natura definitoria
+  statuto ricostruzione
+  fonte sartre_concetto_esistenza "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_concetto_esistenza localizzatore "passaggio introduttivo sull'esistenza che precede l'essenza"
+
+elemento premessa_assenza_natura_fissa :: premessa
+  dice "Nella posizione atea ricostruita da Sartre, non esiste un progetto divino che assegni in anticipo a ogni persona una natura e un fine."
+  natura metafisica
+  statuto attribuita
+  attribuita_a "Jean-Paul Sartre"
+  fonte sartre_premessa_ateismo "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_premessa_ateismo localizzatore "distinzione tra esistenzialismo ateo e concezione della natura umana creata da Dio"
+
+elemento premessa_esistenza_scelta :: premessa
+  dice "La persona si definisce attraverso i propri progetti e le proprie azioni, non soltanto attraverso una descrizione astratta di ciò che è."
+  natura descrittiva
+  statuto ricostruzione
+  fonte sartre_premessa_progetti "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_premessa_progetti localizzatore "passaggio sulla definizione di sé attraverso gli atti e i progetti"
+
+elemento assunzione_scelta_responsabile :: assunzione
+  dice "Chi sceglie non si limita a registrare una preferenza: considera la propria scelta come un modo di agire che assume e giustifica."
+  natura normativa
+  statuto ricostruzione
+
+elemento argomento_esistenza :: argomento
+  dice "Se non c'è una natura umana fissata in anticipo e la persona si definisce attraverso i propri progetti e atti, allora l'esistenza precede l'essenza: ciò che una persona è non è interamente stabilito prima del suo agire."
+  statuto ricostruzione
+
+elemento tesi_esistenza_precede_essenza :: tesi
+  dice "Nell'esistenzialismo ateo presentato da Sartre, l'essere umano esiste prima di essere definito da un'essenza o da uno scopo prestabilito."
+  natura metafisica
+  statuto attribuita
+  attribuita_a "Jean-Paul Sartre"
+  fonte sartre_tesi_esistenza "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_tesi_esistenza localizzatore "tesi dell'esistenza che precede l'essenza"
+
+elemento premessa_scelta_individuale :: premessa
+  dice "Una persona si impegna attraverso le scelte concrete che compie, anche quando opera entro una situazione che non ha scelto interamente."
+  natura descrittiva
+  statuto ricostruzione
+  fonte sartre_scelta_individuale "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_scelta_individuale localizzatore "passaggi sulla scelta e sulla situazione"
+
+elemento argomento_responsabilita :: argomento
+  dice "Se le scelte contribuiscono a definire chi si diventa e non sono dettate da una natura prestabilita, allora chi agisce è chiamato ad assumere la responsabilità del proprio progetto; il grado di libertà nelle singole situazioni resta una questione distinta."
+  statuto ricostruzione
+
+elemento tesi_responsabilita :: tesi
+  dice "Sartre collega la libertà di scegliere alla responsabilità per il progetto che si assume, senza che ciò dimostri da solo che ogni persona disponga delle stesse possibilità concrete."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Jean-Paul Sartre"
+  fonte sartre_tesi_responsabilita "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_tesi_responsabilita localizzatore "passaggi sull'angoscia e sulla responsabilità della scelta"
+
+elemento premessa_immagine_umana :: premessa
+  dice "Nel presentare una scelta come giustificabile, l'agente propone anche un'immagine di ciò che considera degno di essere scelto."
+  natura normativa
+  statuto ricostruzione
+  fonte sartre_premessa_immagine "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_premessa_immagine localizzatore "passaggio secondo cui scegliendo si propone un'immagine dell'essere umano"
+
+elemento argomento_responsabilita_altri :: argomento
+  dice "Se scegliendo si propone un'immagine dell'essere umano, la scelta non riguarda soltanto un gusto privato: chi sceglie è chiamato a rispondere del valore che la propria azione presenta come desiderabile."
+  statuto ricostruzione
+
+elemento tesi_responsabilita_altri :: tesi
+  dice "Nella ricostruzione dell'argomento di Sartre, la scelta comporta una responsabilità che oltrepassa la sola preferenza privata."
+  natura normativa
+  statuto attribuita
+  attribuita_a "Jean-Paul Sartre"
+  fonte sartre_tesi_responsabilita_altri "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_tesi_responsabilita_altri localizzatore "passaggio sull'immagine dell'essere umano proposta dalla scelta"
+
+elemento obiezione_soggettivismo :: obiezione
+  dice "Se i valori non sono stabiliti in anticipo e dipendono dalle scelte, non è chiaro che cosa distingua una scelta giustificabile da una preferenza arbitraria."
+  natura epistemica
+  statuto ricostruzione
+
+elemento risposta_responsabilita :: risposta
+  dice "Una possibile risposta interna alla linea di Sartre è che la scelta non sia un fatto indifferente: chi sceglie assume la responsabilità del proprio progetto e dell'immagine umana che propone. Resta controverso se questo basti a fondare criteri condivisi."
+  natura normativa
+  statuto ricostruzione
+  fonte sartre_risposta_soggettivismo "Jean-Paul Sartre, L'esistenzialismo è un umanismo (1946)"
+  ancora sartre_risposta_soggettivismo localizzatore "passaggi sulla responsabilità e sull'immagine dell'essere umano"
+
+elemento obiezione_condizionamenti :: obiezione
+  dice "L'enfasi sulla scelta può sottovalutare coercizione, povertà, malattia o discriminazione, che riducono le alternative effettivamente accessibili."
+  natura normativa
+  statuto ricostruzione
+
+elemento scenario_scelta_lavoro :: scenario
+  dice "Una persona valuta se accettare un lavoro stabile che non desidera o tentare un percorso incerto che considera più vicino ai propri progetti; le sue risorse e i vincoli familiari limitano le opzioni."
+  statuto ricostruzione
+
+elemento caso_pressione_familiare :: caso
+  dice "In un caso ipotetico, una persona accetta il percorso professionale voluto dalla famiglia e in seguito sostiene di non aver avuto alcuna alternativa. Il caso pone la domanda se e in che senso quella scelta sia imputabile alla persona."
+  forma_caso esperimento_mentale
+  statuto ricostruzione
+
+elemento conseguenza_responsabilita :: conseguenza
+  dice "La ricostruzione invita a discutere insieme il progetto scelto, la responsabilità dell'agente e le condizioni concrete che rendono alcune possibilità accessibili o precluse."
+  statuto ricostruzione
+
+relazione collocata_in tesi_esistenza_precede_essenza -> contesto_conferenza
+relazione definisce concetto_esistenza_precede_essenza -> tesi_esistenza_precede_essenza
+relazione presuppone tesi_esistenza_precede_essenza -> premessa_assenza_natura_fissa
+relazione premessa_di premessa_assenza_natura_fissa -> argomento_esistenza
+relazione premessa_di premessa_esistenza_scelta -> argomento_esistenza
+relazione sostiene argomento_esistenza -> tesi_esistenza_precede_essenza
+relazione presuppone tesi_responsabilita -> concetto_esistenza_precede_essenza
+relazione premessa_di premessa_scelta_individuale -> argomento_responsabilita
+relazione premessa_di assunzione_scelta_responsabile -> argomento_responsabilita
+relazione sostiene argomento_responsabilita -> tesi_responsabilita
+relazione premessa_di premessa_immagine_umana -> argomento_responsabilita_altri
+relazione sostiene argomento_responsabilita_altri -> tesi_responsabilita_altri
+relazione contesta obiezione_soggettivismo -> tesi_responsabilita
+relazione risponde_a risposta_responsabilita -> obiezione_soggettivismo esito attenuata
+relazione contesta obiezione_condizionamenti -> tesi_responsabilita
+relazione mette_alla_prova scenario_scelta_lavoro -> tesi_responsabilita
+relazione mette_alla_prova caso_pressione_familiare -> tesi_responsabilita
+relazione affronta risposta_responsabilita -> caso_pressione_familiare
+relazione produce tesi_responsabilita -> conseguenza_responsabilita

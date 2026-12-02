@@ -153,6 +153,33 @@ elemento tesi :: tesi
   );
 });
 
+test("valida la coppia di attribuzione e limita la forma al caso", () => {
+  const parsed = parsePhilosophy(`filosofia "Campi"
+elemento senza_autore :: tesi
+  statuto attribuita
+elemento autore_senza_statuto :: concetto
+  attribuita_a "Aristotele"
+elemento forma_su_tesi :: tesi
+  forma_caso schematico
+`);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.avvisi.map(({ code }) => code), [
+    "attribuzione_senza_autore",
+    "autore_senza_statuto",
+    "forma_caso_su_non_caso",
+  ]);
+
+  const valid = parsePhilosophy(`filosofia "Campi validi"
+elemento attribuito :: tesi
+  statuto attribuita
+  attribuita_a "Aristotele"
+elemento caso :: caso
+  forma_caso esperimento_mentale
+`);
+  assert.ok(valid.ok);
+  assert.deepEqual(valid.avvisi, []);
+});
+
 test("segnala riferimenti a elementi non dichiarati", () => {
   const parsed = parsePhilosophy(`filosofia "Prova"
 relazione sostiene a -> b
@@ -161,6 +188,28 @@ relazione sostiene a -> b
   assert.equal(parsed.filosofia.relations.length, 0);
   assert.equal(parsed.avvisi[0]?.code, "riferimento_inesistente");
   assert.match(parsed.avvisi[0]?.message ?? "", /a, b/);
+});
+
+test("segnala relazioni con estremi di tipo semanticamente incompatibile senza scartarle", () => {
+  const parsed = parsePhilosophy(`filosofia "Tipi delle relazioni"
+elemento tesi :: tesi
+elemento premessa :: premessa
+elemento argomento :: argomento
+elemento obiezione :: obiezione
+elemento risposta :: risposta
+relazione sostiene premessa -> tesi
+relazione risponde_a risposta -> tesi
+relazione premessa_di premessa -> argomento
+`);
+  assert.ok(parsed.ok);
+  assert.deepEqual(
+    parsed.avvisi.map(({ code, line }) => ({ code, line })),
+    [
+      { code: "relazione_tipizzata_non_compatibile", line: 7 },
+      { code: "relazione_tipizzata_non_compatibile", line: 8 },
+    ]
+  );
+  assert.equal(parsed.filosofia.relations.length, 3);
 });
 
 test("segnala relazioni duplicate senza rimuoverle dal grafo", () => {
