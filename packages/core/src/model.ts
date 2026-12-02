@@ -9,6 +9,12 @@
 // Nessuna dipendenza dal parser: un Ragionamento può essere costruito a mano
 // (test, import da database) senza passare da testo.
 
+import type {
+  PhilosophyDocument,
+  PhilosophyRelationOutcome,
+  PhilosophyRelationStrength,
+} from "./philosophy-model.js";
+
 /** Le cinque dimensioni del modello concettuale. */
 export type Dimensione = "reality" | "context" | "scenario" | "problem" | "decision";
 
@@ -111,6 +117,7 @@ export type Natura =
   | "contesto"
   | "fatto"
   | "concetto"
+  | "metodo"
   | "tesi"
   | "premessa"
   | "argomento"
@@ -133,6 +140,7 @@ export const NATURE: Natura[] = [
   "contesto",
   "fatto",
   "concetto",
+  "metodo",
   "tesi",
   "premessa",
   "argomento",
@@ -156,6 +164,7 @@ export const NATURA_DIMENSIONE: Record<Natura, Dimensione> = {
   contesto: "context",
   fatto: "reality",
   concetto: "reality",
+  metodo: "reality",
   tesi: "problem",
   premessa: "problem",
   argomento: "problem",
@@ -179,6 +188,7 @@ export const NATURA_LABEL: Record<Natura, string> = {
   contesto: "contesto",
   fatto: "fatto",
   concetto: "concetto",
+  metodo: "metodo",
   tesi: "tesi",
   premessa: "premessa",
   argomento: "argomento",
@@ -222,6 +232,8 @@ export interface RelazioneFilosofica {
   tipo: TipoRelazioneFilosofica;
   da: string;
   a: string;
+  outcome?: PhilosophyRelationOutcome | null;
+  strength?: PhilosophyRelationStrength | null;
   line: number;
 }
 
@@ -254,6 +266,7 @@ export const CAMPI_PER_NATURA: Record<Natura, string[]> = {
   contesto: ["fonte"],
   fatto: ["fonte"],
   concetto: ["fonte"],
+  metodo: ["fonte"],
   tesi: ["fonte"],
   premessa: ["fonte"],
   argomento: ["fonte"],
@@ -343,6 +356,8 @@ export interface Elemento {
 export interface Ragionamento {
   /** assente nei casi storici: decisione è il profilo predefinito */
   profilo?: "filosofia";
+  /** modello filosofico completo, inclusi ancore e metadati non condivisi */
+  filosofia?: PhilosophyDocument;
   ambito?: string | null;
   relazioniFilosofiche?: RelazioneFilosofica[];
   titolo: string | null;

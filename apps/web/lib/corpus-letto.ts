@@ -20,23 +20,30 @@ export interface CorpusLetto {
 }
 
 /**
- * Legge il catalogo decisionale e il registro delle obiezioni. Un caso che non
- * parsa resta un caso in errore, come nel catalogo, e non contribuisce a nessun conteggio.
+ * Legge entrambi i profili dal catalogo, mantenendoli separati. Un caso che non
+ * parsa resta un caso in errore, come nel catalogo, e non contribuisce ai conteggi.
  * Un registro illeggibile non fa cadere la pagina: il corpus si costruisce con
  * le obiezioni note e l'errore viaggia a parte.
  */
 export async function leggiCorpus(): Promise<CorpusLetto> {
   const voci = await readCatalog();
   const grezzi: CasoGrezzo[] = [];
+  const filosoficiGrezzi: CasoGrezzo[] = [];
   for (const voce of voci) {
-    if (voce.profilo === "filosofia") continue;
+    const caricato = await loadCase(voce.id);
+    const sorgenteFilosofica =
+      caricato?.source.replace(/\r\n/g, "\n").split("\n").some((line) => /^\s*filosofia(?:\s|$)/.test(line)) ??
+      false;
+    const destinazione =
+      voce.profilo === "filosofia" || voce.cartella === "filosofia" || sorgenteFilosofica
+        ? filosoficiGrezzi
+        : grezzi;
     if (voce.errore) {
-      grezzi.push({ id: voce.id, file: voce.file, errore: voce.errore });
+      destinazione.push({ id: voce.id, file: voce.file, errore: voce.errore });
       continue;
     }
-    const caricato = await loadCase(voce.id);
     if (!caricato) {
-      grezzi.push({
+      destinazione.push({
         id: voce.id,
         file: voce.file,
         errore: { message: "il file non è leggibile" },
@@ -44,7 +51,7 @@ export async function leggiCorpus(): Promise<CorpusLetto> {
       continue;
     }
     const esito: ParseResult = caricato.parsed;
-    grezzi.push({ id: voce.id, file: voce.file, esito });
+    destinazione.push({ id: voce.id, file: voce.file, esito });
   }
 
   let obiezioni: Objection[] = [];
@@ -56,7 +63,7 @@ export async function leggiCorpus(): Promise<CorpusLetto> {
   }
 
   return {
-    corpus: costruisciCorpus(grezzi, obiezioni),
+    corpus: costruisciCorpus(grezzi, obiezioni, filosoficiGrezzi),
     erroreObiezioni,
     cartella: casesDir(),
   };
@@ -91,6 +98,8 @@ export interface CorpusDato {
   reperti: Corpus["reperti"];
   obiezioni: Corpus["obiezioni"];
   obiettiviNonValutati: Corpus["obiettiviNonValutati"];
+  /** profilo separato: non entra nei conteggi decisionali */
+  filosofia: Corpus["filosofia"];
 }
 
 export async function corpusComeDato(): Promise<CorpusDato> {
@@ -119,6 +128,7 @@ export async function corpusComeDato(): Promise<CorpusDato> {
     reperti: c.reperti,
     obiezioni: c.obiezioni,
     obiettiviNonValutati: c.obiettiviNonValutati,
+    filosofia: c.filosofia,
   };
 }
 

@@ -94,6 +94,8 @@ const STRUTTURA = new Set([
 const CAMPI = new Set([
   "dice",
   "fonte",
+  "esito",
+  "forza",
   "dipende",
   "da",
   "sostegno",
@@ -112,6 +114,13 @@ const CAMPI = new Set([
   "ambito",
   "natura",
   "stato",
+  "statuto",
+  "attribuita_a",
+  "forma_caso",
+  "nota",
+  "ancora",
+  "citazione",
+  "localizzatore",
 ]);
 const RELAZIONI = new Set([
   "definisce",
@@ -125,6 +134,20 @@ const RELAZIONI = new Set([
   "collocata_in",
   "produce",
   "variante_di",
+  "ricostruzione",
+  "attribuita",
+  "storico",
+  "schematico",
+  "esperimento_mentale",
+  "esito",
+  "forza",
+  "aperta",
+  "attenuata",
+  "superata",
+  "non_valutata",
+  "forte",
+  "debole",
+  "contestata",
 ]);
 const TIPI = new Set([
   ...NATURES,

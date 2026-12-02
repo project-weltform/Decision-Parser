@@ -1,10 +1,10 @@
 # Decision Parser
 
-> **GitHub description:** A DSL and workbench for making decision reasoning explicit across five dimensions—without scoring the decision.
+> **GitHub description:** A DSL and workbench for explicit decision reasoning and philosophical argument graphs—without scoring decisions or judging theses.
 
-Decision Parser is an experimental, local-first workbench for making explicit how decisions and philosophical theories are structured, inspecting how their elements relate, and making room for objections. Its `.ragio` language supports decision documents across five dimensions and philosophical documents as typed graphs of concepts, claims, arguments, contexts, and examples.
+Decision Parser is an experimental, local-first workbench for making explicit how decisions and philosophical theories are structured, inspecting how their elements relate, and making room for objections. Its `.ragio` language has two distinct profiles: decision documents model a choice across five dimensions; philosophical documents model a theory as a typed graph of concepts, claims, arguments, contexts, and examples. The profiles share the catalog and editor, but their analyses and corpus statistics remain separate.
 
-The validator checks the *structure* of a justification. It can point out missing elements, unsupported links, circular dependencies, and assumptions that may need attention. It does **not** decide whether a policy is good, verify whether a source is true, or assign a score.
+The decision validator checks the *structure* of a justification. It can point out missing elements, unsupported links, circular dependencies, and assumptions that may need attention. The philosophical analyzer identifies structural gaps and review reminders in a declared argument graph. Neither profile decides whether a policy or thesis is correct, verifies whether a source is true, or assigns a score.
 
 The web interface is currently in Italian; the project documentation is in English.
 
@@ -14,7 +14,7 @@ The web interface is currently in Italian; the project documentation is in Engli
 - A Next.js workbench with a three-panel editor: case outline, `ragio` source, and the selected element's context.
 - A file-based case catalog modal with folders, import, archive, and delete operations.
 - Atomic saves, concurrent-edit checks, revision history, diff, and restore.
-- A corpus view and JSON endpoint for inspecting validator findings across cases.
+- Separate decision and philosophical corpus summaries, plus a JSON endpoint for the underlying data.
 - A shared three-panel IDE and catalog for both decision and philosophical documents.
 - Human-authored objections attached to individual elements.
 - Historical and deliberately incomplete example cases in `cases/`.
@@ -48,7 +48,7 @@ npm run build
 npm start
 ```
 
-`npm run build` regenerates the parser from `packages/core/src/grammar.pegjs`, builds the core package, and builds the web app. `npm test` builds the grammar and core package before running the core and web-library tests.
+`npm run build` regenerates both parsers from their PEG grammars, builds the core package, and builds the web app. `npm test` builds the grammars and core package before running the core and web-library tests.
 
 ## Working with cases
 
@@ -58,7 +58,7 @@ The interface includes:
 
 - `/` — the workbench, which opens the Vajont case by default.
 - `/documentazione` — in-app guide to the language and validator findings.
-- `/corpus` — findings and counts across readable cases.
+- `/corpus` — separate counts for decision cases and philosophical reconstructions.
 - `/api/catalogo` — the current case catalog as JSON.
 - `/api/corpus` — corpus data as JSON.
 
@@ -69,8 +69,10 @@ The interface includes:
 ```text
 apps/web/                 Next.js application and file-backed case operations
 packages/core/            ragio grammar, parser, model, printer, and validator
-cases/                    Example decision records in .ragio format
-docs/language.md          Technical reference for the language and validator
+cases/                    Example decision records and philosophical reconstructions
+docs/language.md          Decision-language and validator reference
+docs/philosophy-language.md
+                          Philosophical profile, relations, and metadata reference
 scripts/build-grammar.mjs Parser generation from the PEG grammar
 ```
 
@@ -82,12 +84,16 @@ Case files in `cases/` are ordinary files and may be included in commits. Runtim
 
 ## Examples and scope
 
-- `cases/vajont-1963.ragio` is an interpretive reconstruction of the Vajont dam decision. It explicitly marks assumptions where the sources do not establish a fact.
-- `cases/influenza-suina-1976.ragio` models the 1976 US swine-flu vaccination campaign, a case where the decision and its outcome remain contested.
-- `cases/esempio-carenze.ragio` is a fictional, intentionally incomplete example for exercising validator findings.
+- [`cases/vajont-1963.ragio`](cases/vajont-1963.ragio) is an interpretive reconstruction of the Vajont dam decision. It explicitly marks assumptions where the sources do not establish a fact.
+- [`cases/influenza-suina-1976.ragio`](cases/influenza-suina-1976.ragio) models the 1976 US swine-flu vaccination campaign, a case where the decision and its outcome remain contested.
+- [`cases/esempio-carenze.ragio`](cases/esempio-carenze.ragio) is a fictional, intentionally incomplete example for exercising validator findings.
 
 These are research examples, not authoritative historical records. The validator checks declared structure; it does not fact-check the examples or adjudicate their conclusions. See [the technical reference](docs/language.md) for the model, syntax, findings, and known limitations.
 
-## Philosophical theory format (prototype)
+## Philosophical profile
 
-Philosophical documents use the same `.ragio` files, catalog, and IDE as decisions. They start with `filosofia "title"` and use typed elements and relations; the decision profile, validator, and existing cases remain intact. Create one from the catalog or open the [utilitarianism example](cases/utilitarismo-classico.ragio). See [the format reference](docs/philosophy-language.md).
+Philosophical documents use the same `.ragio` files, catalog, and three-panel IDE as decision documents. A document beginning with `filosofia "title"` uses typed elements (`tesi`, `premessa`, `argomento`, `obiezione`, `risposta`, `metodo`, and others) joined by explicit relations such as `sostiene`, `contesta`, and `risponde_a`.
+
+The profile can record whether a statement is a reconstruction or attributed to an author, distinguish case forms, attach sources and text anchors, and declare outcomes (`aperta`, `attenuata`, `superata`, `non_valutata`) or relation strength (`forte`, `debole`, `contestata`). These are author-declared metadata: the analyzer can flag missing graph links and reminders, but it does not determine whether an argument is valid or an objection has truly been answered. Philosophical counts appear in their own section of `/corpus` and under the `filosofia` key in `/api/corpus`; they are not added to decision findings.
+
+Start with the commented [classical utilitarianism example](cases/filosofia/utilitarismo-classico.ragio), or explore [phenomenology](cases/filosofia/fenomenologia.ragio), [structural realism](cases/realismo-strutturale.ragio), and [contemporary critical theory](cases/teoria-critica-contemporanea.ragio). The [philosophical format reference](docs/philosophy-language.md) documents the grammar, metadata, analysis, and limitations.

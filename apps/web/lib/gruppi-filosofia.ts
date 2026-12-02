@@ -21,9 +21,9 @@ export const GRUPPI_FILOSOFICI: {
   },
   {
     id: "concetti-premesse",
-    nome: "concetti e premesse",
+    nome: "concetti, metodi e premesse",
     dimensioneIcona: "reality",
-    descrizione: "significati, assunzioni e premesse",
+    descrizione: "significati, metodi, assunzioni e premesse",
   },
   {
     id: "tesi-argomenti",
@@ -60,6 +60,7 @@ export const GRUPPO_FILOSOFICO_PER_NATURA: Record<Natura, GruppoFilosoficoId> = 
   contesto: "contesto-fatti",
   fatto: "contesto-fatti",
   concetto: "concetti-premesse",
+  metodo: "concetti-premesse",
   tesi: "tesi-argomenti",
   premessa: "concetti-premesse",
   argomento: "tesi-argomenti",

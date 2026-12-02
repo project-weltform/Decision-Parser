@@ -20,6 +20,7 @@ import {
 } from "@ragio/core";
 import {
   costruisciCorpus,
+  costruisciCorpusFilosofico,
   famigliaDi,
   tuttiICodici,
   type CasoGrezzo,
@@ -56,9 +57,78 @@ elemento senza_chiusura :: entita
   dice "manca la virgoletta
 `;
 
+const FILOSOFIA = `filosofia "Una teoria di prova"
+elemento tesi :: tesi
+elemento argomento :: argomento
+elemento obiezione :: obiezione
+elemento risposta :: risposta
+elemento caso :: caso
+relazione sostiene argomento -> tesi forza debole
+relazione contesta obiezione -> tesi forza contestata
+relazione risponde_a risposta -> obiezione esito aperta
+relazione mette_alla_prova caso -> tesi esito non_valutata
+relazione affronta risposta -> caso
+`;
+
 function grezzo(id: string, source: string): CasoGrezzo {
   return { id, file: `${id}.ragio`, esito: parse(source) };
 }
+
+test("il corpus filosofico conta elementi, relazioni e metadati senza mescolarli alle decisioni", () => {
+  const filosofico = grezzo("filosofia/prova", FILOSOFIA);
+  const decisionale = grezzo("decisione-prova", VAJONT);
+  const corpus = costruisciCorpus([decisionale, filosofico], [], [filosofico]);
+  const teoria = corpus.filosofia.casi[0];
+
+  assert.deepEqual(corpus.casi.map((caso) => caso.id), ["decisione-prova"]);
+  assert.equal(corpus.filosofia.casi.length, 1);
+  assert.equal(corpus.filosofia.elementi, 5);
+  assert.equal(corpus.filosofia.relazioni, 5);
+  assert.equal(teoria.perTipoElemento.tesi, 1);
+  assert.equal(teoria.perTipoElemento.metodo, 0);
+  assert.equal(teoria.perTipoRelazione.risponde_a, 1);
+  assert.equal(teoria.perEsito.aperta, 1);
+  assert.equal(teoria.perEsito.non_valutata, 1);
+  assert.equal(teoria.perEsito.non_dichiarato, 0);
+  assert.equal(teoria.perForza.debole, 1);
+  assert.equal(teoria.perForza.contestata, 1);
+  assert.equal(teoria.perForza.non_dichiarata, 0);
+  assert.equal(
+    corpus.filosofia.rilieviStrutturali + corpus.filosofia.promemoria,
+    teoria.rilievi.length
+  );
+  assert.equal(corpus.filosofia.perTipoElemento.tesi, 1);
+});
+
+test("gli esiti e la forza senza valore sono conteggiati solo sui tipi di relazione pertinenti", () => {
+  const filosofia = parse(`filosofia "Metadati non dichiarati"
+elemento tesi :: tesi
+elemento risposta :: risposta
+elemento obiezione :: obiezione
+elemento argomento :: argomento
+elemento caso :: caso
+relazione risponde_a risposta -> obiezione
+relazione mette_alla_prova caso -> tesi esito superata
+relazione sostiene argomento -> tesi
+`);
+  assert.ok(filosofia.ok);
+  const corpus = costruisciCorpusFilosofico([
+    { id: "filosofia/non-dichiarati", file: "filosofia/non-dichiarati.ragio", esito: filosofia },
+  ]);
+  assert.deepEqual(corpus.perEsito, {
+    aperta: 0,
+    attenuata: 0,
+    superata: 1,
+    non_valutata: 0,
+    non_dichiarato: 1,
+  });
+  assert.deepEqual(corpus.perForza, {
+    forte: 0,
+    debole: 0,
+    contestata: 0,
+    non_dichiarata: 1,
+  });
+});
 
 test("gli stantii contati coincidono con quelli del validatore sul caso", () => {
   const esito = parse(VAJONT);

@@ -56,16 +56,35 @@ export function print(rag: Ragionamento): string {
     if (rag.ambito) blocks.push([`ambito ${q(rag.ambito)}`]);
     for (const e of [...rag.elementi].sort((a, b) => a.line - b.line)) {
       const element = [`elemento ${e.id} :: ${e.natura}`];
+      const meta = rag.filosofia?.elements.find((item) => item.id === e.id);
       if (e.testo !== null) element.push(`  dice ${q(e.testo)}`);
       if (e.naturaEnunciato) element.push(`  natura ${e.naturaEnunciato}`);
-      if (e.stato) element.push(`  stato ${q(e.stato)}`);
-      for (const source of e.fonti ?? []) {
-        element.push(`  fonte ${q(source.titolo)}${source.url ? ` @ ${source.url}` : ""}`);
+      if (meta?.reconstructionStatus) element.push(`  statuto ${meta.reconstructionStatus}`);
+      if (meta?.attributedTo !== null && meta?.attributedTo !== undefined) {
+        element.push(`  attribuita_a ${q(meta.attributedTo)}`);
+      }
+      if (meta?.caseForm) element.push(`  forma_caso ${meta.caseForm}`);
+      const note = meta?.note ?? e.stato;
+      if (note !== null && note !== undefined) element.push(`  nota ${q(note)}`);
+      const sources = meta?.sources ?? (e.fonti ?? []).map((source, index) => ({
+        id: `${e.id}_fonte_${index + 1}`,
+        title: source.titolo,
+        url: source.url,
+      }));
+      for (const source of sources) {
+        element.push(`  fonte ${source.id} ${q(source.title)}${source.url ? ` @ ${source.url}` : ""}`);
+      }
+      for (const anchor of meta?.anchors ?? []) {
+        const quote = anchor.quote !== null ? ` citazione ${q(anchor.quote)}` : "";
+        const locator = anchor.locator !== null ? ` localizzatore ${q(anchor.locator)}` : "";
+        element.push(`  ancora ${anchor.sourceId}${quote}${locator}`);
       }
       blocks.push(element);
     }
     for (const relation of rag.relazioniFilosofiche ?? []) {
-      blocks.push([`relazione ${relation.tipo} ${relation.da} -> ${relation.a}`]);
+      const outcome = relation.outcome ? ` esito ${relation.outcome}` : "";
+      const strength = relation.strength ? ` forza ${relation.strength}` : "";
+      blocks.push([`relazione ${relation.tipo} ${relation.da} -> ${relation.a}${outcome}${strength}`]);
     }
     return blocks.map((block) => block.join("\n")).join("\n\n") + "\n";
   }

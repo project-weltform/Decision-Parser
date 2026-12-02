@@ -1,0 +1,127 @@
+# Ricostruzione introduttiva della fenomenologia husserliana, con un confronto
+# circoscritto con la svolta incarnata di Merleau-Ponty.
+# Metodo, tesi e sviluppi successivi restano distinti: non esiste una sola
+# formulazione condivisa da tutta la tradizione fenomenologica.
+
+filosofia "Fenomenologia: intenzionalità, mondo della vita e corpo"
+ambito "Fenomenologia: descrizione dell'esperienza vissuta, dei suoi orizzonti di senso e del rapporto tra soggetto e mondo."
+
+elemento contesto :: contesto
+  dice "La fenomenologia è una tradizione filosofica plurale che studia come i fenomeni si manifestano nell'esperienza e come acquistano senso."
+  fonte "Edmund Husserl, Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie, Libro I (1913)"
+
+elemento concetto_intenzionalita :: concetto
+  dice "L'intenzionalità indica che la coscienza è diretta a qualcosa: percepire, ricordare e immaginare sono modi diversi di riferirsi a oggetti o contenuti."
+  natura definitoria
+  fonte "Edmund Husserl, Ideen I (1913)"
+
+elemento metodo_epoche :: metodo
+  dice "L'epoché è la sospensione metodica dell'assenso spontaneo all'esistenza del mondo così come viene assunto nell'atteggiamento naturale, per esaminare come esso si dà."
+  statuto attribuita
+  attribuita_a "Edmund Husserl"
+  nota "Sospensione metodica, non negazione scettica dell'esistenza del mondo."
+  fonte husserl_ideen_i "Edmund Husserl, Ideen I (1913)"
+  ancora husserl_ideen_i localizzatore "Ideas I, § 31"
+
+elemento premessa_descrizione :: premessa
+  dice "Per chiarire il senso di un fenomeno occorre descrivere le strutture dell'esperienza e il modo in cui l'oggetto si manifesta, anziché ridurlo subito a una spiegazione causale."
+  natura epistemica
+
+elemento argomento_intenzionalita :: argomento
+  dice "Se ogni esperienza è intenzionalmente diretta e presenta l'oggetto secondo modalità determinate, analizzare tali modalità rende esplicite strutture e significati dell'esperienza."
+  stato "ricostruzione metodologica; non dimostra che ogni spiegazione causale sia irrilevante"
+
+elemento tesi_intenzionalita :: tesi
+  dice "L'analisi fenomenologica può chiarire strutture essenziali dell'esperienza descrivendo la correlazione tra gli atti della coscienza e ciò che in essi si manifesta."
+  natura epistemica
+  stato "formulazione introduttiva della fenomenologia trascendentale husserliana"
+
+elemento concetto_mondo_vita :: concetto
+  dice "Il mondo della vita è l'orizzonte pratico e condiviso, già significativo, entro cui si svolgono l'esperienza quotidiana e le attività scientifiche."
+  natura definitoria
+  fonte "Edmund Husserl, Die Krisis der europäischen Wissenschaften (1936)"
+
+elemento premessa_orizzonte :: premessa
+  dice "Le idealizzazioni e le misurazioni scientifiche presuppongono pratiche, percezioni e significati del mondo della vita, anche quando li formalizzano."
+  natura epistemica
+  fonte "Edmund Husserl, Die Krisis der europäischen Wissenschaften (1936)"
+
+elemento argomento_mondo_vita :: argomento
+  dice "Se le scienze formalizzano un mondo già esperito e praticato, ricostruire il loro rapporto con il mondo della vita chiarisce il terreno di senso che le rende possibili."
+
+elemento tesi_mondo_vita :: tesi
+  dice "Il mondo della vita è un orizzonte di senso pre-teorico presupposto dalle scienze, non un'alternativa empirica alle loro spiegazioni."
+  natura epistemica
+  stato "tesi di Husserl nella riflessione tarda; il suo rapporto con la scienza resta interpretabile"
+
+elemento obiezione_costituzione :: obiezione
+  dice "Se il senso degli oggetti è analizzato in relazione agli atti della coscienza, resta da chiarire come la fenomenologia eviti di ridurre il mondo a una costruzione privata del soggetto."
+  natura epistemica
+
+elemento risposta_intersoggettivita :: risposta
+  dice "Husserl analizza l'intersoggettività e la costituzione di un mondo comune; resta discusso se questa risposta superi pienamente le obiezioni di idealismo."
+  stato "risposta interna alla tradizione, non soluzione conclusiva"
+  fonte "Edmund Husserl, Cartesianische Meditationen (1931)"
+
+elemento concetto_corpo :: concetto
+  dice "Nella fenomenologia incarnata, il corpo vissuto non è soltanto un oggetto fisico: è il punto di vista pratico e percettivo da cui il mondo si manifesta."
+  natura definitoria
+  fonte "Maurice Merleau-Ponty, Phénoménologie de la perception (1945)"
+
+elemento premessa_percezione :: premessa
+  dice "La percezione è situata e corporea: le possibilità di movimento e la prospettiva del soggetto contribuiscono a ciò che può apparire."
+  natura descrittiva
+  fonte "Maurice Merleau-Ponty, Phénoménologie de la perception (1945)"
+
+elemento argomento_corpo :: argomento
+  dice "Se la percezione dipende dalle capacità e dalla posizione del corpo vissuto, il corpo è una condizione del manifestarsi del mondo e non un elemento esterno all'esperienza."
+
+elemento tesi_corpo :: tesi
+  dice "La percezione del mondo è incarnata: il corpo vissuto contribuisce costitutivamente alla prospettiva e alle possibilità pratiche dell'esperienza."
+  natura epistemica
+  stato "sviluppo merleau-pontiano; non va attribuito senza distinzioni a ogni fenomenologo"
+
+elemento scenario_percezione :: scenario
+  dice "Un oggetto visto da una prospettiva parziale mantiene lati non attualmente percepiti, che possono manifestarsi quando l'osservatore si muove."
+  natura descrittiva
+
+elemento caso_prospettiva :: caso
+  dice "Si consideri una tazza osservata da un solo lato: il lato nascosto è atteso come parte dello stesso oggetto, ma può sorprendere o smentire l'aspettativa."
+  forma_caso schematico
+  nota "Esempio percettivo schematico, non prova autonoma della teoria."
+
+elemento obiezione_metodo :: obiezione
+  dice "Descrizioni in prima persona possono dipendere dal linguaggio, dalle aspettative e dal contesto culturale; non è ovvio che isolino strutture universali o neutrali."
+  natura epistemica
+
+elemento risposta_rivedibilita :: risposta
+  dice "Il confronto tra descrizioni, variazioni immaginative e prospettive intersoggettive può rendere espliciti alcuni presupposti, ma non garantisce da solo universalità o neutralità."
+  stato "risposta metodologica limitata"
+
+elemento conseguenza_metodo :: conseguenza
+  dice "La fenomenologia può integrare l'indagine empirica chiarendo strutture e significati dell'esperienza, senza sostituire automaticamente le spiegazioni scientifiche."
+
+relazione definisce concetto_intenzionalita -> tesi_intenzionalita
+relazione presuppone tesi_intenzionalita -> concetto_intenzionalita
+relazione presuppone tesi_intenzionalita -> metodo_epoche
+relazione premessa_di premessa_descrizione -> argomento_intenzionalita
+relazione sostiene argomento_intenzionalita -> tesi_intenzionalita
+relazione contesta obiezione_metodo -> tesi_intenzionalita
+relazione risponde_a risposta_rivedibilita -> obiezione_metodo
+relazione affronta risposta_rivedibilita -> caso_prospettiva
+relazione presuppone tesi_mondo_vita -> concetto_mondo_vita
+relazione premessa_di premessa_orizzonte -> argomento_mondo_vita
+relazione sostiene argomento_mondo_vita -> tesi_mondo_vita
+relazione collocata_in tesi_mondo_vita -> contesto
+relazione contesta obiezione_costituzione -> tesi_intenzionalita
+relazione risponde_a risposta_intersoggettivita -> obiezione_costituzione
+relazione affronta risposta_intersoggettivita -> caso_prospettiva
+relazione definisce concetto_corpo -> tesi_corpo
+relazione premessa_di premessa_percezione -> argomento_corpo
+relazione sostiene argomento_corpo -> tesi_corpo
+relazione variante_di tesi_corpo -> tesi_intenzionalita
+relazione mette_alla_prova caso_prospettiva -> tesi_intenzionalita
+relazione mette_alla_prova caso_prospettiva -> tesi_corpo
+relazione illustra scenario_percezione -> caso_prospettiva
+relazione produce tesi_intenzionalita -> conseguenza_metodo
+relazione produce tesi_mondo_vita -> conseguenza_metodo

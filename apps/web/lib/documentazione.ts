@@ -183,6 +183,7 @@ export const NATURA_SPIEGA: Record<Natura, string> = {
   contesto: "il contesto storico o intellettuale in cui una teoria nasce o viene discussa",
   fatto: "un'affermazione descrittiva sul mondo collegata alla teoria",
   concetto: "un concetto usato o definito dalla teoria",
+  metodo: "una procedura o pratica usata per descrivere o indagare un fenomeno",
   tesi: "un'affermazione centrale della teoria",
   premessa: "un'affermazione che un argomento usa come punto di partenza",
   argomento: "un insieme di ragioni che sostiene una tesi o una conclusione",

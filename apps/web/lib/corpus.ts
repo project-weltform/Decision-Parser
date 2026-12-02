@@ -23,12 +23,18 @@ import {
   ALL_SUSPECT_CODES,
   DIMENSIONI,
   TIPI_CASO,
+  analyzePhilosophy,
   findingTitle,
   validate,
   type Dimensione,
   type Finding,
   type FindingCode,
   type FindingKind,
+  type PhilosophyElementKind,
+  type PhilosophyFinding,
+  type PhilosophyRelationKind,
+  type PhilosophyRelationOutcome,
+  type PhilosophyRelationStrength,
   type ParseResult,
   type Ragionamento,
   type Report,
@@ -151,6 +157,32 @@ export interface ObiezioneCorpus extends Objection {
   casoTitolo: string | null;
 }
 
+export interface CasoFilosoficoCorpus {
+  id: string;
+  file: string;
+  titolo: string | null;
+  elementi: number;
+  relazioni: number;
+  perTipoElemento: Record<string, number>;
+  perTipoRelazione: Record<string, number>;
+  perEsito: Record<string, number>;
+  perForza: Record<string, number>;
+  rilievi: PhilosophyFinding[];
+}
+
+export interface CorpusFilosofico {
+  casi: CasoFilosoficoCorpus[];
+  illeggibili: Array<{ id: string; file: string; errore: CatalogError }>;
+  elementi: number;
+  relazioni: number;
+  rilieviStrutturali: number;
+  promemoria: number;
+  perTipoElemento: Record<string, number>;
+  perTipoRelazione: Record<string, number>;
+  perEsito: Record<string, number>;
+  perForza: Record<string, number>;
+}
+
 export interface Corpus {
   /** solo i casi leggibili, in ordine di file */
   casi: CasoCorpus[];
@@ -174,6 +206,8 @@ export interface Corpus {
   obiezioni: ObiezioneCorpus[];
   /** gli obiettivi che nessuna alternativa valuta, con il caso */
   obiettiviNonValutati: Array<{ casoId: string; obiettivo: string; riga: number | null }>;
+  /** statistiche del profilo filosofico, non sommate ai reperti decisionali */
+  filosofia: CorpusFilosofico;
 }
 
 // ---------- la data del caso, ricavata dal testo ----------
@@ -215,6 +249,172 @@ export function periodo(anni: number[] | null): string | null {
 export type CasoGrezzo =
   | { id: string; file: string; esito: ParseResult }
   | { id: string; file: string; errore: CatalogError };
+
+const TIPI_ELEMENTO_FILOSOFICO: PhilosophyElementKind[] = [
+  "contesto",
+  "fatto",
+  "scenario",
+  "concetto",
+  "metodo",
+  "assunzione",
+  "tesi",
+  "premessa",
+  "argomento",
+  "obiezione",
+  "risposta",
+  "conseguenza",
+  "caso",
+];
+
+const TIPI_RELAZIONE_FILOSOFICA: PhilosophyRelationKind[] = [
+  "definisce",
+  "presuppone",
+  "premessa_di",
+  "sostiene",
+  "contesta",
+  "risponde_a",
+  "affronta",
+  "illustra",
+  "mette_alla_prova",
+  "collocata_in",
+  "produce",
+  "variante_di",
+];
+
+const ESITI_RELAZIONE_FILOSOFICA: PhilosophyRelationOutcome[] = [
+  "aperta",
+  "attenuata",
+  "superata",
+  "non_valutata",
+];
+
+const FORZE_RELAZIONE_FILOSOFICA: PhilosophyRelationStrength[] = [
+  "forte",
+  "debole",
+  "contestata",
+];
+
+function conteggiVuoti(keys: readonly string[], nonDichiarato?: string): Record<string, number> {
+  return Object.fromEntries(
+    [...keys, ...(nonDichiarato ? [nonDichiarato] : [])].map((key) => [key, 0])
+  );
+}
+
+function contaValori(
+  keys: readonly string[],
+  valori: Array<string | null | undefined>,
+  nonDichiarato?: string
+): Record<string, number> {
+  const conteggi = conteggiVuoti(keys, nonDichiarato);
+  for (const valore of valori) {
+    const key = valore ?? nonDichiarato;
+    if (key !== undefined) conteggi[key] = (conteggi[key] ?? 0) + 1;
+  }
+  return conteggi;
+}
+
+function aggregaConteggi(
+  casi: CasoFilosoficoCorpus[],
+  chiave: "perTipoElemento" | "perTipoRelazione" | "perEsito" | "perForza",
+  keys: readonly string[],
+  nonDichiarato?: string
+): Record<string, number> {
+  const conteggi = conteggiVuoti(keys, nonDichiarato);
+  for (const caso of casi) {
+    for (const [key, count] of Object.entries(caso[chiave])) {
+      conteggi[key] = (conteggi[key] ?? 0) + count;
+    }
+  }
+  return conteggi;
+}
+
+/** Aggrega i documenti filosofici separatamente dal corpus decisionale. */
+export function costruisciCorpusFilosofico(grezzi: CasoGrezzo[]): CorpusFilosofico {
+  const casi: CasoFilosoficoCorpus[] = [];
+  const illeggibili: CorpusFilosofico["illeggibili"] = [];
+
+  for (const grezzo of grezzi) {
+    if ("errore" in grezzo) {
+      illeggibili.push({ id: grezzo.id, file: grezzo.file, errore: grezzo.errore });
+      continue;
+    }
+    if (!grezzo.esito.ok) {
+      illeggibili.push({
+        id: grezzo.id,
+        file: grezzo.file,
+        errore: {
+          line: grezzo.esito.errore.line,
+          message: grezzo.esito.errore.message,
+          hint: grezzo.esito.errore.hint,
+        },
+      });
+      continue;
+    }
+
+    const rag = grezzo.esito.ragionamento;
+    if (rag.profilo !== "filosofia") continue;
+    const relazioni = rag.relazioniFilosofiche ?? [];
+    casi.push({
+      id: grezzo.id,
+      file: grezzo.file,
+      titolo: rag.titolo,
+      elementi: rag.elementi.length,
+      relazioni: relazioni.length,
+      perTipoElemento: contaValori(
+        TIPI_ELEMENTO_FILOSOFICO,
+        rag.elementi.map((elemento) => elemento.natura)
+      ),
+      perTipoRelazione: contaValori(
+        TIPI_RELAZIONE_FILOSOFICA,
+        relazioni.map((relazione) => relazione.tipo)
+      ),
+      perEsito: contaValori(
+        ESITI_RELAZIONE_FILOSOFICA,
+        relazioni
+          .filter((relazione) => relazione.tipo === "risponde_a" || relazione.tipo === "mette_alla_prova")
+          .map((relazione) => relazione.outcome),
+        "non_dichiarato"
+      ),
+      perForza: contaValori(
+        FORZE_RELAZIONE_FILOSOFICA,
+        relazioni
+          .filter((relazione) => relazione.tipo === "sostiene" || relazione.tipo === "contesta")
+          .map((relazione) => relazione.strength),
+        "non_dichiarata"
+      ),
+      rilievi: analyzePhilosophy(rag),
+    });
+  }
+
+  const perTipoElemento = aggregaConteggi(casi, "perTipoElemento", TIPI_ELEMENTO_FILOSOFICO);
+  const perTipoRelazione = aggregaConteggi(casi, "perTipoRelazione", TIPI_RELAZIONE_FILOSOFICA);
+  const perEsito = aggregaConteggi(
+    casi,
+    "perEsito",
+    ESITI_RELAZIONE_FILOSOFICA,
+    "non_dichiarato"
+  );
+  const perForza = aggregaConteggi(
+    casi,
+    "perForza",
+    FORZE_RELAZIONE_FILOSOFICA,
+    "non_dichiarata"
+  );
+  const rilievi = casi.flatMap((caso) => caso.rilievi);
+
+  return {
+    casi,
+    illeggibili,
+    elementi: casi.reduce((total, caso) => total + caso.elementi, 0),
+    relazioni: casi.reduce((total, caso) => total + caso.relazioni, 0),
+    rilieviStrutturali: rilievi.filter((finding) => finding.category === "strutturale").length,
+    promemoria: rilievi.filter((finding) => finding.category === "promemoria").length,
+    perTipoElemento,
+    perTipoRelazione,
+    perEsito,
+    perForza,
+  };
+}
 
 function vuotoPerDimensione(): Record<Dimensione, number> {
   return { reality: 0, context: 0, scenario: 0, problem: 0, decision: 0 };
@@ -279,7 +479,11 @@ function casoInErrore(id: string, file: string, errore: CatalogError): CasoCorpu
  * Le obiezioni si passano già lette: chi chiama sa se il registro era vuoto o
  * illeggibile, e la pagina deve poterlo dire.
  */
-export function costruisciCorpus(grezzi: CasoGrezzo[], obiezioni: Objection[] = []): Corpus {
+export function costruisciCorpus(
+  grezzi: CasoGrezzo[],
+  obiezioni: Objection[] = [],
+  filosoficiGrezzi: CasoGrezzo[] = []
+): Corpus {
   const casi: CasoCorpus[] = [];
   const illeggibili: CasoCorpus[] = [];
   const reperti: RepertoCorpus[] = [];
@@ -312,6 +516,7 @@ export function costruisciCorpus(grezzi: CasoGrezzo[], obiezioni: Objection[] = 
       continue;
     }
     const rag = g.esito.ragionamento;
+    if (rag.profilo === "filosofia") continue;
     const report = validate(rag);
 
     const perDimensione = vuotoPerDimensione();
@@ -430,6 +635,7 @@ export function costruisciCorpus(grezzi: CasoGrezzo[], obiezioni: Objection[] = 
     alternative: casi.reduce((n, c) => n + c.alternative, 0),
     obiezioni: obiezioniCorpus,
     obiettiviNonValutati,
+    filosofia: costruisciCorpusFilosofico(filosoficiGrezzi),
   };
 }
 

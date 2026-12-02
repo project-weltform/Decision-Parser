@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Decision Parser — corpus dei ragionamenti",
   description:
-    "Tutti i ragionamenti codificati come insieme: elementi, reperti, obiettivi non valutati, obiezioni raccolte e accesso ai dati in forma strutturata.",
+    "I profili decisionali e filosofici come insiemi distinti: elementi, reperti, relazioni, rilievi e accesso ai dati in forma strutturata.",
 };
 
 /** «12» o «a 2 cifre con lo zero», per tenere le colonne di numeri allineate. */
@@ -79,8 +79,8 @@ export default async function Corpus() {
       <nav className="doc-indice" aria-label="indice del corpus">
         <p className="occhiello">corpus</p>
         <p className="doc-introduzione">
-          Tutti i ragionamenti codificati come un insieme solo: i casi, i reperti, i conteggi,
-          le obiezioni e i dati.
+          I ragionamenti del catalogo organizzati in due profili distinti: decisioni, ricostruzioni
+          filosofiche, reperti, conteggi e dati.
         </p>
         <ol className="doc-indice-elenco">
           <li>
@@ -90,26 +90,32 @@ export default async function Corpus() {
             <span className="doc-indice-nota">i casi, con i loro numeri</span>
           </li>
           <li>
+            <a href="#filosofia">
+              <span className="doc-num">2</span> profilo filosofico
+            </a>
+            <span className="doc-indice-nota">conteggi e analisi, separati dalle decisioni</span>
+          </li>
+          <li>
             <a href="#reperti">
-              <span className="doc-num">2</span> reperti
+              <span className="doc-num">3</span> reperti
             </a>
             <span className="doc-indice-nota">filtrabili per codice, famiglia, caso, dimensione</span>
           </li>
           <li>
             <a href="#conteggi">
-              <span className="doc-num">3</span> conteggi
+              <span className="doc-num">4</span> conteggi
             </a>
             <span className="doc-indice-nota">lacune, fallacie, codici assenti, stantii</span>
           </li>
           <li>
             <a href="#obiezioni">
-              <span className="doc-num">4</span> obiezioni
+              <span className="doc-num">5</span> obiezioni
             </a>
             <span className="doc-indice-nota">le voci umane raccolte</span>
           </li>
           <li>
             <a href="#dati">
-              <span className="doc-num">5</span> i dati
+              <span className="doc-num">6</span> i dati
             </a>
             <span className="doc-indice-nota">il corpus in forma strutturata</span>
           </li>
@@ -128,10 +134,10 @@ export default async function Corpus() {
           <p className="occhiello">ragio · corpus</p>
           <h1>I ragionamenti codificati</h1>
           <p className="doc-sommario">
-            Il catalogo letto come insieme di reperti e non come elenco di casi. Qui un ricercatore
-            può vedere, per esempio, tutti i <code>prescrittivo_da_descrittivo</code> del corpus, o
-            quanti obiettivi nessuna alternativa valuta. I numeri sono conteggi: dicono che cosa il
-            corpus contiene, non quanto valgono i suoi casi.
+            Il catalogo letto come insieme di dati, con conteggi distinti per profilo. Qui un
+            ricercatore può esplorare i reperti decisionali oppure le relazioni e i rilievi delle
+            ricostruzioni filosofiche. I numeri descrivono che cosa contiene il corpus, non quanto
+            valgono i suoi casi.
           </p>
         </header>
 
@@ -284,9 +290,178 @@ export default async function Corpus() {
           ) : null}
         </section>
 
-        {/* ============================ 2. I REPERTI ============================ */}
+        {/* ============================ 2. IL PROFILO FILOSOFICO ============================ */}
+        <section id="filosofia" className="doc-sezione">
+          <p className="doc-lettore">parte 2 · ricostruzioni filosofiche, conteggiate a parte</p>
+          <h2>Profilo filosofico</h2>
+          <p>
+            Questi documenti rappresentano teorie e argomenti come grafi. I loro elementi, relazioni
+            e rilievi non entrano nei conteggi decisionali qui sotto: sono strutture diverse e non
+            vanno sommate come se fossero lo stesso tipo di dato.
+          </p>
+          <ul className="corpus-conteggi" aria-label="totali del profilo filosofico">
+            {[
+              ["casi leggibili", corpus.filosofia.casi.length],
+              ["elementi", corpus.filosofia.elementi],
+              ["relazioni", corpus.filosofia.relazioni],
+              ["rilievi strutturali", corpus.filosofia.rilieviStrutturali],
+              ["promemoria", corpus.filosofia.promemoria],
+            ].map(([label, count]) => (
+              <li key={label}>
+                <span>{label}</span>
+                <span className="corpus-conteggio-num">{count}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h3>Elementi e relazioni per tipo</h3>
+          <p>
+            Le distribuzioni descrivono le scelte di modellazione presenti nei documenti, non la
+            rilevanza o la correttezza filosofica dei tipi.
+          </p>
+          <div className="corpus-tabella-scorri">
+            <table className="doc-tabella">
+              <thead>
+                <tr>
+                  <th>tipo di elemento</th>
+                  <th className="corpus-num">conteggio</th>
+                  <th>tipo di relazione</th>
+                  <th className="corpus-num">conteggio</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Array.from({
+                  length: Math.max(
+                    Object.keys(corpus.filosofia.perTipoElemento).length,
+                    Object.keys(corpus.filosofia.perTipoRelazione).length
+                  ),
+                }).map((_, index) => {
+                  const elemento = Object.entries(corpus.filosofia.perTipoElemento)[index];
+                  const relazione = Object.entries(corpus.filosofia.perTipoRelazione)[index];
+                  return (
+                    <tr key={elemento?.[0] ?? relazione?.[0]}>
+                      <td>
+                        <code>{elemento?.[0].replaceAll("_", " ") ?? "—"}</code>
+                      </td>
+                      <td className="corpus-num">{elemento?.[1] ?? "—"}</td>
+                      <td>
+                        <code>{relazione?.[0].replaceAll("_", " ") ?? "—"}</code>
+                      </td>
+                      <td className="corpus-num">{relazione?.[1] ?? "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Esiti e forza dichiarati</h3>
+          <div className="corpus-tabella-scorri">
+            <table className="doc-tabella">
+              <thead>
+                <tr>
+                  <th>esito delle risposte/prove</th>
+                  <th className="corpus-num">conteggio</th>
+                  <th>forza di sostegni/obiezioni</th>
+                  <th className="corpus-num">conteggio</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Array.from({
+                  length: Math.max(
+                    Object.keys(corpus.filosofia.perEsito).length,
+                    Object.keys(corpus.filosofia.perForza).length
+                  ),
+                }).map((_, index) => {
+                  const esito = Object.entries(corpus.filosofia.perEsito)[index];
+                  const forza = Object.entries(corpus.filosofia.perForza)[index];
+                  return (
+                    <tr key={esito?.[0] ?? forza?.[0]}>
+                      <td>
+                        <code>{esito?.[0].replaceAll("_", " ") ?? "—"}</code>
+                      </td>
+                      <td className="corpus-num">{esito?.[1] ?? "—"}</td>
+                      <td>
+                        <code>{forza?.[0].replaceAll("_", " ") ?? "—"}</code>
+                      </td>
+                      <td className="corpus-num">{forza?.[1] ?? "—"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="doc-nota">
+            «Non dichiarato» è contato esplicitamente: l&apos;assenza di un esito o di una forza
+            non viene interpretata come un valore implicito.
+          </p>
+
+          <h3>Documenti filosofici</h3>
+          {corpus.filosofia.casi.length === 0 ? (
+            <p className="corpus-vuoto">Nessun documento filosofico leggibile nel catalogo.</p>
+          ) : (
+            <div className="corpus-tabella-scorri">
+              <table className="doc-tabella">
+                <thead>
+                  <tr>
+                    <th>documento</th>
+                    <th className="corpus-num">elementi</th>
+                    <th className="corpus-num">relazioni</th>
+                    <th className="corpus-num">strutturali</th>
+                    <th className="corpus-num">promemoria</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {corpus.filosofia.casi.map((caso) => (
+                    <tr key={caso.id}>
+                      <td>
+                        <Link href={`/?caso=${encodeURIComponent(caso.id)}`}>
+                          {caso.titolo ?? caso.id}
+                        </Link>
+                        <small className="corpus-conteggio-nota">{caso.file}</small>
+                      </td>
+                      <td className="corpus-num">{caso.elementi}</td>
+                      <td className="corpus-num">{caso.relazioni}</td>
+                      <td className="corpus-num">
+                        {caso.rilievi.filter((finding) => finding.category === "strutturale").length}
+                      </td>
+                      <td className="corpus-num">
+                        {caso.rilievi.filter((finding) => finding.category === "promemoria").length}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <p className="doc-nota">
+            I rilievi strutturali indicano passaggi non esplicitati nel grafo; i promemoria invitano
+            a rivedere elementi isolati o senza fonti dichiarate. Nessuno dei due stabilisce se una
+            tesi sia vera o un argomento valido. Per esplorare gli elementi e le relazioni di un
+            caso, aprire il documento dalla tabella.
+          </p>
+          {corpus.filosofia.illeggibili.length > 0 ? (
+            <>
+              <h3>Documenti filosofici non leggibili</h3>
+              <ul className="corpus-illeggibili">
+                {corpus.filosofia.illeggibili.map((caso) => (
+                  <li key={caso.id}>
+                    <code>{caso.file}</code>
+                    <span>
+                      {caso.errore.line ? `riga ${caso.errore.line}: ` : ""}
+                      {caso.errore.message}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </section>
+
+        {/* ============================ 3. I REPERTI ============================ */}
         <section id="reperti" className="doc-sezione">
-          <p className="doc-lettore">parte 2 · i reperti come insieme</p>
+          <p className="doc-lettore">parte 3 · i reperti come insieme</p>
           <h2>Reperti</h2>
           <p>
             Tutti i reperti di tutti i casi leggibili, in un solo posto. Si filtrano per codice, per
@@ -313,9 +488,9 @@ export default async function Corpus() {
           />
         </section>
 
-        {/* ============================ 3. I CONTEGGI ============================ */}
+        {/* ============================ 4. I CONTEGGI ============================ */}
         <section id="conteggi" className="doc-sezione">
-          <p className="doc-lettore">parte 3 · che cosa dice il corpus, contato</p>
+          <p className="doc-lettore">parte 4 · che cosa dice il corpus decisionale, contato</p>
           <h2>Conteggi d&apos;insieme</h2>
           <p>
             I conteggi per leggere il corpus. Non c&apos;è un totale, non c&apos;è una media e non
@@ -473,9 +648,9 @@ export default async function Corpus() {
           </ul>
         </section>
 
-        {/* ============================ 4. LE OBIEZIONI ============================ */}
+        {/* ============================ 5. LE OBIEZIONI ============================ */}
         <section id="obiezioni" className="doc-sezione">
-          <p className="doc-lettore">parte 4 · le voci umane, raccolte</p>
+          <p className="doc-lettore">parte 5 · le voci umane, raccolte</p>
           <h2>Obiezioni</h2>
           <p>
             Le obiezioni scritte dall&apos;interfaccia, lette come insieme: caso, elemento, autore e
@@ -521,9 +696,9 @@ export default async function Corpus() {
           )}
         </section>
 
-        {/* ============================ 5. I DATI ============================ */}
+        {/* ============================ 6. I DATI ============================ */}
         <section id="dati" className="doc-sezione">
-          <p className="doc-lettore">parte 5 · per trattare il corpus con altri strumenti</p>
+          <p className="doc-lettore">parte 6 · per trattare il corpus con altri strumenti</p>
           <h2>I dati</h2>
           <p>
             Tutto ciò che questa pagina mostra è disponibile anche in forma strutturata, perché un
@@ -536,11 +711,14 @@ export default async function Corpus() {
             </a>
             <span className="corpus-conteggio-nota">JSON · nessuna cache</span>
           </p>
-          <p>Il documento contiene:</p>
+          <p>
+            Le proprietà preesistenti descrivono il profilo decisionale; il profilo filosofico è
+            raccolto separatamente in <code>filosofia</code>.
+          </p>
           <ul className="doc-elenco">
             <li>
-              <code>conteggi</code> — casi, casi illeggibili, elementi, reperti, stantii, obiezioni,
-              obiettivi, alternative;
+              <code>conteggi</code> — conteggi decisionali: casi, elementi, reperti, stantii,
+              obiezioni, obiettivi e alternative;
             </li>
             <li>
               <code>casi</code> — un record per caso leggibile, con titolo, id, file, tipo, decisore,
@@ -571,6 +749,10 @@ export default async function Corpus() {
             <li>
               <code>obiettiviNonValutati</code> e <code>obiezioni</code> — gli obiettivi senza
               alternativa che li valuti, e le voci umane con autore e data.
+            </li>
+            <li>
+              <code>filosofia</code> — casi filosofici, elementi e relazioni per tipo, esiti, forze
+              dichiarate e rilievi; resta separato dai conteggi decisionali.
             </li>
           </ul>
           <p className="doc-nota">

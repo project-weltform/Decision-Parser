@@ -323,6 +323,30 @@ export default async function Documentazione() {
             lo strumento segnala.
           </p>
 
+          <h3>Due profili, due tipi di analisi</h3>
+          <p>
+            Il profilo decisionale descrive un processo di scelta attraverso le cinque dimensioni
+            qui sopra. Il profilo filosofico, attivato da <code>filosofia</code>, ricostruisce invece
+            una teoria come grafo esplicito di contesti, concetti, metodi, tesi, argomenti, obiezioni,
+            risposte e casi, collegati da relazioni nominate. I suoi conteggi e controlli restano
+            separati da quelli decisionali.
+          </p>
+          <p>
+            Nell&apos;editor il profilo filosofico distingue ricostruzione e attribuzione, conserva
+            note, fonti e ancore testuali, e permette di dichiarare esito e forza di alcune relazioni.
+            Per esempio, una risposta a un&apos;obiezione può avere esito <code>aperta</code> o{" "}
+            <code>superata</code>; il parser controlla che la sintassi e i collegamenti siano
+            espliciti, ma non decide se una risposta sia filosoficamente convincente.
+          </p>
+          <p>
+            L&apos;analisi filosofica segnala lacune nella struttura dichiarata — per esempio una
+            tesi senza argomento collegato — e promemoria da rivedere, senza trasformarli in voti
+            sulla verità delle tesi o sulla validità degli argomenti. La pagina{" "}
+            <Link href="/corpus#filosofia">corpus filosofico</Link> mostra conteggi distinti per
+            elementi, relazioni, esiti, forze e rilievi; per una ricostruzione concreta si può{" "}
+            <Link href="/?caso=filosofia%2Ffenomenologia">aprire il caso sulla fenomenologia</Link>.
+          </p>
+
           <h3>Che cosa non fa</h3>
           <p className="doc-enfasi">
             Ragio non dà un voto sulla bontà della decisione, e non ne darà mai uno.

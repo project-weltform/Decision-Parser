@@ -8,6 +8,7 @@ export interface PhilosophyFinding {
     | "argomento_senza_premesse"
     | "assunzione_non_integrata"
     | "obiezione_senza_risposta"
+    | "risposta_con_esito_non_conclusivo"
     | "copertura_risposta_non_dichiarata"
     | "fatto_senza_fonte";
   title: string;
@@ -145,6 +146,16 @@ export function analyzePhilosophy(ragionamento: Ragionamento): PhilosophyFinding
     const replies = relazioni("risponde_a").filter(
       (relation) => relation.a === objectionId && elementi.get(relation.da)?.natura === "risposta"
     );
+    for (const reply of replies) {
+      if (reply.outcome === null || reply.outcome === undefined || reply.outcome === "superata") continue;
+      findings.push({
+        code: "risposta_con_esito_non_conclusivo",
+        title: "Esito della risposta da rivedere",
+        detail: `La risposta «${reply.da}» è collegata all'obiezione, ma il suo esito è marcato «${reply.outcome}».`,
+        elementIds: [reply.da, objectionId],
+        category: "promemoria",
+      });
+    }
     if (replies.length === 0) {
       findings.push({
         code: "obiezione_senza_risposta",

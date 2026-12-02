@@ -73,11 +73,14 @@ export function parse(source: string): ParseResult {
     if (!parsed.ok) return { ok: false, errore: parsed.errore, ast: null };
     const ragionamento: Ragionamento = {
       profilo: "filosofia",
+      filosofia: parsed.filosofia,
       ambito: parsed.filosofia.scope,
       relazioniFilosofiche: parsed.filosofia.relations.map((r): RelazioneFilosofica => ({
         tipo: r.kind,
         da: r.from,
         a: r.to,
+        outcome: r.outcome,
+        strength: r.strength,
         line: r.line,
       })),
       titolo: parsed.filosofia.title,
@@ -95,7 +98,7 @@ export function parse(source: string): ParseResult {
         fonteUrl: e.sources[0]?.url ?? null,
         fonti: e.sources.map((s) => ({ titolo: s.title, url: s.url })),
         naturaEnunciato: e.assertionKind as NaturaEnunciato | null,
-        stato: e.status,
+        stato: e.note,
         sostegno: null,
         scartata: null,
         valuta: [],
@@ -126,6 +129,7 @@ export function parse(source: string): ParseResult {
     "contesto",
     "fatto",
     "concetto",
+    "metodo",
     "tesi",
     "premessa",
     "argomento",

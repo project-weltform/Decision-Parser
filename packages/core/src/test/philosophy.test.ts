@@ -7,12 +7,13 @@ import { print } from "../print.js";
 import { validate } from "../validator.js";
 import { analyzePhilosophy } from "../analyze-philosophy.js";
 
-const SAMPLE = new URL("../../../../cases/utilitarismo-classico.ragio", import.meta.url);
+const SAMPLE = new URL("../../../../cases/filosofia/utilitarismo-classico.ragio", import.meta.url);
 const GNWT = new URL("../../../../cases/spazio-lavoro-neuronale-globale.ragio", import.meta.url);
 const IIT = new URL("../../../../cases/informazione-integrata-iit.ragio", import.meta.url);
 const CRITICAL_THEORY = new URL("../../../../cases/teoria-critica-contemporanea.ragio", import.meta.url);
 const TRANSHUMANISM = new URL("../../../../cases/transumanesimo.ragio", import.meta.url);
 const STRUCTURAL_REALISM = new URL("../../../../cases/realismo-strutturale.ragio", import.meta.url);
+const PHENOMENOLOGY = new URL("../../../../cases/filosofia/fenomenologia.ragio", import.meta.url);
 
 const MINIMO = `filosofia "Prova"
 ambito "Etica normativa"
@@ -54,9 +55,78 @@ elemento tesi :: tesi # nota
   const tesi = parsed.filosofia.elements[0];
   assert.equal(tesi.text, "testo # letterale");
   assert.deepEqual(tesi.sources, [
-    { title: "Fonte senza URL", url: null },
-    { title: "Fonte online", url: "https://example.org/ref" },
+    { id: "tesi_fonte_fonte_senza_url", title: "Fonte senza URL", url: null },
+    { id: "tesi_fonte_fonte_online", title: "Fonte online", url: "https://example.org/ref" },
   ]);
+});
+
+test("metodi, statuto, note e ancore restano distinti e fanno round-trip", () => {
+  const parsed = parse(`filosofia "Metodo"
+elemento epoche :: metodo
+  dice "Sospensione metodica dell'atteggiamento naturale."
+  statuto attribuita
+  attribuita_a "Edmund Husserl"
+  nota "Non è una negazione scettica."
+  fonte idee_i "Edmund Husserl, Ideen I (1913)"
+  ancora idee_i localizzatore "§ 31"
+elemento caso :: caso
+  forma_caso schematico
+  stato "esempio di compatibilità legacy"
+`);
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.elementi[0]?.natura, "metodo");
+  assert.equal(parsed.ragionamento.elementi[0]?.dimensione, "reality");
+  assert.equal(parsed.ragionamento.elementi[0]?.stato, "Non è una negazione scettica.");
+  assert.deepEqual(parsed.ragionamento.filosofia?.elements[0], {
+    id: "epoche",
+    kind: "metodo",
+    text: "Sospensione metodica dell'atteggiamento naturale.",
+    assertionKind: null,
+    reconstructionStatus: "attribuita",
+    attributedTo: "Edmund Husserl",
+    caseForm: null,
+    note: "Non è una negazione scettica.",
+    sources: [{ id: "idee_i", title: "Edmund Husserl, Ideen I (1913)", url: null }],
+    anchors: [{ sourceId: "idee_i", quote: null, locator: "§ 31" }],
+    line: 2,
+  });
+  assert.equal(parsed.ragionamento.filosofia?.elements[1]?.caseForm, "schematico");
+  assert.equal(parsed.ragionamento.filosofia?.elements[1]?.note, "esempio di compatibilità legacy");
+  assert.deepEqual(parsed.avvisi, []);
+
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.deepEqual(
+    roundTrip.ragionamento.filosofia?.elements.map(({ id, kind, reconstructionStatus, attributedTo, caseForm, note, sources, anchors }) => ({
+      id,
+      kind,
+      reconstructionStatus,
+      attributedTo,
+      caseForm,
+      note,
+      sources,
+      anchors,
+    })),
+    parsed.ragionamento.filosofia?.elements.map(({ id, kind, reconstructionStatus, attributedTo, caseForm, note, sources, anchors }) => ({
+      id,
+      kind,
+      reconstructionStatus,
+      attributedTo,
+      caseForm,
+      note,
+      sources,
+      anchors,
+    }))
+  );
+});
+
+test("segnala un'ancora priva di una fonte dichiarata", () => {
+  const parsed = parsePhilosophy(`filosofia "Ancore"
+elemento tesi :: tesi
+  ancora fonte_assente localizzatore "§ 4"
+`);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.avvisi.map(({ code }) => code), ["fonte_ancora_inesistente"]);
 });
 
 test("segnala i campi singoli duplicati ma conserva tutte le fonti", () => {
@@ -109,6 +179,77 @@ relazione sostiene argomento -> tesi
       line: 5,
     },
   ]);
+});
+
+test("esiti e forza delle relazioni sono tipizzati e fanno round-trip", () => {
+  const parsed = parsePhilosophy(`filosofia "Esiti"
+elemento risposta :: risposta
+elemento obiezione :: obiezione
+elemento argomento :: argomento
+elemento tesi :: tesi
+elemento caso :: caso
+relazione risponde_a risposta -> obiezione esito attenuata
+relazione sostiene argomento -> tesi forza debole
+relazione mette_alla_prova caso -> tesi esito non_valutata
+`);
+  assert.ok(parsed.ok);
+  assert.deepEqual(
+    parsed.filosofia.relations.map(({ kind, outcome, strength }) => ({ kind, outcome, strength })),
+    [
+      { kind: "risponde_a", outcome: "attenuata", strength: null },
+      { kind: "sostiene", outcome: null, strength: "debole" },
+      { kind: "mette_alla_prova", outcome: "non_valutata", strength: null },
+    ]
+  );
+  assert.deepEqual(parsed.avvisi, []);
+
+  const complete = parse(`filosofia "Esiti"
+elemento risposta :: risposta
+elemento obiezione :: obiezione
+elemento argomento :: argomento
+elemento tesi :: tesi
+relazione risponde_a risposta -> obiezione esito superata
+relazione sostiene argomento -> tesi forza contestata
+`);
+  assert.ok(complete.ok);
+  const roundTrip = parse(print(complete.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.deepEqual(
+    roundTrip.ragionamento.relazioniFilosofiche?.map(({ tipo, outcome, strength }) => ({
+      tipo,
+      outcome,
+      strength,
+    })),
+    [
+      { tipo: "risponde_a", outcome: "superata", strength: null },
+      { tipo: "sostiene", outcome: null, strength: "contestata" },
+    ]
+  );
+});
+
+test("segnala metadati ripetuti o incompatibili con il tipo di relazione", () => {
+  const parsed = parsePhilosophy(`filosofia "Metadati"
+elemento argomento :: argomento
+elemento tesi :: tesi
+elemento risposta :: risposta
+elemento obiezione :: obiezione
+relazione sostiene argomento -> tesi forza forte forza debole esito aperta
+relazione risponde_a risposta -> obiezione esito aperta esito attenuata
+`);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.avvisi.map(({ code }) => code), [
+    "metadato_relazione_duplicato",
+    "esito_relazione_non_compatibile",
+    "metadato_relazione_duplicato",
+  ]);
+  assert.equal(parsed.filosofia.relations[0]?.strength, "debole");
+  assert.equal(parsed.filosofia.relations[0]?.outcome, "aperta");
+  assert.equal(parsed.filosofia.relations[1]?.outcome, "attenuata");
+
+  const badOutcome = parsePhilosophy(`filosofia "Metadati"
+relazione risponde_a risposta -> obiezione esito incerto
+`);
+  assert.equal(badOutcome.ok, false);
 });
 
 test("rifiuta una relazione o un tipo di elemento non riconosciuto", () => {
@@ -292,6 +433,40 @@ test("la ricostruzione del transumanesimo separa autonomia, disuguaglianza e gov
   );
 });
 
+test("la ricostruzione fenomenologica distingue Husserl, Merleau-Ponty e le questioni aperte", () => {
+  const parsed = parse(readFileSync(PHENOMENOLOGY, "utf8"));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.equal(
+    parsed.ragionamento.titolo,
+    "Fenomenologia: intenzionalità, mondo della vita e corpo"
+  );
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "metodo_epoche"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_mondo_vita"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_corpo"));
+  assert.ok(parsed.ragionamento.relazioniFilosofiche?.some(
+    (relation) => relation.tipo === "variante_di" &&
+      relation.da === "tesi_corpo" &&
+      relation.a === "tesi_intenzionalita"
+  ));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(analyzePhilosophy(parsed.ragionamento), []);
+  const metodo = parsed.ragionamento.filosofia?.elements.find((element) => element.id === "metodo_epoche");
+  assert.equal(metodo?.kind, "metodo");
+  assert.equal(metodo?.reconstructionStatus, "attribuita");
+  assert.equal(metodo?.attributedTo, "Edmund Husserl");
+  assert.deepEqual(metodo?.anchors, [
+    { sourceId: "husserl_ideen_i", quote: null, locator: "Ideas I, § 31" },
+  ]);
+
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.equal(
+    roundTrip.ragionamento.relazioniFilosofiche?.length,
+    parsed.ragionamento.relazioniFilosofiche?.length
+  );
+});
+
 test("il realismo strutturale distingue la tesi epistemica da quella ontica", () => {
   const parsed = parse(readFileSync(STRUCTURAL_REALISM, "utf8"));
   assert.ok(parsed.ok);
@@ -425,4 +600,42 @@ test("l'analisi filosofica segnala lacune del grafo senza giudicare il contenuto
     ]
   );
   assert.deepEqual(analyzePhilosophy({ ...parsed.ragionamento, profilo: undefined }), []);
+});
+
+test("l'esito non conclusivo di una risposta produce un promemoria, non un giudizio", () => {
+  const parsed = parse(`filosofia "Risposta aperta"
+elemento obiezione :: obiezione
+elemento tesi :: tesi
+elemento risposta :: risposta
+relazione contesta obiezione -> tesi
+relazione risponde_a risposta -> obiezione esito aperta
+`);
+  assert.ok(parsed.ok);
+  const findings = analyzePhilosophy(parsed.ragionamento).filter(
+    (finding) => finding.code === "risposta_con_esito_non_conclusivo"
+  );
+  assert.deepEqual(findings, [
+    {
+      code: "risposta_con_esito_non_conclusivo",
+      title: "Esito della risposta da rivedere",
+      detail: "La risposta «risposta» è collegata all'obiezione, ma il suo esito è marcato «aperta».",
+      elementIds: ["risposta", "obiezione"],
+      category: "promemoria",
+    },
+  ]);
+
+  const superata = parse(`filosofia "Risposta superata"
+elemento obiezione :: obiezione
+elemento tesi :: tesi
+elemento risposta :: risposta
+relazione contesta obiezione -> tesi
+relazione risponde_a risposta -> obiezione esito superata
+`);
+  assert.ok(superata.ok);
+  assert.equal(
+    analyzePhilosophy(superata.ragionamento).some(
+      (finding) => finding.code === "risposta_con_esito_non_conclusivo"
+    ),
+    false
+  );
 });

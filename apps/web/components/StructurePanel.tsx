@@ -421,7 +421,10 @@ function Contesto({
                 <ul className="rifi">
                   {relazioniInUscita.map((relation, index) => (
                     <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
-                      <span className="relazione-tipo">{relation.tipo} →</span>
+                      <span className="relazione-tipo">
+                        {relation.tipo} →{relation.outcome ? ` esito: ${relation.outcome}` : ""}
+                        {relation.strength ? ` · forza: ${relation.strength}` : ""}
+                      </span>
                       <Rif id={relation.a} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
                     </li>
                   ))}
@@ -434,7 +437,11 @@ function Contesto({
                 <ul className="rifi">
                   {relazioniInEntrata.map((relation, index) => (
                     <li key={`${relation.tipo}-${relation.da}-${relation.a}-${index}`}>
-                      <span className="relazione-tipo">← {relation.tipo}</span>
+                      <span className="relazione-tipo">
+                        ← {relation.tipo}
+                        {relation.outcome ? ` · esito: ${relation.outcome}` : ""}
+                        {relation.strength ? ` · forza: ${relation.strength}` : ""}
+                      </span>
                       <Rif id={relation.da} byId={byId} repertiPer={repertiPer} onSeleziona={onSeleziona} />
                     </li>
                   ))}
