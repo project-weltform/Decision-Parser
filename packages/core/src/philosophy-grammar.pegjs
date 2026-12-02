@@ -48,7 +48,7 @@ AssertionKind
   = k:("descrittiva" / "normativa" / "definitoria" / "metafisica" / "epistemica" / "valutativa") !IdChar { return k; }
 
 RelationKind
-  = k:("definisce" / "presuppone" / "premessa_di" / "sostiene" / "contesta" / "risponde_a"
+  = k:("definisce" / "presuppone" / "premessa_di" / "sostiene" / "contesta" / "risponde_a" / "affronta"
       / "illustra" / "mette_alla_prova" / "collocata_in" / "produce" / "variante_di") !IdChar { return k; }
 
 Url

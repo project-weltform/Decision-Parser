@@ -1,7 +1,11 @@
 import type { Ragionamento } from "./model.js";
 
 export interface PhilosophyFinding {
-  code: "argomento_senza_premesse" | "assunzione_non_integrata" | "copertura_risposta_non_dichiarata";
+  code:
+    | "argomento_senza_premesse"
+    | "assunzione_non_integrata"
+    | "obiezione_senza_risposta"
+    | "copertura_risposta_non_dichiarata";
   title: string;
   detail: string;
   elementIds: string[];
@@ -55,26 +59,43 @@ export function analyzePhilosophy(ragionamento: Ragionamento): PhilosophyFinding
     casesForThesis.set(relation.a, cases);
   }
 
-  for (const reply of relazioni("risponde_a")) {
-    if (elementi.get(reply.da)?.natura !== "risposta") continue;
-    const objection = elementi.get(reply.a);
-    if (objection?.natura !== "obiezione") continue;
-    const relatedTheses = relazioni("contesta")
-      .filter((relation) => relation.da === objection.id)
-      .map((relation) => relation.a)
-      .filter((thesis) => casesForThesis.has(thesis));
-    const cases = relatedTheses.flatMap((thesis) => casesForThesis.get(thesis) ?? []);
-    const explicitlyCovered = new Set(
-      relazioni("risponde_a").filter((relation) => relation.da === reply.da).map((relation) => relation.a)
+  const thesesByObjection = new Map<string, Set<string>>();
+  for (const challenge of relazioni("contesta")) {
+    if (elementi.get(challenge.da)?.natura !== "obiezione") continue;
+    const theses = thesesByObjection.get(challenge.da) ?? new Set<string>();
+    theses.add(challenge.a);
+    thesesByObjection.set(challenge.da, theses);
+  }
+
+  for (const [objectionId, theses] of thesesByObjection) {
+    const replies = relazioni("risponde_a").filter(
+      (relation) => relation.a === objectionId && elementi.get(relation.da)?.natura === "risposta"
     );
-    for (const thoughtCase of cases) {
-      if (explicitlyCovered.has(thoughtCase)) continue;
+    if (replies.length === 0) {
       findings.push({
-        code: "copertura_risposta_non_dichiarata",
-        title: "Copertura della risposta da chiarire",
-        detail: `La risposta è collegata all'obiezione, ma non dichiara se affronta anche il caso «${thoughtCase}» che mette alla prova la tesi.`,
-        elementIds: [reply.da, objection.id, thoughtCase],
+        code: "obiezione_senza_risposta",
+        title: "Obiezione senza risposta dichiarata",
+        detail: `L'obiezione «${objectionId}» non è collegata a una risposta.`,
+        elementIds: [objectionId, ...theses],
       });
+    }
+
+    const cases = new Set([...theses].flatMap((thesis) => casesForThesis.get(thesis) ?? []));
+    for (const reply of replies) {
+      const explicitlyCovered = new Set(
+        relazioni("affronta")
+          .filter((relation) => relation.da === reply.da)
+          .map((relation) => relation.a)
+      );
+      for (const thoughtCase of cases) {
+        if (explicitlyCovered.has(thoughtCase)) continue;
+        findings.push({
+          code: "copertura_risposta_non_dichiarata",
+          title: "Copertura della risposta da chiarire",
+          detail: `La risposta è collegata all'obiezione, ma non dichiara se affronta anche il caso «${thoughtCase}» che mette alla prova la tesi.`,
+          elementIds: [reply.da, objectionId, thoughtCase],
+        });
+      }
     }
   }
 

@@ -24,6 +24,7 @@ import {
 import type { Objection } from "../lib/store";
 import type { Icone } from "../lib/icone";
 import { iconePredefinite } from "../lib/icone";
+import { GRUPPI_FILOSOFICI, GRUPPO_FILOSOFICO_PER_NATURA } from "../lib/gruppi-filosofia";
 import type { Selezione } from "./IdeShell";
 import IconaDimensione from "./IconaDimensione";
 import ObjectionForm from "./ObjectionForm";
@@ -213,6 +214,8 @@ export default function StructurePanel({
         <VistaInsieme
           perDimensione={perDimensione}
           report={report}
+          profiloFilosofia={ragionamento.profilo === "filosofia"}
+          analisiFilosofica={analisiFilosofica}
           onSeleziona={onSeleziona}
           selezione={selezione}
           icone={iconeUsa}
@@ -709,12 +712,16 @@ function SenzaSelezione({
 function VistaInsieme({
   perDimensione,
   report,
+  profiloFilosofia,
+  analisiFilosofica,
   onSeleziona,
   selezione,
   icone,
 }: {
   perDimensione: Record<Dimensione, Elemento[]>;
   report: Report;
+  profiloFilosofia: boolean;
+  analisiFilosofica: PhilosophyFinding[];
   onSeleziona: (s: Selezione) => void;
   selezione: Selezione;
   icone: Icone;
@@ -724,26 +731,50 @@ function VistaInsieme({
   for (const f of [...report.lacune, ...report.fallacie, ...report.difetti, ...report.sospetti]) {
     if (f.dove.tipo === "elemento") conReperto.add(f.dove.id);
   }
+  for (const finding of analisiFilosofica) {
+    for (const id of finding.elementIds) conReperto.add(id);
+  }
+  const gruppi = profiloFilosofia
+    ? GRUPPI_FILOSOFICI.map((gruppo) => ({
+        id: gruppo.id,
+        nome: gruppo.nome,
+        dimensione: gruppo.dimensioneIcona,
+        descrizione: gruppo.descrizione,
+        carattere: null,
+        elementi: Object.values(perDimensione)
+          .flat()
+          .filter((element) => GRUPPO_FILOSOFICO_PER_NATURA[element.natura] === gruppo.id),
+      }))
+    : DIMENSIONI.map((dimensione) => ({
+        id: dimensione,
+        nome: DIMENSIONE_LABEL[dimensione],
+        dimensione,
+        descrizione: DIMENSIONE_DESCRIZIONE[dimensione],
+        carattere: DIMENSIONE_CARATTERE[dimensione],
+        elementi: perDimensione[dimensione],
+      }));
   return (
     <div className="insieme">
       <p className="momento">
-        Le cinque dimensioni, nell&apos;ordine in cui si costruisce un ragionamento, con il carattere
-        epistemico di ciascuna. È una vista d&apos;insieme per orientarsi, non il grafo delle dipendenze:
-        per quello si seleziona un elemento e si torna alla scheda «contesto».
+        {profiloFilosofia
+          ? "Mappa della teoria per contesto, concetti, argomenti, controversie e casi. È una vista d'insieme, non il grafo delle relazioni: seleziona un elemento per esplorare i suoi legami."
+          : "Le cinque dimensioni, nell'ordine in cui si costruisce un ragionamento, con il carattere epistemico di ciascuna. È una vista d'insieme per orientarsi, non il grafo delle dipendenze: per quello si seleziona un elemento e si torna alla scheda «contesto»."}
       </p>
-      {DIMENSIONI.map((dim) => {
-        const elementi = perDimensione[dim];
+      {gruppi.map((gruppo) => {
+        const elementi = gruppo.elementi;
         return (
-          <div className={`insieme-dim insieme-${dim}`} key={dim}>
+          <div className={`insieme-dim insieme-${gruppo.dimensione}`} key={gruppo.id}>
             <div className="insieme-dim-testa">
-              <IconaDimensione dimensione={dim} icona={icone[dim]} decorativa />
-              <span className="insieme-dim-nome">{DIMENSIONE_LABEL[dim]}</span>
-              <span className={`carattere ${CARATTERE_CLASSE[DIMENSIONE_CARATTERE[dim]] ?? ""}`}>
-                {DIMENSIONE_CARATTERE[dim]}
-              </span>
+              <IconaDimensione dimensione={gruppo.dimensione} icona={icone[gruppo.dimensione]} decorativa />
+              <span className="insieme-dim-nome">{gruppo.nome}</span>
+              {gruppo.carattere && (
+                <span className={`carattere ${CARATTERE_CLASSE[gruppo.carattere] ?? ""}`}>
+                  {gruppo.carattere}
+                </span>
+              )}
               <span className="insieme-dim-numero">{elementi.length}</span>
             </div>
-            <p className="insieme-dim-descr">{DIMENSIONE_DESCRIZIONE[dim]}</p>
+            <p className="insieme-dim-descr">{gruppo.descrizione}</p>
             <ul className="insieme-lista">
               {elementi.map((e) => {
                 const attiva = selezione?.tipo === "elemento" && selezione.id === e.id;

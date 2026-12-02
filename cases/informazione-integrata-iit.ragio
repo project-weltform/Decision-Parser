@@ -1,0 +1,81 @@
+# Ricostruzione introduttiva della Integrated Information Theory (IIT), versione 4.0.
+# La teoria propone un'identificazione formale tra esperienza e potere causale
+# intrinseco integrato; questa ricostruzione non la presenta come consenso.
+
+filosofia "Teoria dell'informazione integrata (IIT 4.0)"
+ambito "Filosofia della mente e neuroscienze: una teoria della coscienza fenomenica."
+
+# In IIT 4.0 le proprieta' dell'esperienza sono espresse come assiomi e da
+# questi vengono motivate condizioni fisiche (postulati) per il substrato.
+elemento contesto_iit :: contesto
+  dice "La Integrated Information Theory (IIT) e' una famiglia di teorie che tenta di spiegare le proprieta' dell'esperienza in termini di potere causale intrinseco di un sistema."
+  natura descrittiva
+  fonte "Albantakis et al., Integrated information theory (IIT) 4.0 (2023)" @ https://doi.org/10.1371/journal.pcbi.1011465
+
+elemento concetto_informazione_integrata :: concetto
+  dice "L'informazione integrata riguarda quanto la struttura causa-effetto specificata da un sistema e' irriducibile alla partizione del sistema; IIT 4.0 formalizza una misura intrinseca coerente con i suoi postulati."
+  natura definitoria
+  stato "la misura e il formalismo sono specifici della teoria e dibattuti"
+  fonte "Albantakis et al., Integrated information theory (IIT) 4.0 (2023)" @ https://doi.org/10.1371/journal.pcbi.1011465
+
+elemento assunzione_fenomenica :: assunzione
+  dice "Le proprieta' essenziali dell'esperienza possono fungere da vincoli per identificare le condizioni fisiche necessarie e sufficienti del substrato cosciente."
+  natura metafisica
+
+elemento premessa_esistenza :: premessa
+  dice "L'esperienza esiste intrinsecamente per il soggetto che la possiede, non soltanto come descrizione fatta da un osservatore esterno."
+  natura metafisica
+
+elemento premessa_struttura :: premessa
+  dice "L'esperienza e' strutturata: e' composta da distinzioni e relazioni che determinano la qualita' di cio' che viene esperito."
+  natura descrittiva
+
+elemento premessa_irriducibilita :: premessa
+  dice "Secondo IIT, un'esperienza e' unitaria e irriducibile: non si esaurisce nella somma indipendente delle parti del sistema."
+  natura metafisica
+  stato "formulazione sintetica di assiomi IIT, non premessa empirica neutrale"
+
+elemento argomento_identita :: argomento
+  dice "IIT prende le proprieta' fenomeniche dell'esperienza come vincoli e inferisce postulati fisici che il substrato dovrebbe soddisfare; l'identificazione tra esperienza e struttura causa-effetto intrinseca e integrata e' il passaggio teorico centrale."
+  stato "ricostruzione dell'argomento, non derivazione condivisa da tutte le teorie della coscienza"
+
+elemento tesi_iit :: tesi
+  dice "Secondo IIT 4.0, l'esperienza corrisponde alla struttura causa-effetto intrinseca specificata da un complesso massimamente irriducibile; il grado e la qualita' dell'esperienza dipendono da tale struttura."
+  natura metafisica
+  stato "tesi controversa; non e' un risultato scientifico acquisito"
+  fonte "Albantakis et al., Integrated information theory (IIT) 4.0 (2023)" @ https://doi.org/10.1371/journal.pcbi.1011465
+
+# Test empirico avversariale: alcuni risultati sono compatibili con previsioni
+# IIT, ma il lavoro sfida anche un suo punto centrale. Non e' una confutazione.
+elemento fatto_test_consortium :: fatto
+  dice "Nel confronto preregistrato del 2025 tra IIT e GNWT, alcuni risultati erano compatibili con previsioni IIT, mentre l'assenza di sincronizzazione sostenuta nella corteccia posteriore ha contraddetto la previsione che la connettivita' della rete specifichi la coscienza."
+  natura descrittiva
+  fonte "Cogitate Consortium et al., Adversarial testing of global neuronal workspace and integrated information theories of consciousness (2025)" @ https://doi.org/10.1038/s41586-025-08888-1
+
+elemento obiezione_previsioni :: obiezione
+  dice "Il confronto del 2025 mette in difficolta' un elemento centrale della versione testata di IIT, ma la portata del risultato dipende dalla corrispondenza tra le misure sperimentali e le previsioni teoriche."
+  natura epistemica
+  stato "sfida empirica a previsioni specifiche; non confutazione generale"
+
+elemento caso_test_avversariale :: caso
+  dice "Nel confronto preregistrato, 256 partecipanti hanno visto stimoli per durate variabili; fMRI, MEG e registrazioni intracraniche hanno testato predizioni divergenti di IIT e GNWT."
+  stato "studio empirico del 2025; interpretazione e portata restano discusse"
+  fonte "Cogitate Consortium et al., Adversarial testing of global neuronal workspace and integrated information theories of consciousness (2025)" @ https://doi.org/10.1038/s41586-025-08888-1
+
+elemento conseguenza_substrato :: conseguenza
+  dice "Se la tesi e' corretta, la coscienza puo' in linea di principio essere attribuita a sistemi fisici in base alla loro struttura causale intrinseca, non soltanto alla funzione o al comportamento osservabile."
+  natura metafisica
+
+# Il grafo registra la ricostruzione proposta. Le relazioni non trasformano
+# assiomi e inferenze controverse in conclusioni dimostrate.
+relazione presuppone tesi_iit -> concetto_informazione_integrata
+relazione presuppone tesi_iit -> assunzione_fenomenica
+relazione premessa_di premessa_esistenza -> argomento_identita
+relazione premessa_di premessa_struttura -> argomento_identita
+relazione premessa_di premessa_irriducibilita -> argomento_identita
+relazione premessa_di assunzione_fenomenica -> argomento_identita
+relazione sostiene argomento_identita -> tesi_iit
+relazione contesta obiezione_previsioni -> tesi_iit
+relazione illustra fatto_test_consortium -> obiezione_previsioni
+relazione mette_alla_prova caso_test_avversariale -> tesi_iit
+relazione produce tesi_iit -> conseguenza_substrato

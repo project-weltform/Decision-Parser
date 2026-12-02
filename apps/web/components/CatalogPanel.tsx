@@ -12,7 +12,7 @@
 // cliccabili per saltare all'elemento nell'editor e nel pannello destro.
 
 import { useMemo, useState } from "react";
-import type { Ragionamento, Report, Elemento, Dimensione, Natura } from "@ragio/core";
+import type { Ragionamento, Report, Elemento, Dimensione } from "@ragio/core";
 import {
   DIMENSIONI,
   DIMENSIONE_LABEL,
@@ -21,6 +21,7 @@ import {
   NATURA_LABEL,
 } from "@ragio/core";
 import type { CatalogEntry } from "../lib/catalog";
+import { GRUPPI_FILOSOFICI, GRUPPO_FILOSOFICO_PER_NATURA } from "../lib/gruppi-filosofia";
 import type { Icone } from "../lib/icone";
 import { ICONA_PREDEFINITA } from "../lib/icone";
 import type { Selezione } from "./IdeShell";
@@ -51,74 +52,6 @@ const CARATTERE_CLASSE: Record<string, string> = {
   modale: "modale",
   normativa: "norma",
   prescrittiva: "prescr",
-};
-
-type GruppoFilosoficoId =
-  | "contesto-fatti"
-  | "concetti-premesse"
-  | "tesi-argomenti"
-  | "obiezioni-risposte"
-  | "scenari-casi";
-
-const GRUPPI_FILOSOFICI: {
-  id: GruppoFilosoficoId;
-  nome: string;
-  dimensioneIcona: Dimensione;
-  descrizione: string;
-}[] = [
-  {
-    id: "contesto-fatti",
-    nome: "contesto e fatti",
-    dimensioneIcona: "context",
-    descrizione: "collocazione, fatti e condizioni di sfondo",
-  },
-  {
-    id: "concetti-premesse",
-    nome: "concetti e premesse",
-    dimensioneIcona: "reality",
-    descrizione: "significati, assunzioni e premesse",
-  },
-  {
-    id: "tesi-argomenti",
-    nome: "tesi e argomenti",
-    dimensioneIcona: "problem",
-    descrizione: "affermazioni centrali e ragioni a loro sostegno",
-  },
-  {
-    id: "obiezioni-risposte",
-    nome: "obiezioni e risposte",
-    dimensioneIcona: "decision",
-    descrizione: "critiche, repliche e controversie",
-  },
-  {
-    id: "scenari-casi",
-    nome: "scenari, casi e conseguenze",
-    dimensioneIcona: "scenario",
-    descrizione: "esempi, esperimenti mentali e implicazioni",
-  },
-];
-
-const GRUPPO_FILOSOFICO_PER_NATURA: Record<Natura, GruppoFilosoficoId> = {
-  entita: "contesto-fatti",
-  relazione: "contesto-fatti",
-  assunzione: "concetti-premesse",
-  condizione: "contesto-fatti",
-  perimetro: "contesto-fatti",
-  scenario: "scenari-casi",
-  criticita: "tesi-argomenti",
-  obiettivo: "tesi-argomenti",
-  vincolo: "tesi-argomenti",
-  alternativa: "tesi-argomenti",
-  conseguenza: "scenari-casi",
-  contesto: "contesto-fatti",
-  fatto: "contesto-fatti",
-  concetto: "concetti-premesse",
-  tesi: "tesi-argomenti",
-  premessa: "concetti-premesse",
-  argomento: "tesi-argomenti",
-  obiezione: "obiezioni-risposte",
-  risposta: "obiezioni-risposte",
-  caso: "scenari-casi",
 };
 
 export default function CatalogPanel({

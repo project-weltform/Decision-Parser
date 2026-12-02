@@ -8,6 +8,8 @@ import { validate } from "../validator.js";
 import { analyzePhilosophy } from "../analyze-philosophy.js";
 
 const SAMPLE = new URL("../../../../cases/utilitarismo-classico.ragio", import.meta.url);
+const GNWT = new URL("../../../../cases/spazio-lavoro-neuronale-globale.ragio", import.meta.url);
+const IIT = new URL("../../../../cases/informazione-integrata-iit.ragio", import.meta.url);
 
 const MINIMO = `filosofia "Prova"
 ambito "Etica normativa"
@@ -77,6 +79,18 @@ elemento x :: opinione
   assert.equal(badElement.ok, false);
 });
 
+test("la relazione affronta è riconosciuta e conservata", () => {
+  const parsed = parsePhilosophy(`filosofia "Prova"
+elemento risposta :: risposta
+elemento caso_prova :: caso
+relazione affronta risposta -> caso_prova
+`);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.filosofia.relations.map(({ kind, from, to }) => ({ kind, from, to })), [
+    { kind: "affronta", from: "risposta", to: "caso_prova" },
+  ]);
+});
+
 test("il prototipo dell'utilitarismo copre contesto, realtà, scenari e argomenti", () => {
   const parsed = parsePhilosophy(readFileSync(SAMPLE, "utf8"));
   assert.ok(parsed.ok);
@@ -88,6 +102,95 @@ test("il prototipo dell'utilitarismo copre contesto, realtà, scenari e argoment
   assert.ok(parsed.filosofia.elements.some((e) => e.kind === "obiezione"));
   assert.ok(parsed.filosofia.relations.some((r) => r.kind === "mette_alla_prova"));
   assert.deepEqual(parsed.avvisi, []);
+});
+
+test("la ricostruzione GNWT parsa, conserva le relazioni e rende visibili i test contemporanei", () => {
+  const source = readFileSync(GNWT, "utf8");
+  const parsed = parse(source);
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.titolo, "Spazio di lavoro neuronale globale (GNWT)");
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "obiezione_previsioni"));
+  assert.ok(parsed.ragionamento.relazioniFilosofiche?.some(
+    (relation) => relation.tipo === "mette_alla_prova" && relation.da === "caso_test_avversariale"
+  ));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(
+    analyzePhilosophy(parsed.ragionamento).map((finding) => finding.code),
+    ["obiezione_senza_risposta"]
+  );
+
+  const risposta = {
+    ...parsed.ragionamento.elementi.find((element) => element.id === "argomento_accesso")!,
+    id: "risposta_gnwt",
+    natura: "risposta" as const,
+  };
+  const conRispostaSenzaCollegamento = {
+    ...parsed.ragionamento,
+    elementi: [...parsed.ragionamento.elementi, risposta],
+  };
+  assert.deepEqual(
+    analyzePhilosophy(conRispostaSenzaCollegamento).map((finding) => finding.code),
+    ["obiezione_senza_risposta"]
+  );
+  assert.deepEqual(
+    analyzePhilosophy({
+      ...conRispostaSenzaCollegamento,
+      relazioniFilosofiche: [
+        ...(parsed.ragionamento.relazioniFilosofiche ?? []),
+        { tipo: "risponde_a", da: "risposta_gnwt", a: "tesi_gnwt", line: 1 },
+      ],
+    }).map((finding) => finding.code),
+    ["obiezione_senza_risposta"]
+  );
+  const conRispostaAllObiezione = {
+    ...conRispostaSenzaCollegamento,
+    relazioniFilosofiche: [
+      ...(parsed.ragionamento.relazioniFilosofiche ?? []),
+      { tipo: "risponde_a" as const, da: "risposta_gnwt", a: "obiezione_previsioni", line: 1 },
+    ],
+  };
+  assert.deepEqual(
+    analyzePhilosophy(conRispostaAllObiezione).map((finding) => finding.code),
+    ["copertura_risposta_non_dichiarata", "copertura_risposta_non_dichiarata"]
+  );
+  assert.deepEqual(
+    analyzePhilosophy({
+      ...conRispostaAllObiezione,
+      relazioniFilosofiche: [
+        ...(conRispostaAllObiezione.relazioniFilosofiche ?? []),
+        { tipo: "affronta" as const, da: "risposta_gnwt", a: "caso_test_avversariale", line: 1 },
+        { tipo: "affronta" as const, da: "risposta_gnwt", a: "caso_blindsight", line: 1 },
+      ],
+    }),
+    []
+  );
+
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.equal(roundTrip.ragionamento.relazioniFilosofiche?.length, parsed.ragionamento.relazioniFilosofiche?.length);
+});
+
+test("la ricostruzione IIT distingue tesi, assunzioni e sfida empirica attuale", () => {
+  const parsed = parse(readFileSync(IIT, "utf8"));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.titolo, "Teoria dell'informazione integrata (IIT 4.0)");
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "assunzione_fenomenica"));
+  assert.ok(parsed.ragionamento.relazioniFilosofiche?.some(
+    (relation) => relation.tipo === "mette_alla_prova" && relation.da === "caso_test_avversariale"
+  ));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(
+    analyzePhilosophy(parsed.ragionamento).map((finding) => finding.code),
+    ["obiezione_senza_risposta"]
+  );
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.equal(
+    roundTrip.ragionamento.relazioniFilosofiche?.length,
+    parsed.ragionamento.relazioniFilosofiche?.length
+  );
 });
 
 test("il profilo filosofico usa il parser, printer e IDE model comuni", () => {
@@ -126,7 +229,7 @@ test("l'analisi filosofica segnala lacune del grafo senza giudicare il contenuto
       relazioniFilosofiche: [
         ...(parsed.ragionamento.relazioniFilosofiche ?? []),
         {
-          tipo: "risponde_a",
+          tipo: "affronta",
           da: "risposta_effetti_indiretti",
           a: "caso_sacrificio",
           line: 1,

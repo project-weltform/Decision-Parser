@@ -211,6 +211,7 @@ export type TipoRelazioneFilosofica =
   | "sostiene"
   | "contesta"
   | "risponde_a"
+  | "affronta"
   | "illustra"
   | "mette_alla_prova"
   | "collocata_in"

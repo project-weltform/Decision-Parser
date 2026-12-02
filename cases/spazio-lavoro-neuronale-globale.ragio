@@ -1,0 +1,91 @@
+# Ricostruzione introduttiva della Global Neuronal Workspace Theory (GNWT).
+# La teoria riguarda soprattutto l'accesso cosciente e la disponibilita'
+# globale dell'informazione; non risolve da sola ogni problema sulla coscienza.
+
+filosofia "Spazio di lavoro neuronale globale (GNWT)"
+ambito "Filosofia della mente e neuroscienze cognitive: una teoria dell'accesso cosciente."
+
+# Contesto ed evidenze: i risultati empirici vincolano le teorie, ma non le
+# dimostrano isolatamente. La GNWT resta una famiglia di ipotesi in sviluppo.
+elemento contesto_teoria :: contesto
+  dice "La GNWT collega modelli cognitivi dello spazio di lavoro globale a ipotesi neuroscientifiche su come contenuti selezionati diventino disponibili a piu' sistemi cognitivi."
+  natura descrittiva
+  fonte "Dehaene e Changeux, Experimental and Theoretical Approaches to Conscious Processing (2011)" @ https://doi.org/10.1016/j.neuron.2011.03.018
+  fonte "Mashour et al., Conscious Processing and the Global Neuronal Workspace Hypothesis (2020)" @ https://doi.org/10.1016/j.neuron.2020.01.026
+
+elemento fatto_blindsight :: fatto
+  dice "In alcuni pazienti con lesioni della corteccia visiva primaria si osservano prestazioni sopra il caso su stimoli nel campo visivo cieco, pur in assenza di una normale esperienza visiva riferita; risultati e definizioni dipendono dai compiti."
+  natura descrittiva
+  fonte "Hadid e Lepore, From Cortical Blindness to Awareness: Understanding Blindsight Beyond The First Sight (2017)" @ https://doi.org/10.3389/fnsys.2017.00064
+
+elemento fatto_test_consortium :: fatto
+  dice "Un confronto avversariale preregistrato tra GNWT e teoria dell'informazione integrata ha trovato risultati compatibili con alcune previsioni di entrambe, ma ha anche messo in difficolta' previsioni centrali di entrambe."
+  natura descrittiva
+  fonte "Cogitate Consortium et al., Adversarial testing of global neuronal workspace and integrated information theories of consciousness (2025)" @ https://doi.org/10.1038/s41586-025-08888-1
+
+# Concetti e premesse: la disponibilita' globale e' una proposta funzionale e
+# neuroscientifica, non una definizione condivisa di ogni esperienza soggettiva.
+elemento concetto_spazio_lavoro :: concetto
+  dice "Lo spazio di lavoro e' un modello funzionale in cui l'informazione resa globalmente disponibile puo' essere usata da sistemi cognitivi diversi, per esempio memoria, ragionamento e pianificazione."
+  natura definitoria
+  fonte "Dehaene e Changeux, Experimental and Theoretical Approaches to Conscious Processing (2011)" @ https://doi.org/10.1016/j.neuron.2011.03.018
+
+elemento assunzione_accesso :: assunzione
+  dice "La teoria mira principalmente a spiegare l'accesso cosciente e i suoi correlati cognitivi; non va identificata senza argomento con una spiegazione completa del carattere fenomenico dell'esperienza."
+  natura epistemica
+
+elemento premessa_elaborazione_locale :: premessa
+  dice "Una parte dell'elaborazione sensoriale puo' avvenire senza che l'informazione sia disponibile globalmente o riferita come cosciente."
+  natura descrittiva
+  fonte "Dehaene e Changeux, Experimental and Theoretical Approaches to Conscious Processing (2011)" @ https://doi.org/10.1016/j.neuron.2011.03.018
+
+elemento premessa_broadcasting :: premessa
+  dice "Secondo la GNWT, l'accesso cosciente e' associato alla diffusione globale di un contenuto selezionato, con un'amplificazione o 'ignition' in reti corticali distribuite."
+  natura descrittiva
+  stato "ipotesi teorica; i dettagli neurali e le previsioni sono dibattuti"
+  fonte "Mashour et al., Conscious Processing and the Global Neuronal Workspace Hypothesis (2020)" @ https://doi.org/10.1016/j.neuron.2020.01.026
+
+# Tesi e argomento: la ricostruzione riguarda l'accesso cosciente, non afferma
+# che ogni aspetto della coscienza sia spiegato da un meccanismo gia' stabilito.
+elemento argomento_accesso :: argomento
+  dice "La distinzione tra elaborazione non cosciente e accesso cosciente, insieme alle ipotesi sulla diffusione globale, motiva un modello neuroscientifico dello spazio di lavoro."
+
+elemento tesi_gnwt :: tesi
+  dice "La GNWT propone che un contenuto diventi coscientemente accessibile quando l'elaborazione locale conduce a una diffusione globale dell'informazione in reti cerebrali distribuite."
+  natura descrittiva
+  stato "teoria scientifica e filosofica in competizione; non consenso conclusivo"
+  fonte "Mashour et al., Conscious Processing and the Global Neuronal Workspace Hypothesis (2020)" @ https://doi.org/10.1016/j.neuron.2020.01.026
+
+# Obiezione contemporanea: i risultati restringono le versioni sostenibili delle
+# previsioni, ma non costituiscono da soli una confutazione generale della GNWT.
+elemento obiezione_previsioni :: obiezione
+  dice "Il confronto del 2025 ha messo in difficolta' alcune previsioni GNWT: in particolare, non ha trovato in generale l'ignition alla fine dello stimolo attesa dalla teoria e ha rilevato una rappresentazione prefrontale limitata di alcune dimensioni coscienti."
+  natura epistemica
+  fonte "Cogitate Consortium et al., Adversarial testing of global neuronal workspace and integrated information theories of consciousness (2025)" @ https://doi.org/10.1038/s41586-025-08888-1
+
+elemento caso_blindsight :: caso
+  dice "Il blindsight mette alla prova la distinzione tra elaborazione visiva residua e accesso visivo cosciente: una prestazione discriminativa non equivale automaticamente a esperienza visiva riferita."
+  stato "fenomeno clinico; non e' una prova decisiva a favore della GNWT"
+
+elemento caso_test_avversariale :: caso
+  dice "Nel confronto preregistrato del 2025, 256 partecipanti hanno visto stimoli per durate variabili; fMRI, MEG e registrazioni intracraniche hanno prodotto risultati che sfidano alcune previsioni specifiche della GNWT."
+  stato "studio empirico recente; interpretazione e portata teorica restano discusse"
+  fonte "Cogitate Consortium et al., Adversarial testing of global neuronal workspace and integrated information theories of consciousness (2025)" @ https://doi.org/10.1038/s41586-025-08888-1
+
+elemento conseguenza_testabilita :: conseguenza
+  dice "La teoria genera previsioni empiriche su diffusione, durata e localizzazione dell'attivita' neurale associata all'accesso cosciente, che possono essere confrontate con teorie concorrenti."
+
+# Connessioni dichiarate: sono una ricostruzione dell'autore, non inferenze
+# automatiche del parser dai testi o dalle fonti.
+relazione presuppone tesi_gnwt -> concetto_spazio_lavoro
+relazione presuppone tesi_gnwt -> assunzione_accesso
+relazione premessa_di premessa_elaborazione_locale -> argomento_accesso
+relazione premessa_di premessa_broadcasting -> argomento_accesso
+relazione premessa_di assunzione_accesso -> argomento_accesso
+relazione sostiene argomento_accesso -> tesi_gnwt
+relazione illustra fatto_blindsight -> premessa_elaborazione_locale
+relazione contesta obiezione_previsioni -> tesi_gnwt
+relazione mette_alla_prova caso_blindsight -> tesi_gnwt
+relazione mette_alla_prova caso_test_avversariale -> tesi_gnwt
+relazione illustra fatto_test_consortium -> obiezione_previsioni
+relazione produce tesi_gnwt -> conseguenza_testabilita
