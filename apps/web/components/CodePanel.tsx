@@ -19,13 +19,14 @@
 // pulsante, la conferma (quale file, quante righe cambiano) e lo stato
 // («modifiche non salvate», «salvato», «rifiutato e perché»).
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Ragionamento, Report } from "@ragio/core";
 import {
   NATURA_LABEL,
   DIMENSIONE_CARATTERE,
   DIMENSIONI,
   DIMENSIONE_LABEL,
+  analyzePhilosophy,
   highlight,
   parse,
   print,
@@ -170,6 +171,18 @@ export default function CodePanel({
   const numeriRef = useRef<HTMLDivElement>(null);
   const contenitore = useRef<HTMLDivElement>(null);
   const righeBozza = useMemo(() => bozza.split("\n"), [bozza]);
+  const [altezzeRigheEditor, setAltezzeRigheEditor] = useState<number[]>([]);
+  const righeColorate = useMemo(() => {
+    const righe: { cls: string; text: string }[][] = [[]];
+    for (const token of highlight(bozza)) {
+      const segmenti = token.text.split("\n");
+      segmenti.forEach((text, index) => {
+        if (text) righe[righe.length - 1].push({ cls: token.cls, text });
+        if (index < segmenti.length - 1) righe.push([]);
+      });
+    }
+    return righe;
+  }, [bozza]);
   const [saltoAvviso, setSaltoAvviso] = useState<string | null>(null);
 
   // la bozza serve al salto, ma una lettura dentro la callback non deve far
@@ -185,6 +198,28 @@ export default function CodePanel({
     g.style.setProperty("--editor-sx", `${a.scrollLeft}px`);
     g.style.setProperty("--editor-sy", `${a.scrollTop}px`);
   }, []);
+
+  const misuraRigheEditor = useCallback(() => {
+    const righe = preRef.current?.querySelectorAll<HTMLElement>("[data-editor-riga]");
+    if (!righe) return;
+    const altezze = Array.from(righe, (riga) => riga.getBoundingClientRect().height);
+    setAltezzeRigheEditor((precedenti) =>
+      altezze.length === precedenti.length &&
+      altezze.every((altezza, indice) => Math.abs(altezza - precedenti[indice]) < 0.5)
+        ? precedenti
+        : altezze
+    );
+  }, []);
+
+  useLayoutEffect(() => {
+    if (modo !== "modifica") return;
+    misuraRigheEditor();
+    const guscio = guscioRef.current;
+    if (!guscio) return;
+    const osservatore = new ResizeObserver(misuraRigheEditor);
+    osservatore.observe(guscio);
+    return () => osservatore.disconnect();
+  }, [bozza, modo, misuraRigheEditor]);
 
   // riga di un elemento nel testo attualmente in scrittura.
   // La bozza può non parsare (o non contenere più l'elemento): per questo non
@@ -213,9 +248,12 @@ export default function CodePanel({
       const cs = window.getComputedStyle(a);
       const alt = parseFloat(cs.lineHeight) || 13 * 1.65;
       const padT = parseFloat(cs.paddingTop) || 0;
+      const primaRiga = altezzeRigheEditor
+        .slice(0, riga - 1)
+        .reduce((totale, altezza) => totale + altezza, 0);
       // qualche riga di contesto sopra, invece della riga incollata al bordo
       const margine = Math.min(4 * alt, Math.max(0, a.clientHeight - 3 * alt));
-      const bersaglio = Math.max(0, padT + (riga - 1) * alt - margine);
+      const bersaglio = Math.max(0, padT + (primaRiga || (riga - 1) * alt) - margine);
       const applica = () => {
         if (Math.abs(a.scrollTop - bersaglio) > 0.5) a.scrollTop = bersaglio;
         if (a.scrollLeft !== 0) a.scrollLeft = 0;
@@ -224,7 +262,7 @@ export default function CodePanel({
       applica();
       requestAnimationFrame(applica);
     },
-    [sincronizza]
+    [altezzeRigheEditor, sincronizza]
   );
 
   // l'elemento selezionato si porta in vista: in lettura scorrendo la vista, in
@@ -348,6 +386,12 @@ export default function CodePanel({
   }, [onSalvato]);
 
   const byId = new Map((caso?.elementi ?? []).map((e) => [e.id, e]));
+  const analisiFilosofica = caso?.profilo === "filosofia" ? analyzePhilosophy(caso) : [];
+  const rilieviStrutturali = analisiFilosofica.filter((finding) => finding.category === "strutturale").length;
+  const promemoriaFilosofici = analisiFilosofica.filter((finding) => finding.category === "promemoria").length;
+  const obiezioniTeoriche = caso?.profilo === "filosofia"
+    ? caso.elementi.filter((element) => element.natura === "obiezione").length
+    : 0;
   const stantii = new Set(
     (report?.stantii ?? []).map((f) => (f.dove.tipo === "elemento" ? f.dove.id : ""))
   );
@@ -379,6 +423,14 @@ export default function CodePanel({
         </div>
         <div className="codice-meta">
           {caso && <span>{caso.elementi.length} elementi</span>}
+          {caso?.profilo === "filosofia" && (
+            <>
+              <span>{caso.relazioniFilosofiche?.length ?? 0} relazioni</span>
+              <span>{rilieviStrutturali} rilievi strutturali</span>
+              <span>{promemoriaFilosofici} promemoria</span>
+              <span>{obiezioniTeoriche} obiezioni nella teoria</span>
+            </>
+          )}
           {caso?.profilo !== "filosofia" && caso && <span>{caso.interessati.length} portatori di interesse</span>}
           {caso?.profilo !== "filosofia" && report && <span>{report.stantii.length} stantii</span>}
           {caso?.profilo !== "filosofia" && report && (
@@ -437,6 +489,11 @@ export default function CodePanel({
                   {righeBozza.map((_, i) => (
                     <span
                       key={i}
+                      style={
+                        altezzeRigheEditor[i]
+                          ? { height: `${altezzeRigheEditor[i]}px` }
+                          : undefined
+                      }
                       className={
                         esito?.tipo === "ko" && esito.riga === i + 1 ? "numero-riga-ko" : undefined
                       }
@@ -447,12 +504,15 @@ export default function CodePanel({
                 </div>
               </div>
               <pre ref={preRef} aria-hidden="true">
-                {highlight(bozza).map((t, i) => (
-                  <span key={i} className={`tok-${t.cls}`}>
-                    {t.text}
-                  </span>
+                {righeColorate.map((riga, i) => (
+                  <div className="editor-riga-colorata" data-editor-riga key={i}>
+                    {riga.map((token, indice) => (
+                      <span key={indice} className={`tok-${token.cls}`}>
+                        {token.text}
+                      </span>
+                    ))}
+                  </div>
                 ))}
-                {"\n"}
               </pre>
               <textarea
                 ref={areaRef}
@@ -467,7 +527,7 @@ export default function CodePanel({
                 autoCapitalize="off"
                 autoCorrect="off"
                 autoComplete="off"
-                wrap="off"
+                wrap="soft"
                 aria-label="testo del ragionamento nel linguaggio ragio"
               />
             </div>

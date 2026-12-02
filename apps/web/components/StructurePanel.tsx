@@ -61,6 +61,9 @@ function AnalisiFilosofica({
         <ul className="rifi">
           {reperti.map((finding, index) => (
             <li key={`${finding.code}-${index}`}>
+              <span className={`analisi-categoria ${finding.category}`}>
+                {finding.category === "promemoria" ? "promemoria" : "strutturale"}
+              </span>
               <strong>{finding.title}</strong>
               <p className="momento">{finding.detail}</p>
               <div className="analisi-riferimenti">
@@ -188,8 +191,18 @@ export default function StructurePanel({
         <p className="occhiello">struttura</p>
         <div className="schede">
           <button
-            className={scheda === "elemento" ? "primary" : ""}
-            aria-pressed={scheda === "elemento"}
+            className={scheda === "elemento" && !selezione ? "primary" : ""}
+            aria-pressed={scheda === "elemento" && !selezione}
+            onClick={() => {
+              setScheda("elemento");
+              onSeleziona(null);
+            }}
+          >
+            panoramica
+          </button>
+          <button
+            className={scheda === "elemento" && Boolean(selezione) ? "primary" : ""}
+            aria-pressed={scheda === "elemento" && Boolean(selezione)}
             onClick={() => setScheda("elemento")}
           >
             contesto

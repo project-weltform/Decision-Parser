@@ -1,0 +1,133 @@
+# Ricostruzione comparativa: Habermas, Honneth e Fraser condividono un progetto
+# critico, ma propongono criteri distinti e in parte in tensione.
+
+filosofia "Teoria critica contemporanea: deliberazione, riconoscimento e giustizia"
+ambito "Filosofia sociale e politica: criteri per diagnosticare e trasformare rapporti sociali ingiusti."
+
+elemento contesto :: contesto
+  dice "La teoria critica contemporanea comprende approcci diversi che connettono la diagnosi delle patologie sociali alla domanda normativa su quali rapporti siano giusti o emancipativi."
+  fonte "Amy Allen, The End of Progress (2016)"
+
+elemento concetto_critica_immanente :: concetto
+  dice "La critica immanente valuta istituzioni e pratiche anche alla luce di norme e promesse che esse stesse dichiarano di riconoscere."
+  natura definitoria
+  stato "una strategia critica tra altre, non una definizione condivisa da ogni autore"
+  fonte "Axel Honneth, Pathologies of Reason (2009)"
+
+# Habermas: la legittimità politica è collegata a procedure discorsive inclusive,
+# senza che le condizioni ideali siano già realizzate nelle società esistenti.
+elemento concetto_deliberazione :: concetto
+  dice "La deliberazione discorsiva richiede che le norme possano essere giustificate con ragioni contestabili da coloro che ne sono soggetti."
+  natura definitoria
+  fonte "Jürgen Habermas, Between Facts and Norms (1992; trad. inglese 1996)"
+
+elemento premessa_legittimita :: premessa
+  dice "Le norme che vincolano tutti richiedono una giustificazione che possa essere accettata attraverso procedure inclusive di formazione della volontà."
+  natura normativa
+
+elemento argomento_habermas :: argomento
+  dice "Se i destinatari delle norme possono partecipare alla loro giustificazione in condizioni inclusive, la deliberazione offre un criterio procedurale di legittimità democratica."
+  stato "ricostruzione sintetica della teoria discorsiva del diritto e della democrazia"
+
+elemento tesi_habermas :: tesi
+  dice "La legittimità democratica dipende da procedure discorsive nelle quali i cittadini possano partecipare alla formazione delle norme che li vincolano."
+  natura normativa
+  fonte "Jürgen Habermas, Between Facts and Norms (1992; trad. inglese 1996)"
+
+elemento obiezione_asimmetrie :: obiezione
+  dice "Una procedura formalmente aperta può riprodurre disuguaglianze materiali e asimmetrie di potere che limitano chi riesce effettivamente a parlare e a incidere."
+  natura epistemica
+
+elemento risposta_condizioni :: risposta
+  dice "Una difesa deliberativa può trattare le condizioni di inclusione e di partecipazione effettiva come parte del problema di legittimità, non come una questione esterna alla procedura."
+  stato "risposta possibile; resta da stabilire quali correzioni istituzionali siano sufficienti"
+
+# Honneth: il riconoscimento è una dimensione centrale della libertà sociale,
+# ma non esaurisce automaticamente ogni diagnosi di ingiustizia.
+elemento concetto_riconoscimento :: concetto
+  dice "Il riconoscimento designa relazioni sociali nelle quali persone e gruppi possono sviluppare e vedere rispettate pretese di integrità, appartenenza e stima."
+  natura definitoria
+  fonte "Axel Honneth, The Struggle for Recognition (1995)"
+
+elemento premessa_riconoscimento :: premessa
+  dice "Le capacità individuali e la partecipazione sociale dipendono anche da relazioni di riconoscimento e rispetto."
+  natura normativa
+
+elemento argomento_honneth :: argomento
+  dice "Quando istituzioni e pratiche negano forme necessarie di riconoscimento, producono esperienze di disprezzo che possono motivare conflitti sociali e una critica normativa."
+  stato "ricostruzione; il passaggio dall'esperienza di ingiustizia alla sua interpretazione politica è controverso"
+
+elemento tesi_honneth :: tesi
+  dice "Una teoria della giustizia deve diagnosticare le forme di misconoscimento che impediscono relazioni sociali di rispetto e di stima."
+  natura normativa
+  fonte "Axel Honneth, The Struggle for Recognition (1995)"
+
+elemento obiezione_riduzionismo :: obiezione
+  dice "Una diagnosi centrata sul riconoscimento rischia di tradurre in termini di status o rispetto ingiustizie la cui causa principale è la distribuzione delle risorse o l'esclusione politica."
+  natura epistemica
+
+elemento risposta_dimensioni :: risposta
+  dice "Una prospettiva del riconoscimento può riconoscere che le forme di disprezzo hanno basi istituzionali e materiali, ma deve chiarire come distinguerle da altre dimensioni dell'ingiustizia."
+  stato "risposta aperta; non implica che il riconoscimento sia sufficiente"
+
+# Fraser: redistribuzione, riconoscimento e rappresentanza sono dimensioni
+# analiticamente distinguibili, la cui interazione va valutata nei casi concreti.
+elemento concetto_partecipazione_paritaria :: concetto
+  dice "La partecipazione paritaria richiede condizioni sociali che consentano alle persone di interagire come pari."
+  natura definitoria
+  fonte "Nancy Fraser, Scales of Justice (2008)"
+
+elemento premessa_ostacoli :: premessa
+  dice "Le ingiustizie possono derivare da ostacoli economici alla partecipazione, da subordinazione di status e da esclusione dalle decisioni politiche."
+  natura normativa
+  fonte "Nancy Fraser, Scales of Justice (2008)"
+
+elemento argomento_fraser :: argomento
+  dice "Poiché ciascuna di queste dimensioni può impedire la partecipazione come pari, una teoria della giustizia deve diagnosticarle senza ridurle tutte a una sola."
+  stato "ricostruzione del modello tridimensionale di giustizia"
+
+elemento tesi_fraser :: tesi
+  dice "La giustizia richiede di affrontare insieme, ma senza confonderle, le dimensioni di redistribuzione, riconoscimento e rappresentanza."
+  natura normativa
+  fonte "Nancy Fraser, Scales of Justice (2008)"
+
+elemento scenario_riforma :: scenario
+  dice "Una città decide la riqualificazione di un quartiere popolare: aumentano i valori immobiliari, ma gli affitti salgono, i residenti perdono voce nei processi decisionali e le loro pratiche culturali sono stigmatizzate."
+  natura valutativa
+
+elemento caso_partecipazione :: caso
+  dice "Nel valutare la riqualificazione, si consideri chi può partecipare alle decisioni, chi sostiene i costi economici e quali gruppi vengono trattati come interlocutori di pari dignità."
+  stato "caso schematico; non descrive un evento empirico specifico"
+
+elemento conseguenza_critica :: conseguenza
+  dice "Una diagnosi multidimensionale può rendere visibili rimedi differenti: accesso deliberativo, protezioni economiche e contrasto alla subordinazione di status."
+
+relazione collocata_in tesi_habermas -> contesto
+relazione collocata_in tesi_honneth -> contesto
+relazione collocata_in tesi_fraser -> contesto
+relazione definisce concetto_deliberazione -> tesi_habermas
+relazione definisce concetto_riconoscimento -> tesi_honneth
+relazione definisce concetto_partecipazione_paritaria -> tesi_fraser
+relazione illustra concetto_critica_immanente -> tesi_honneth
+relazione presuppone tesi_habermas -> concetto_deliberazione
+relazione presuppone tesi_honneth -> concetto_riconoscimento
+relazione presuppone tesi_fraser -> concetto_partecipazione_paritaria
+relazione presuppone tesi_fraser -> concetto_riconoscimento
+relazione premessa_di premessa_legittimita -> argomento_habermas
+relazione sostiene argomento_habermas -> tesi_habermas
+relazione contesta obiezione_asimmetrie -> tesi_habermas
+relazione risponde_a risposta_condizioni -> obiezione_asimmetrie
+relazione affronta risposta_condizioni -> caso_partecipazione
+relazione premessa_di premessa_riconoscimento -> argomento_honneth
+relazione sostiene argomento_honneth -> tesi_honneth
+relazione contesta obiezione_riduzionismo -> tesi_honneth
+relazione contesta obiezione_riduzionismo -> tesi_fraser
+relazione risponde_a risposta_dimensioni -> obiezione_riduzionismo
+relazione affronta risposta_dimensioni -> caso_partecipazione
+relazione premessa_di premessa_ostacoli -> argomento_fraser
+relazione sostiene argomento_fraser -> tesi_fraser
+relazione mette_alla_prova caso_partecipazione -> tesi_habermas
+relazione mette_alla_prova caso_partecipazione -> tesi_honneth
+relazione mette_alla_prova caso_partecipazione -> tesi_fraser
+relazione illustra scenario_riforma -> caso_partecipazione
+relazione produce tesi_fraser -> conseguenza_critica

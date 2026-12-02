@@ -4,19 +4,17 @@
    proprio; la pagina nel suo insieme non scorre. */
 
 :root {
-  --accent: #ff4612;
+  --accent: #d96b45;
+  --accent-rgb: 217, 107, 69;
 
-  --bg: #000000;
-  --text: #ffffff;
-  /* #6b7280 stava a 4,34:1 sul fondo nero: sotto la soglia del testo piccolo.
-     Un gradino più chiaro, senza diventare un secondo bianco. */
-  --text-secondary: #7d8595;
-  --line: #1a1a1a;
-  --panel: #0a0a0a;
-  --panel-2: #050505;
-  /* l'accento come TESTO: l'arancio pieno suo nero regge, ma su fondo nero
-     l'arancio serve più chiaro per stare sopra la soglia di contrasto */
-  --accent-testo: #ff8a63;
+  --bg: #121416;
+  --text: #e6e8eb;
+  --text-secondary: #a6adb7;
+  --text-muted: #858c96;
+  --line: #30343a;
+  --panel: #1b1e22;
+  --panel-2: #17191d;
+  --accent-testo: #f19470;
 
   --font: "Power Grotesk", "Die Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
@@ -33,9 +31,12 @@
 }
 
 [data-theme="light"] {
+  --accent: #ff4612;
+  --accent-rgb: 255, 70, 18;
   --bg: #bcc1c9;
   --text: #000000;
   --text-secondary: #4a4f57;
+  --text-muted: #626872;
   --line: #9ca3ae;
   --panel: #c7ccd3;
   --panel-2: #d2d6dc;
@@ -793,7 +794,7 @@ main.app {
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.65;
-  min-width: max-content;
+  min-width: 100%;
 }
 
 .riga {
@@ -801,7 +802,7 @@ main.app {
   grid-template-columns: 56px 1fr;
   padding: 0 16px 0 0;
   border-left: 2px solid transparent;
-  white-space: pre;
+  white-space: pre-wrap;
 }
 
 .riga-elemento {
@@ -817,7 +818,7 @@ main.app {
 }
 
 .riga-attiva {
-  background: rgba(255, 70, 18, 0.09);
+  background: rgba(var(--accent-rgb), 0.09);
   border-left-color: var(--accent);
 }
 
@@ -831,7 +832,7 @@ main.app {
 .riga-num {
   text-align: right;
   padding-right: 14px;
-  color: #3a3a3a;
+  color: var(--text-muted);
   user-select: none;
   font-size: 11px;
   line-height: 1.65;
@@ -846,8 +847,11 @@ main.app {
 }
 
 .riga-contenuto {
+  min-width: 0;
   padding-left: 6px;
   border-left: 1px solid transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .tok-parola_chiave {
@@ -876,7 +880,7 @@ main.app {
 }
 
 .tok-commento {
-  color: #4b5058;
+  color: var(--text-muted);
   font-style: italic;
 }
 
@@ -1040,7 +1044,7 @@ main.app {
   border: 1px solid var(--accent);
   border-left-width: 3px;
   padding: 8px 10px;
-  background: rgba(255, 70, 18, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
 }
 
 .blocco-stantio h4 {
@@ -1065,6 +1069,20 @@ main.app {
   gap: 5px;
   font-size: 12px;
   line-height: 1.4;
+}
+
+.analisi-categoria {
+  align-self: flex-start;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.analisi-categoria.promemoria {
+  border-style: dashed;
 }
 
 .analisi-riferimenti {
@@ -1410,7 +1428,7 @@ main.app {
   font-size: var(--editor-fs);
   line-height: var(--editor-lh);
   text-align: right;
-  color: #3a3a3a;
+  color: var(--text-muted);
   background: var(--bg);
   /* sopra il testo: scorrendo in orizzontale, i caratteri che escono a sinistra
      finiscono sotto questa colonna invece di sovrapporsi ai numeri */
@@ -1456,7 +1474,8 @@ main.app {
   text-align: left;
   tab-size: 2;
   -moz-tab-size: 2;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   border: 0;
   box-sizing: border-box;
 }
@@ -1465,7 +1484,7 @@ main.app {
   position: absolute;
   top: 0;
   left: var(--editor-gutter);
-  width: max-content;
+  width: calc(100% - var(--editor-gutter));
   min-width: calc(100% - var(--editor-gutter));
   /* lo strato colorato non deve mai intercettare il puntatore né la selezione */
   pointer-events: none;
@@ -1479,6 +1498,13 @@ main.app {
   margin-top: calc(-1 * var(--editor-sy));
 }
 
+.editor-riga-colorata {
+  display: block;
+  min-height: calc(var(--editor-fs) * var(--editor-lh));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .editor-guscio > textarea {
   position: absolute;
   top: 0;
@@ -1490,6 +1516,7 @@ main.app {
   height: auto;
   resize: none;
   overflow: auto;
+  overflow-wrap: anywhere;
   overscroll-behavior: contain;
   background: transparent;
   /* il testo vero è quello colorato sotto: qui resta solo il cursore */
@@ -1502,7 +1529,7 @@ main.app {
 
 /* la selezione si vede attraverso il livello trasparente */
 .editor-guscio > textarea::selection {
-  background: rgba(255, 70, 18, 0.28);
+  background: rgba(var(--accent-rgb), 0.22);
   color: transparent;
 }
 
@@ -1878,7 +1905,7 @@ footer {
 
 .diff-num {
   font-size: 10px;
-  color: #3a3a3a;
+  color: var(--text-muted);
   text-align: right;
   padding-right: 8px;
 }
@@ -1909,7 +1936,7 @@ footer {
 }
 
 .diff-rimozione {
-  background: rgba(255, 70, 18, 0.09);
+  background: rgba(var(--accent-rgb), 0.09);
 }
 
 .diff-rimozione .diff-testo {

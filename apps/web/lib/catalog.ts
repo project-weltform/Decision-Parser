@@ -22,7 +22,7 @@
 import { promises as fs } from "node:fs";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { parse, validate, type ParseResult, type Ragionamento } from "@ragio/core";
+import { analyzePhilosophy, parse, validate, type ParseResult, type Ragionamento } from "@ragio/core";
 import { CARTELLE_RISERVATE, idCasoValido, nomeFile } from "./percorsi.ts";
 
 export interface CatalogError {
@@ -46,10 +46,16 @@ export interface CatalogEntry {
   caso: string | null;
   elementi: number;
   relazioni?: number;
-  /** elementi stantii secondo la propagazione */
+  /** elementi stantii secondo il validatore decisionale */
   stantii: number;
-  /** reperti del validatore, di ogni tipo */
+  /** reperti del validatore decisionale */
   reperti: number;
+  /** lacune strutturali rilevate nel grafo filosofico */
+  rilieviStrutturali?: number;
+  /** promemoria esplorativi rilevati nel grafo filosofico */
+  promemoria?: number;
+  /** elementi dichiarati come obiezioni nella ricostruzione filosofica */
+  obiezioniTeoriche?: number;
   /** obiettivi dichiarati in Problem */
   obiettivi: number;
   /** alternative dichiarate in Decision */
@@ -153,6 +159,7 @@ export function riassumi(t: Trovato, parsed: ParseResult): CatalogEntry {
   }
   const rag = parsed.ragionamento;
   const report = rag.profilo === "filosofia" ? null : validate(rag);
+  const analisiFilosofica = rag.profilo === "filosofia" ? analyzePhilosophy(rag) : null;
   const reperti = report
     ? report.lacune.length + report.fallacie.length + report.difetti.length + report.sospetti.length + report.stantii.length
     : 0;
@@ -165,6 +172,12 @@ export function riassumi(t: Trovato, parsed: ParseResult): CatalogEntry {
     relazioni: rag.relazioniFilosofiche?.length ?? 0,
     stantii: report?.stantii.length ?? 0,
     reperti,
+    rilieviStrutturali:
+      analisiFilosofica?.filter((finding) => finding.category === "strutturale").length ?? 0,
+    promemoria: analisiFilosofica?.filter((finding) => finding.category === "promemoria").length ?? 0,
+    obiezioniTeoriche: rag.profilo === "filosofia"
+      ? rag.elementi.filter((element) => element.natura === "obiezione").length
+      : undefined,
     obiettivi: rag.profilo === "filosofia" ? 0 : rag.elementi.filter((e) => e.natura === "obiettivo").length,
     alternative: rag.profilo === "filosofia" ? 0 : rag.elementi.filter((e) => e.natura === "alternativa").length,
     errore: null,

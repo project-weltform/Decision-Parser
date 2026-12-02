@@ -313,7 +313,7 @@ export default function CatalogModal({
           ) : (
             <span className="albero-caso-stato">
               {c.profilo === "filosofia"
-                ? `filosofia · ${c.elementi} elementi · ${c.relazioni ?? 0} relazioni`
+                ? `filosofia · ${c.elementi} elementi · ${c.relazioni ?? 0} relazioni · ${c.rilieviStrutturali ?? 0} rilievi · ${c.obiezioniTeoriche ?? 0} obiezioni teoriche`
                 : `${c.elementi} elementi · ${c.reperti} reperti · ${c.stantii} stantii`}
               {(c.revisioni ?? 0) > 0 ? ` · ${c.revisioni} revisioni` : ""}
             </span>
@@ -855,20 +855,43 @@ function DettaglioCaso({
             <dt>elementi</dt>
             <dd>{caso.elementi}</dd>
           </div>
-          <div>
-            <dt>reperti</dt>
-            <dd>{caso.reperti}</dd>
-          </div>
-          <div>
-            <dt>stantii</dt>
-            <dd>{caso.stantii}</dd>
-          </div>
+          {caso.profilo === "filosofia" ? (
+            <>
+              <div>
+                <dt>relazioni</dt>
+                <dd>{caso.relazioni ?? 0}</dd>
+              </div>
+              <div>
+                <dt>rilievi strutturali</dt>
+                <dd>{caso.rilieviStrutturali ?? 0}</dd>
+              </div>
+              <div>
+                <dt>promemoria</dt>
+                <dd>{caso.promemoria ?? 0}</dd>
+              </div>
+              <div>
+                <dt>obiezioni nella teoria</dt>
+                <dd>{caso.obiezioniTeoriche ?? 0}</dd>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <dt>reperti</dt>
+                <dd>{caso.reperti}</dd>
+              </div>
+              <div>
+                <dt>stantii</dt>
+                <dd>{caso.stantii}</dd>
+              </div>
+            </>
+          )}
           <div>
             <dt>revisioni</dt>
             <dd>{caso.revisioni}</dd>
           </div>
           <div>
-            <dt>obiezioni</dt>
+            <dt>obiezioni degli utenti</dt>
             <dd>{caso.obiezioni}</dd>
           </div>
         </dl>

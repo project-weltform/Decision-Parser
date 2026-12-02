@@ -1,0 +1,93 @@
+# Ricostruzione introduttiva di posizioni transumaniste e delle loro critiche.
+# Il transumanesimo è una famiglia eterogenea, non una dottrina unitaria.
+
+filosofia "Transumanesimo: potenziamento, autonomia e giustizia"
+ambito "Filosofia della tecnologia e bioetica: uso delle tecnologie per modificare capacità e condizioni umane."
+
+elemento contesto :: contesto
+  dice "Il transumanesimo comprende posizioni che considerano le tecnologie capaci di ampliare significativamente le possibilità umane, pur divergendo su priorità, limiti e governance."
+  fonte "Nick Bostrom, A History of Transhumanist Thought (2005)"
+
+elemento concetto_potenziamento :: concetto
+  dice "Per potenziamento si intende un intervento volto a migliorare capacità o prestazioni oltre il ripristino di una funzione compromessa; il confine con terapia e prevenzione può essere controverso."
+  natura definitoria
+  stato "distinzione operativa, non confine universalmente condiviso"
+  fonte "Julian Savulescu e Nick Bostrom (a cura di), Human Enhancement (2009)"
+
+elemento concetto_autonomia :: concetto
+  dice "L'autonomia comprende la possibilità di orientare la propria vita e di scegliere, con adeguata informazione, interventi sul proprio corpo e sulle proprie capacità."
+  natura definitoria
+
+elemento premessa_capacita :: premessa
+  dice "Se un intervento sicuro ed efficace amplia capacità che una persona ha ragioni di valorizzare, il suo uso volontario può promuovere il benessere e l'autonomia."
+  natura normativa
+  stato "premessa condizionale; sicurezza, efficacia e valore delle capacità richiedono valutazione"
+
+elemento argomento_autonomia :: argomento
+  dice "Quando l'intervento è sufficientemente sicuro, informato e volontario, vietarlo solo perché modifica capacità considerate normali richiede una giustificazione ulteriore."
+  stato "ricostruzione di una linea favorevole al potenziamento, non posizione condivisa da tutti i transumanisti"
+
+elemento tesi_potenziamento :: tesi
+  dice "Gli adulti dovrebbero poter scegliere alcuni potenziamenti, purché siano ragionevolmente sicuri, informati e compatibili con i diritti altrui."
+  natura normativa
+  fonte "Nick Bostrom, Transhumanist Values (2005)"
+
+elemento obiezione_disuguaglianza :: obiezione
+  dice "Se i potenziamenti efficaci sono costosi o accessibili in modo diseguale, possono ampliare vantaggi cumulativi e trasformare opportunità sociali in privilegi ereditabili."
+  natura valutativa
+  fonte "Michael J. Sandel, The Case Against Perfection (2007)"
+
+elemento risposta_accesso :: risposta
+  dice "La disuguaglianza di accesso non dimostra da sola che ogni potenziamento sia inammissibile, ma può giustificare regole di accesso, investimenti pubblici o limiti agli usi che aggravano gli svantaggi."
+  stato "risposta politica possibile; efficacia e priorità delle misure restano da discutere"
+
+elemento premessa_limiti :: premessa
+  dice "Le scelte individuali possono produrre esternalità e pressioni competitive che riducono la libertà effettiva di chi preferirebbe non potenziarsi."
+  natura normativa
+
+elemento argomento_cautela :: argomento
+  dice "Quando l'adozione di un potenziamento genera pressioni competitive o rischi collettivi, la sola volontarietà individuale non basta a stabilirne l'ammissibilità."
+
+elemento tesi_cautela :: tesi
+  dice "La governance dei potenziamenti deve considerare rischi collettivi e pressioni sociali, oltre al consenso dei singoli."
+  natura normativa
+
+elemento obiezione_terapia :: obiezione
+  dice "Una distinzione rigida tra terapia e potenziamento può essere instabile: lo stesso intervento può prevenire una patologia, ripristinare una capacità o migliorare una prestazione a seconda del contesto."
+  natura epistemica
+
+elemento risposta_contesto :: risposta
+  dice "L'incertezza del confine può suggerire valutazioni contestuali di rischi, benefici e accesso, invece di usare l'etichetta terapia o potenziamento come criterio morale autosufficiente."
+  stato "risposta metodologica, non classificazione definitiva"
+
+elemento scenario_accesso :: scenario
+  dice "Una tecnologia sicura migliora memoria e attenzione, ma inizialmente è costosa e accessibile soprattutto a studenti di famiglie benestanti."
+  natura valutativa
+
+elemento caso_pressione :: caso
+  dice "Se scuole e datori di lavoro iniziano ad aspettarsi prestazioni potenziate, chi rifiuta l'intervento può perdere opportunità anche senza averlo scelto."
+  stato "esperimento mentale su accesso e pressione competitiva"
+
+elemento conseguenza_governance :: conseguenza
+  dice "Una valutazione pubblica può distinguere la libertà di scelta individuale dalle regole necessarie per distribuire benefici, limitare rischi e prevenire pressioni coercitive."
+
+relazione collocata_in tesi_potenziamento -> contesto
+relazione collocata_in tesi_cautela -> contesto
+relazione definisce concetto_potenziamento -> tesi_potenziamento
+relazione definisce concetto_autonomia -> tesi_potenziamento
+relazione presuppone tesi_potenziamento -> concetto_autonomia
+relazione presuppone tesi_potenziamento -> concetto_potenziamento
+relazione premessa_di premessa_capacita -> argomento_autonomia
+relazione sostiene argomento_autonomia -> tesi_potenziamento
+relazione contesta obiezione_disuguaglianza -> tesi_potenziamento
+relazione risponde_a risposta_accesso -> obiezione_disuguaglianza
+relazione affronta risposta_accesso -> scenario_accesso
+relazione premessa_di premessa_limiti -> argomento_cautela
+relazione sostiene argomento_cautela -> tesi_cautela
+relazione contesta obiezione_terapia -> tesi_potenziamento
+relazione risponde_a risposta_contesto -> obiezione_terapia
+relazione affronta risposta_contesto -> scenario_accesso
+relazione mette_alla_prova scenario_accesso -> tesi_potenziamento
+relazione mette_alla_prova scenario_accesso -> tesi_cautela
+relazione mette_alla_prova caso_pressione -> tesi_cautela
+relazione produce tesi_cautela -> conseguenza_governance

@@ -10,6 +10,8 @@ import { analyzePhilosophy } from "../analyze-philosophy.js";
 const SAMPLE = new URL("../../../../cases/utilitarismo-classico.ragio", import.meta.url);
 const GNWT = new URL("../../../../cases/spazio-lavoro-neuronale-globale.ragio", import.meta.url);
 const IIT = new URL("../../../../cases/informazione-integrata-iit.ragio", import.meta.url);
+const CRITICAL_THEORY = new URL("../../../../cases/teoria-critica-contemporanea.ragio", import.meta.url);
+const TRANSHUMANISM = new URL("../../../../cases/transumanesimo.ragio", import.meta.url);
 
 const MINIMO = `filosofia "Prova"
 ambito "Etica normativa"
@@ -115,8 +117,12 @@ test("la ricostruzione GNWT parsa, conserva le relazioni e rende visibili i test
     (relation) => relation.tipo === "mette_alla_prova" && relation.da === "caso_test_avversariale"
   ));
   assert.deepEqual(parsed.avvisi, []);
+  const structuralCodes = (ragionamento: typeof parsed.ragionamento) =>
+    analyzePhilosophy(ragionamento)
+      .filter((finding) => finding.category === "strutturale")
+      .map((finding) => finding.code);
   assert.deepEqual(
-    analyzePhilosophy(parsed.ragionamento).map((finding) => finding.code),
+    structuralCodes(parsed.ragionamento),
     ["obiezione_senza_risposta"]
   );
 
@@ -130,17 +136,17 @@ test("la ricostruzione GNWT parsa, conserva le relazioni e rende visibili i test
     elementi: [...parsed.ragionamento.elementi, risposta],
   };
   assert.deepEqual(
-    analyzePhilosophy(conRispostaSenzaCollegamento).map((finding) => finding.code),
+    structuralCodes(conRispostaSenzaCollegamento),
     ["obiezione_senza_risposta"]
   );
   assert.deepEqual(
-    analyzePhilosophy({
+    structuralCodes({
       ...conRispostaSenzaCollegamento,
       relazioniFilosofiche: [
         ...(parsed.ragionamento.relazioniFilosofiche ?? []),
         { tipo: "risponde_a", da: "risposta_gnwt", a: "tesi_gnwt", line: 1 },
       ],
-    }).map((finding) => finding.code),
+    }),
     ["obiezione_senza_risposta"]
   );
   const conRispostaAllObiezione = {
@@ -151,11 +157,11 @@ test("la ricostruzione GNWT parsa, conserva le relazioni e rende visibili i test
     ],
   };
   assert.deepEqual(
-    analyzePhilosophy(conRispostaAllObiezione).map((finding) => finding.code),
+    structuralCodes(conRispostaAllObiezione),
     ["copertura_risposta_non_dichiarata", "copertura_risposta_non_dichiarata"]
   );
   assert.deepEqual(
-    analyzePhilosophy({
+    structuralCodes({
       ...conRispostaAllObiezione,
       relazioniFilosofiche: [
         ...(conRispostaAllObiezione.relazioniFilosofiche ?? []),
@@ -181,8 +187,11 @@ test("la ricostruzione IIT distingue tesi, assunzioni e sfida empirica attuale",
     (relation) => relation.tipo === "mette_alla_prova" && relation.da === "caso_test_avversariale"
   ));
   assert.deepEqual(parsed.avvisi, []);
+  const structuralCodes = analyzePhilosophy(parsed.ragionamento)
+    .filter((finding) => finding.category === "strutturale")
+    .map((finding) => finding.code);
   assert.deepEqual(
-    analyzePhilosophy(parsed.ragionamento).map((finding) => finding.code),
+    structuralCodes,
     ["obiezione_senza_risposta"]
   );
   const roundTrip = parse(print(parsed.ragionamento));
@@ -191,6 +200,92 @@ test("la ricostruzione IIT distingue tesi, assunzioni e sfida empirica attuale",
     roundTrip.ragionamento.relazioniFilosofiche?.length,
     parsed.ragionamento.relazioniFilosofiche?.length
   );
+});
+
+test("la ricostruzione della teoria critica mantiene distinti i tre approcci e i loro argomenti", () => {
+  const parsed = parse(readFileSync(CRITICAL_THEORY, "utf8"));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_habermas"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_honneth"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_fraser"));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(analyzePhilosophy(parsed.ragionamento), []);
+
+  const testedTheses = parsed.ragionamento.relazioniFilosofiche
+    ?.filter((relation) => relation.tipo === "mette_alla_prova" && relation.da === "caso_partecipazione")
+    .map((relation) => relation.a)
+    .sort();
+  assert.deepEqual(testedTheses, ["tesi_fraser", "tesi_habermas", "tesi_honneth"]);
+
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.equal(
+    roundTrip.ragionamento.relazioniFilosofiche?.length,
+    parsed.ragionamento.relazioniFilosofiche?.length
+  );
+});
+
+test("la ricostruzione del transumanesimo separa autonomia, disuguaglianza e governance", () => {
+  const parsed = parse(readFileSync(TRANSHUMANISM, "utf8"));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.ragionamento.profilo, "filosofia");
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_potenziamento"));
+  assert.ok(parsed.ragionamento.elementi.some((element) => element.id === "tesi_cautela"));
+  assert.deepEqual(parsed.avvisi, []);
+  assert.deepEqual(analyzePhilosophy(parsed.ragionamento), []);
+
+  const testedTheses = parsed.ragionamento.relazioniFilosofiche
+    ?.filter((relation) => relation.tipo === "mette_alla_prova" && relation.da === "scenario_accesso")
+    .map((relation) => relation.a)
+    .sort();
+  assert.deepEqual(testedTheses, ["tesi_cautela", "tesi_potenziamento"]);
+
+  const roundTrip = parse(print(parsed.ragionamento));
+  assert.ok(roundTrip.ok);
+  assert.equal(
+    roundTrip.ragionamento.relazioniFilosofiche?.length,
+    parsed.ragionamento.relazioniFilosofiche?.length
+  );
+});
+
+test("l'analisi segnala lacune del grafo e presenta isolamento e fonti come promemoria", () => {
+  const parsed = parse(`filosofia "Regole"
+elemento tesi_senza_argomento :: tesi
+elemento tesi_sostenuta :: tesi
+elemento argomento_collegato :: argomento
+elemento argomento_orfano :: argomento
+elemento premessa_descrittiva :: premessa
+  natura descrittiva
+elemento fatto_senza_fonte :: fatto
+elemento concetto_isolato :: concetto
+relazione sostiene argomento_collegato -> tesi_sostenuta
+relazione premessa_di premessa_descrittiva -> argomento_collegato
+`);
+  assert.ok(parsed.ok);
+  const findings = analyzePhilosophy(parsed.ragionamento);
+  const byCode = (code: string) => findings.filter((finding) => finding.code === code);
+  assert.deepEqual(byCode("tesi_senza_argomento").map((finding) => finding.elementIds), [
+    ["tesi_senza_argomento"],
+  ]);
+  assert.deepEqual(byCode("argomento_non_collegato").map((finding) => finding.elementIds), [
+    ["argomento_orfano"],
+  ]);
+  assert.deepEqual(byCode("argomento_senza_premesse").map((finding) => finding.elementIds), [
+    ["argomento_orfano"],
+  ]);
+  assert.deepEqual(
+    byCode("elemento_isolato").map((finding) => finding.elementIds[0]).sort(),
+    ["argomento_orfano", "concetto_isolato", "fatto_senza_fonte", "tesi_senza_argomento"]
+  );
+  assert.deepEqual(
+    byCode("fatto_senza_fonte").map((finding) => finding.elementIds[0]).sort(),
+    ["fatto_senza_fonte", "premessa_descrittiva"]
+  );
+  assert.ok(byCode("elemento_isolato").every((finding) => finding.category === "promemoria"));
+  assert.ok(byCode("fatto_senza_fonte").every((finding) => finding.category === "promemoria"));
+  assert.ok(byCode("tesi_senza_argomento").every((finding) => finding.category === "strutturale"));
+  assert.ok(byCode("argomento_non_collegato").every((finding) => finding.category === "strutturale"));
 });
 
 test("il profilo filosofico usa il parser, printer e IDE model comuni", () => {
@@ -219,12 +314,14 @@ test("il profilo filosofico usa il parser, printer e IDE model comuni", () => {
 test("l'analisi filosofica segnala lacune del grafo senza giudicare il contenuto", () => {
   const parsed = parse(readFileSync(SAMPLE, "utf8"));
   assert.ok(parsed.ok);
+  const structuralFindings = (ragionamento: typeof parsed.ragionamento) =>
+    analyzePhilosophy(ragionamento).filter((finding) => finding.category === "strutturale");
   assert.deepEqual(
-    analyzePhilosophy(parsed.ragionamento).map((finding) => finding.code),
+    structuralFindings(parsed.ragionamento).map((finding) => finding.code),
     ["copertura_risposta_non_dichiarata"]
   );
   assert.deepEqual(
-    analyzePhilosophy({
+    structuralFindings({
       ...parsed.ragionamento,
       relazioniFilosofiche: [
         ...(parsed.ragionamento.relazioniFilosofiche ?? []),
@@ -239,7 +336,7 @@ test("l'analisi filosofica segnala lacune del grafo senza giudicare il contenuto
     []
   );
   assert.deepEqual(
-    analyzePhilosophy({
+    structuralFindings({
       ...parsed.ragionamento,
       relazioniFilosofiche: parsed.ragionamento.relazioniFilosofiche?.filter(
         (relation) => relation.tipo !== "premessa_di"
